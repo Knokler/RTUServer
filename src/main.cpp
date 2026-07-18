@@ -313,27 +313,33 @@ void executeCommand(
         return;
     }
 
-    // --------------------------------------------------------
-    // GET RELAYS
-    // --------------------------------------------------------
+// --------------------------------------------------------
+// GET RELAYS
+// --------------------------------------------------------
 
-    if (strcmp(word1, "GET") == 0 &&
-        word2 != NULL &&
-        strcmp(word2, "RELAYS") == 0 &&
-        word3 == NULL)
-    {
-        snprintf(
-            response,
-            responseSize,
-            "OK RELAYS R1=%s R2=%s R3=%s R4=%s",
-            stateToText(RelayStates[0]),
-            stateToText(RelayStates[1]),
-            stateToText(RelayStates[2]),
-            stateToText(RelayStates[3]));
+if (strcmp(word1, "GET") == 0 &&
+    word2 != NULL &&
+    strcmp(word2, "RELAYS") == 0 &&
+    word3 == NULL)
+{
+    unsigned long uptimeSeconds =
+        (millis() - StartedAtMs) / 1000UL;
 
-        return;
-    }
+    snprintf(
+        response,
+        responseSize,
+        "OK RELAYS R1=%s R2=%s R3=%s R4=%s UPTIME=%lu SWITCHES=%lu LASTRESET=%s MARKER=0x%02X",
+        stateToText(RelayStates[0]),
+        stateToText(RelayStates[1]),
+        stateToText(RelayStates[2]),
+        stateToText(RelayStates[3]),
+        uptimeSeconds,
+        SwitchCounter,
+        ResetMonitor::GetLastResetText(),
+        (unsigned int)ResetMonitor::GetLastMarker());
 
+    return;
+}
     // --------------------------------------------------------
     // SET ALL ON / SET ALL OFF
     // --------------------------------------------------------
