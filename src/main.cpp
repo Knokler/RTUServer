@@ -1,59 +1,28 @@
 #include <Arduino.h>
-#include <UIPEthernet.h>
 #include <stdio.h>
 #include <string.h>
 #include <ResetMonitor.h>
-
-// ============================================================
-// DEVICE SETTINGS
-// ============================================================
+#include <NetworkServer.h>
 
 const char DeviceId[] = "NETPOWER-01";
+
 
 const uint8_t EthernetCsPin = 10;
 const uint16_t TcpPort = 5020;
 
-// Уникальный MAC. Для второго устройства поменять последний байт на 0x02.
 byte MacAddress[] =
 {
-    0x02,
-    0x4E,
-    0x50,
-    0x00,
-    0x00,
-    0x01
+    0x02, 0x4E, 0x50, 0x00, 0x00, 0x01
 };
 
-// Fallback IP, если DHCP не ответил.
-IPAddress FallbackIp(
-    192,
-    168,
-    1,
-    222);
-
-IPAddress DnsIp(
-    192,
-    168,
-    1,
-    1);
-
-IPAddress GatewayIp(
-    192,
-    168,
-    1,
-    1);
-
-IPAddress SubnetMask(
-    255,
-    255,
-    255,
-    0);
-
-EthernetServer Server(TcpPort);
-
-bool IsDhcpMode = false;
-
-
+NetworkServer Network(
+    TcpPort,
+    EthernetCsPin,
+    MacAddress,
+    IPAddress(192, 168, 1, 222),
+    IPAddress(192, 168, 1, 1),
+    IPAddress(192, 168, 1, 1),
+    IPAddress(255, 255, 255, 0));
 // ============================================================
 // RELAY SETTINGS
 // ============================================================
@@ -247,111 +216,6 @@ bool parseRelayNumber(
     return true;
 }
 
-// ============================================================
-// TEXT HELPERS
-// ============================================================
-
-void trimLine(
-    char* text)
-{
-    if (text == NULL)
-    {
-        return;
-    }
-
-    size_t length =
-        strlen(text);
-
-    while (length > 0 &&
-           (text[length - 1] == ' ' ||
-            text[length - 1] == '\t' ||
-            text[length - 1] == '\r' ||
-            text[length - 1] == '\n'))
-    {
-        text[length - 1] = '\0';
-        length--;
-    }
-
-    char* start =
-        text;
-
-    while (*start == ' ' ||
-           *start == '\t')
-    {
-        start++;
-    }
-
-    if (start != text)
-    {
-        memmove(
-            text,
-            start,
-            strlen(start) + 1);
-    }
-}
-
-bool readLine(
-    EthernetClient& client,
-    char* buffer,
-    size_t bufferSize,
-    unsigned long timeoutMs)
-{
-    if (buffer == NULL ||
-        bufferSize == 0)
-    {
-        return false;
-    }
-
-    buffer[0] = '\0';
-
-    size_t index = 0;
-    unsigned long startedAt =
-        millis();
-
-    while (client.connected() &&
-           millis() - startedAt < timeoutMs)
-    {
-        while (client.available() > 0)
-        {
-            char c =
-                client.read();
-
-            if (c == '\r')
-            {
-                continue;
-            }
-
-            if (c == '\n')
-            {
-                buffer[index] = '\0';
-                trimLine(buffer);
-
-                return strlen(buffer) > 0;
-            }
-
-            if (index < bufferSize - 1)
-            {
-                buffer[index] = c;
-                index++;
-            }
-        }
-    }
-
-    if (index > 0)
-    {
-        buffer[index] = '\0';
-        trimLine(buffer);
-
-        return strlen(buffer) > 0;
-    }
-
-    return false;
-}
-
-// ============================================================
-// COMMAND PROCESSOR
-// ============================================================
-
 void executeCommand(
     char* command,
     char* response,
@@ -408,21 +272,24 @@ void executeCommand(
     // --------------------------------------------------------
 
     if (strcmp(word1, "GET") == 0 &&
-        word2 != NULL &&
-        strcmp(word2, "INFO") == 0 &&
-        word3 == NULL)
-    {
-        snprintf(
-            response,
-            responseSize,
-            "OK INFO DEVICE=NET_POWER_RTU ID=%s FW=0.1 HW=NANO_ENC28J60 RELAYS=4 IPMODE=%s",
-            DeviceId,
-            IsDhcpMode ? "DHCP" : "STATIC");
+    word2 != NULL &&
+    strcmp(word2, "INFO") == 0 &&
+    word3 == NULL)
+{
+    snprintf(
+        response,
+        responseSize,
+        "OK INFO DEVICE=NET_POWER_RTU ID=%s FW=0.1 HW=NANO_ENC28J60 RELAYS=4",
+        DeviceId);
 
-        return;
-    }
+    return;
+}
 
     // --------------------------------------------------------
+    // GET HEALTH
+    // --------------------------------------------------------
+
+        // --------------------------------------------------------
     // GET HEALTH
     // --------------------------------------------------------
 
@@ -437,11 +304,11 @@ void executeCommand(
         snprintf(
             response,
             responseSize,
-            "OK HEALTH UPTIME=%lu SWITCHES=%lu LASTRESET=%lu RESETMARKER=0x%02X",
+            "OK HEALTH UPTIME=%lu SWITCHES=%lu LASTRESET=%s RESETMARKER=0x%02X",
             uptimeSeconds,
             SwitchCounter,
             ResetMonitor::GetLastResetText(),
-            ResetMonitor::GetLastMarker());
+            (unsigned int)ResetMonitor::GetLastMarker());
 
         return;
     }
@@ -673,115 +540,6 @@ void executeCommand(
         
 }
 
-// ============================================================
-// NETWORK
-// ============================================================
-
-void beginNetwork()
-{
-    Serial.println(F("ETH INIT CS D10"));
-
-    Ethernet.init(EthernetCsPin);
-
-    delay(500);
-
-    Serial.println(F("ETH DHCP START"));
-
-    int dhcpResult =
-        Ethernet.begin(MacAddress);
-
-    Serial.print(F("DHCP RESULT: "));
-    Serial.println(dhcpResult);
-
-    if (dhcpResult == 0)
-    {
-        Serial.println(F("DHCP FAILED"));
-        Serial.println(F("USING FALLBACK STATIC IP"));
-
-        IsDhcpMode = false;
-
-        Ethernet.begin(
-            MacAddress,
-            FallbackIp,
-            DnsIp,
-            GatewayIp,
-            SubnetMask);
-    }
-    else
-    {
-        Serial.println(F("DHCP OK"));
-
-        IsDhcpMode = true;
-    }
-
-    delay(1000);
-
-    Server.begin();
-
-    Serial.print(F("LOCAL IP: "));
-    Serial.println(Ethernet.localIP());
-
-    Serial.print(F("TCP PORT: "));
-    Serial.println(TcpPort);
-
-    Serial.println(F("SERVER READY"));
-}
-
-void handleClient(
-    EthernetClient& client)
-{
-    Serial.println(F("CLIENT CONNECTED"));
-
-    while (client.connected())
-    {
-        char command[64];
-        char originalCommand[64];
-        char response[160];
-
-        bool hasCommand =
-            readLine(
-                client,
-                command,
-                sizeof(command),
-                5000);
-
-        if (!hasCommand)
-        {
-            break;
-        }
-
-        strncpy(
-            originalCommand,
-            command,
-            sizeof(originalCommand));
-
-        originalCommand[sizeof(originalCommand) - 1] = '\0';
-
-        Serial.print(F("COMMAND: "));
-        Serial.println(originalCommand);
-
-        executeCommand(
-            command,
-            response,
-            sizeof(response));
-
-        client.println(response);
-
-        Serial.print(F("RESPONSE: "));
-        Serial.println(response);
-    }
-
-    client.stop();
-
-    Serial.println(F("CLIENT DISCONNECTED"));
-}
-
-
-
-// ============================================================
-// ARDUINO MAIN
-// ============================================================
-
 void setup()
 {
     ResetMonitor::Prepare();
@@ -800,33 +558,20 @@ void setup()
     beginRelays();
 
     Serial.println(F("RELAYS READY"));
-
-    beginNetwork();
-
-    ResetMonitor::Enable();
-
-    Serial.println(F("WATCHDOG ENABLED 8S"));
-    Serial.print(F("RESET MARKER RAW: 0x"));
-    Serial.println(ResetMonitor::GetLastMarker(), HEX);
-    Serial.println(ResetMonitor::GetLastResetText());
     
-    Serial.println(F("RESET MARKER RAW: 0X"));
-    Serial.println(ResetMonitor::GetLastMarker(),HEX);
-    Serial.println(F("LAST RESET: "));
-    Serial.println(ResetMonitor::GetLastResetText());
+    Network.begin();
+    ResetMonitor::Enable();
+   
+Serial.println(F("WATCHDOG ENABLED 8S"));
+Serial.print(F("RESET MARKER RAW: 0x"));
+Serial.println(ResetMonitor::GetLastMarker(), HEX);
+Serial.print(F("LAST RESET: "));
+Serial.println(ResetMonitor::GetLastResetText());
 }
 
 void loop()
 {
     ResetMonitor::Kick();
-    if (IsDhcpMode)
-    {
-        Ethernet.maintain();
-    }
-    EthernetClient client =Server.available();
-    if (client)
-    {
-        handleClient(client);
-    }
+    Network.poll(executeCommand);
     ResetMonitor::Kick();
 }
