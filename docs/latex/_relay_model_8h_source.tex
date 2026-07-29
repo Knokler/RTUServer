@@ -1,0 +1,33 @@
+\doxysection{Relay\+Model.\+h}
+\hypertarget{_relay_model_8h_source}{}\label{_relay_model_8h_source}\index{lib/RelayModel/RelayModel.h@{lib/RelayModel/RelayModel.h}}
+\doxymbox{\hyperlink{_relay_model_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00005}\doxymbox{\hyperlink{class_relay_model}{00005}}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_relay_model_aae9d3e4b08345626aca83feb16d7e07e}{RelayModel}}}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00006}00006\ \{}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00007}00007\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00008}\doxymbox{\hyperlink{class_relay_model_adf16292c588eeff5b6ab673537d7ae0e}{00008}}\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \doxymbox{\hyperlink{class_relay_model_adf16292c588eeff5b6ab673537d7ae0e}{RelayCount}}\ =\ 4;}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00010}\doxymbox{\hyperlink{class_relay_model_a130a31cdf17877cfc5f65953301cbefa}{00010}}\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_model_a130a31cdf17877cfc5f65953301cbefa}{\_relayStates}}[\doxymbox{\hyperlink{class_relay_model_adf16292c588eeff5b6ab673537d7ae0e}{RelayCount}}];}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00011}\doxymbox{\hyperlink{class_relay_model_ae66d2b702fd5bbfcbd09b1a50349f3d9}{00011}}\ \ \ \ \ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{class_relay_model_ae66d2b702fd5bbfcbd09b1a50349f3d9}{\_switchCounter}};}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00012}\doxymbox{\hyperlink{class_relay_model_a795d389d44925921564dd0763910e014}{00012}}\ \ \ \ \ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{class_relay_model_a795d389d44925921564dd0763910e014}{\_startedAtMs}};}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00014}00014\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00015}00015\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_model_aae9d3e4b08345626aca83feb16d7e07e}{RelayModel}}();}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00016}00016\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_model_ac443f39bf3d24f54a3b4e3bdb744735a}{begin}}();}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00017}00017\ \ \ \ \ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{class_relay_model_afe1c7849209963c52a0b34d5b153c607}{getRelayCount}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00018}00018\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_model_a427e26607dd15acda7240cec7b37d85a}{getRelayState}}(uint8\_t\ relayIndex,\textcolor{keywordtype}{bool}\&\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_model_a427e26607dd15acda7240cec7b37d85a}{getRelayState}}(uint8\_t\ relayIndex);}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00020}\doxymbox{\hyperlink{class_relay_model_a339183d2bed967942d2d3f07335dcae3}{00020}}\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_model_a339183d2bed967942d2d3f07335dcae3}{toggelRelay}}(uint8\_t\ relayIndex);}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00021}00021\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_model_aa2a0f026e66943ec0e3c6ebe8d0625fe}{setRelayState}}(uint8\_t\ \ relayIndex,\ \textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_model_a00a98054472592b15aed34a18fd91999}{setAll}}(\textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00025}00025\ \ \ \ \ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{class_relay_model_acf139f819909be68aa22dd13db63338f}{getSwitchCounter}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00026}00026\ \ \ \ \ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{class_relay_model_abf911a7035a09ddfc72c4e173d6411a5}{getUpTimeSeconds}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_relay_model_8h_source_l00027}00027\ \};}
+
+\end{DoxyCode}

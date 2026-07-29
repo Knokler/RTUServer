@@ -1,0 +1,20 @@
+digraph "NetworkServer::clearBuffers"
+{
+ // INTERACTIVE_SVG=YES
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="NetworkServer::clearBuffers",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="NetworkServer::begin",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$class_network_server.html#a17c7f2e794806dcfc756410664d0c131",tooltip=" "];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="NetworkServer::NetworkServer",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$class_network_server.html#a28b639360496550c77d1d815e372f875",tooltip=" "];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="NetworkServer::readOneCommand",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$class_network_server.html#a53698fbd8b3f8d9439c8bb8acc18df5e",tooltip=" "];
+  Node4 -> Node5 [id="edge4_Node000004_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="NetworkServer::handleOne\lClient",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$class_network_server.html#a18044dff2a7b787f1245b247caefe9a2",tooltip=" "];
+  Node5 -> Node6 [id="edge5_Node000005_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="NetworkServer::poll",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$class_network_server.html#a45ce61f4449f90dc743b43e692942738",tooltip=" "];
+}

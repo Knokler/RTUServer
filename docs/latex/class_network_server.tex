@@ -1,0 +1,766 @@
+\doxysection{Network\+Server Class Reference}
+\hypertarget{class_network_server}{}\label{class_network_server}\index{NetworkServer@{NetworkServer}}
+
+
+{\ttfamily \+\#include $<$Network\+Server.\+h$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+typedef void(\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{Command\+Handler}}) (char \texorpdfstring{$\ast$}{*}command, char \texorpdfstring{$\ast$}{*}response, size\+\_\+t response\+Size)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_network_server_a28b639360496550c77d1d815e372f875}{Network\+Server}} (uint16\+\_\+t port, uint8\+\_\+t ethernet\+Cs\+Pin, const byte \texorpdfstring{$\ast$}{*}mac\+Address, const IPAddress \&fallback\+Ip, const IPAddress \&dns\+Ip, const IPAddress \&gateway\+Ip, const IPAddress \&subnet\+Mask)
+\item 
+void \doxymbox{\hyperlink{class_network_server_a17c7f2e794806dcfc756410664d0c131}{begin}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_server_a45ce61f4449f90dc743b43e692942738}{poll}} (\doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{Command\+Handler}} command\+Handler)
+\item 
+bool \doxymbox{\hyperlink{class_network_server_aac0bd0ec9424c6b3f25326d709b2f726}{is\+Dhcp\+Mode}} () const
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{class_network_server_ab23b3c67d6434c5031584116ac0ac7ef}{get\+Tcp\+Port}} () const
+\item 
+IPAddress \doxymbox{\hyperlink{class_network_server_a22e9ac43e56bc2b8e7d8396d2a5ad385}{get\+Local\+Ip}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clear\+Buffers}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{trim\+Line}} (char \texorpdfstring{$\ast$}{*}text)
+\item 
+bool \doxymbox{\hyperlink{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e}{read\+One\+Command}} (Ethernet\+Client \&client)
+\item 
+void \doxymbox{\hyperlink{class_network_server_a18044dff2a7b787f1245b247caefe9a2}{handle\+One\+Client}} (Ethernet\+Client client, \doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{Command\+Handler}} command\+Handler)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\+\_\+port}}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\+\_\+ethernet\+Cs\+Pin}}
+\item 
+byte \doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\+\_\+mac\+Address}} \+[6]\+
+\item 
+IPAddress \doxymbox{\hyperlink{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}{\+\_\+fallback\+Ip}}
+\item 
+IPAddress \doxymbox{\hyperlink{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}{\+\_\+dns\+Ip}}
+\item 
+IPAddress \doxymbox{\hyperlink{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}{\+\_\+gateway\+Ip}}
+\item 
+IPAddress \doxymbox{\hyperlink{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}{\+\_\+subnet\+Mask}}
+\item 
+Ethernet\+Server \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\+\_\+server}}
+\item 
+bool \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\+\_\+is\+Dhcp\+Mode}}
+\item 
+char \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\+\_\+command\+Buffer}} \+[64]\+
+\item 
+char \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\+\_\+response\+Buffer}} \+[128]\+
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const unsigned long \doxymbox{\hyperlink{class_network_server_a2237bbaf07e08eca7df0da412b3c94af}{Read\+Timeout\+Ms}} = 800\+UL
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00007}{7}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+\label{class_network_server_doc-typedef-members}
+\Hypertarget{class_network_server_doc-typedef-members}
+\doxysubsection{Member Typedef Documentation}
+\Hypertarget{class_network_server_a68d93dc733590a0935abd041938e5bf5}\index{NetworkServer@{NetworkServer}!CommandHandler@{CommandHandler}}
+\index{CommandHandler@{CommandHandler}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{CommandHandler}{CommandHandler}}
+{\footnotesize\ttfamily \label{class_network_server_a68d93dc733590a0935abd041938e5bf5} 
+typedef void(\texorpdfstring{$\ast$}{*} Network\+Server::\+\+Command\+Handler) (char \texorpdfstring{$\ast$}{*}command, char \texorpdfstring{$\ast$}{*}response, size\+\_\+t response\+Size)}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00010}{10}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+\label{class_network_server_doc-constructors}
+\Hypertarget{class_network_server_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_network_server_a28b639360496550c77d1d815e372f875}\index{NetworkServer@{NetworkServer}!NetworkServer@{NetworkServer}}
+\index{NetworkServer@{NetworkServer}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{NetworkServer()}{NetworkServer()}}
+{\footnotesize\ttfamily \label{class_network_server_a28b639360496550c77d1d815e372f875} 
+Network\+Server::\+\+Network\+Server (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{port}{, }\item[{uint8\+\_\+t}]{ethernet\+Cs\+Pin}{, }\item[{const byte \texorpdfstring{$\ast$}{*}}]{mac\+Address}{, }\item[{const IPAddress \&}]{fallback\+Ip}{, }\item[{const IPAddress \&}]{dns\+Ip}{, }\item[{const IPAddress \&}]{gateway\+Ip}{, }\item[{const IPAddress \&}]{subnet\+Mask}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{6}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00014\ \ \ \ \ :\ \doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\_port}}(port),}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\_ethernetCsPin}}(ethernetCsPin),}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}{\_fallbackIp}}(fallbackIp),}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}{\_dnsIp}}(dnsIp),}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}{\_gatewayIp}}(gatewayIp),}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}{\_subnetMask}}(subnetMask),}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\_server}}(port),}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}}(\textcolor{keyword}{false}) }
+\DoxyCodeLine{00022\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint8\_t\ i\ =\ 0;\ i\ <\ 6;\ i++)}
+\DoxyCodeLine{00024\ \ \ \ \ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\_macAddress}}[i]\ =}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ macAddress[i];}
+\DoxyCodeLine{00027\ \ \ \ \ \}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clearBuffers}}();}
+\DoxyCodeLine{00030\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00044}{\+\_\+dns\+Ip}}, \doxymbox{\hyperlink{_network_server_8h_source_l00039}{\+\_\+ethernet\+Cs\+Pin}}, \doxymbox{\hyperlink{_network_server_8h_source_l00043}{\+\_\+fallback\+Ip}}, \doxymbox{\hyperlink{_network_server_8h_source_l00045}{\+\_\+gateway\+Ip}}, \doxymbox{\hyperlink{_network_server_8h_source_l00050}{\+\_\+is\+Dhcp\+Mode}}, \doxymbox{\hyperlink{_network_server_8h_source_l00041}{\+\_\+mac\+Address}}, \doxymbox{\hyperlink{_network_server_8h_source_l00038}{\+\_\+port}}, \doxymbox{\hyperlink{_network_server_8h_source_l00048}{\+\_\+server}}, \doxymbox{\hyperlink{_network_server_8h_source_l00046}{\+\_\+subnet\+Mask}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00125}{clear\+Buffers()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a28b639360496550c77d1d815e372f875_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_network_server_doc-func-members}
+\Hypertarget{class_network_server_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_network_server_a17c7f2e794806dcfc756410664d0c131}\index{NetworkServer@{NetworkServer}!begin@{begin}}
+\index{begin@{begin}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{class_network_server_a17c7f2e794806dcfc756410664d0c131} 
+void Network\+Server::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{32}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00033\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clearBuffers}}();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}ETH\ INIT\ CS\ D"{}}));}
+\DoxyCodeLine{00037\ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\_ethernetCsPin}});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ Ethernet.init(\doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\_ethernetCsPin}});}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}ETH\ DHCP\ START"{}}));}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{int}\ dhcpResult\ =}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ Ethernet.begin(\doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\_macAddress}});}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}DHCP\ RESULT:\ "{}}));}
+\DoxyCodeLine{00047\ \ \ \ \ Serial.println(dhcpResult);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordflow}{if}\ (dhcpResult\ ==\ 1)}
+\DoxyCodeLine{00050\ \ \ \ \ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}DHCP\ OK"{}}));}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00056\ \ \ \ \ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}DHCP\ FAILED"{}}));}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}STATIC\ FALLBACK\ START"{}}));}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ Ethernet.begin(}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\_macAddress}},}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}{\_fallbackIp}},}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}{\_dnsIp}},}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}{\_gatewayIp}},}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}{\_subnetMask}});}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}STATIC\ FALLBACK\ OK"{}}));}
+\DoxyCodeLine{00070\ \ \ \ \ \}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ delay(100);}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}LOCAL\ IP:\ "{}}));}
+\DoxyCodeLine{00075\ \ \ \ \ Serial.println(Ethernet.localIP());}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}TCP\ PORT:\ "{}}));}
+\DoxyCodeLine{00078\ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\_port}});}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\_server}}.begin();}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ delay(100);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}SERVER\ READY"{}}));}
+\DoxyCodeLine{00085\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00044}{\+\_\+dns\+Ip}}, \doxymbox{\hyperlink{_network_server_8h_source_l00039}{\+\_\+ethernet\+Cs\+Pin}}, \doxymbox{\hyperlink{_network_server_8h_source_l00043}{\+\_\+fallback\+Ip}}, \doxymbox{\hyperlink{_network_server_8h_source_l00045}{\+\_\+gateway\+Ip}}, \doxymbox{\hyperlink{_network_server_8h_source_l00050}{\+\_\+is\+Dhcp\+Mode}}, \doxymbox{\hyperlink{_network_server_8h_source_l00041}{\+\_\+mac\+Address}}, \doxymbox{\hyperlink{_network_server_8h_source_l00038}{\+\_\+port}}, \doxymbox{\hyperlink{_network_server_8h_source_l00048}{\+\_\+server}}, \doxymbox{\hyperlink{_network_server_8h_source_l00046}{\+\_\+subnet\+Mask}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00125}{clear\+Buffers()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a17c7f2e794806dcfc756410664d0c131_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}\index{NetworkServer@{NetworkServer}!clearBuffers@{clearBuffers}}
+\index{clearBuffers@{clearBuffers}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{clearBuffers()}{clearBuffers()}}
+{\footnotesize\ttfamily \label{class_network_server_a1f4617f702e14d754bc6afcbd2667efe} 
+void Network\+Server::\+clear\+Buffers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00125}{125}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00126\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00128\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}}[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00129\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00052}{\+\_\+command\+Buffer}}, and \doxymbox{\hyperlink{_network_server_8h_source_l00053}{\+\_\+response\+Buffer}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00172}{read\+One\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a1f4617f702e14d754bc6afcbd2667efe_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_server_a22e9ac43e56bc2b8e7d8396d2a5ad385}\index{NetworkServer@{NetworkServer}!getLocalIp@{getLocalIp}}
+\index{getLocalIp@{getLocalIp}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{getLocalIp()}{getLocalIp()}}
+{\footnotesize\ttfamily \label{class_network_server_a22e9ac43e56bc2b8e7d8396d2a5ad385} 
+IPAddress Network\+Server::\+get\+Local\+Ip (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00120}{120}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00121\ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordflow}{return}\ Ethernet.localIP();}
+\DoxyCodeLine{00123\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_network_server_ab23b3c67d6434c5031584116ac0ac7ef}\index{NetworkServer@{NetworkServer}!getTcpPort@{getTcpPort}}
+\index{getTcpPort@{getTcpPort}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{getTcpPort()}{getTcpPort()}}
+{\footnotesize\ttfamily \label{class_network_server_ab23b3c67d6434c5031584116ac0ac7ef} 
+uint16\+\_\+t Network\+Server::\+get\+Tcp\+Port (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00115}{115}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00116\ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\_port}};}
+\DoxyCodeLine{00118\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00038}{\+\_\+port}}.
+
+\Hypertarget{class_network_server_a18044dff2a7b787f1245b247caefe9a2}\index{NetworkServer@{NetworkServer}!handleOneClient@{handleOneClient}}
+\index{handleOneClient@{handleOneClient}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{handleOneClient()}{handleOneClient()}}
+{\footnotesize\ttfamily \label{class_network_server_a18044dff2a7b787f1245b247caefe9a2} 
+void Network\+Server::\+handle\+One\+Client (\begin{DoxyParamCaption}\item[{Ethernet\+Client}]{client}{, }\item[{\doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{Command\+Handler}}}]{command\+Handler}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00227}{227}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00230\ \{}
+\DoxyCodeLine{00231\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}CLIENT\ CONNECTED"{}}));}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00233\ \ \ \ \ \textcolor{keywordtype}{bool}\ commandReceived\ =}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e}{readOneCommand}}(client);}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{keywordflow}{if}\ (commandReceived)}
+\DoxyCodeLine{00237\ \ \ \ \ \{}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}COMMAND:\ "{}}));}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}});}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (commandHandler\ !=\ NULL)}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ commandHandler(}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}},}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}},}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}}));}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}},}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ NO\ COMMAND\ HANDLER"{}},}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}})\ -\/\ 1);}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}}[\textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}})\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ client.println(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}});}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}RESPONSE:\ "{}}));}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}});}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ delay(30);}
+\DoxyCodeLine{00264\ \ \ \ \ \}}
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00266\ \ \ \ \ \{}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}NO\ COMMAND\ RECEIVED"{}}));}
+\DoxyCodeLine{00268\ \ \ \ \ \}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ client.stop();}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}CLIENT\ DISCONNECTED"{}}));}
+\DoxyCodeLine{00273\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00052}{\+\_\+command\+Buffer}}, \doxymbox{\hyperlink{_network_server_8h_source_l00053}{\+\_\+response\+Buffer}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00172}{read\+One\+Command()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00087}{poll()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a18044dff2a7b787f1245b247caefe9a2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a18044dff2a7b787f1245b247caefe9a2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_server_aac0bd0ec9424c6b3f25326d709b2f726}\index{NetworkServer@{NetworkServer}!isDhcpMode@{isDhcpMode}}
+\index{isDhcpMode@{isDhcpMode}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{isDhcpMode()}{isDhcpMode()}}
+{\footnotesize\ttfamily \label{class_network_server_aac0bd0ec9424c6b3f25326d709b2f726} 
+bool Network\+Server::\+is\+Dhcp\+Mode (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00110}{110}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00111\ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}};}
+\DoxyCodeLine{00113\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00050}{\+\_\+is\+Dhcp\+Mode}}.
+
+\Hypertarget{class_network_server_a45ce61f4449f90dc743b43e692942738}\index{NetworkServer@{NetworkServer}!poll@{poll}}
+\index{poll@{poll}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{poll()}{poll()}}
+{\footnotesize\ttfamily \label{class_network_server_a45ce61f4449f90dc743b43e692942738} 
+void Network\+Server::\+poll (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{Command\+Handler}}}]{command\+Handler}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00087}{87}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00089\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}})}
+\DoxyCodeLine{00093\ \ \ \ \ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ Ethernet.maintain();}
+\DoxyCodeLine{00095\ \ \ \ \ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ EthernetClient\ client\ =}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\_server}}.available();}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordflow}{if}\ (client)}
+\DoxyCodeLine{00101\ \ \ \ \ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a18044dff2a7b787f1245b247caefe9a2}{handleOneClient}}(}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ client,}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ commandHandler);}
+\DoxyCodeLine{00105\ \ \ \ \ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{00108\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00050}{\+\_\+is\+Dhcp\+Mode}}, \doxymbox{\hyperlink{_network_server_8h_source_l00048}{\+\_\+server}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00227}{handle\+One\+Client()}}, and \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00056}{Reset\+Monitor::\+\+Kick()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a45ce61f4449f90dc743b43e692942738_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e}\index{NetworkServer@{NetworkServer}!readOneCommand@{readOneCommand}}
+\index{readOneCommand@{readOneCommand}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{readOneCommand()}{readOneCommand()}}
+{\footnotesize\ttfamily \label{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e} 
+bool Network\+Server::\+read\+One\+Command (\begin{DoxyParamCaption}\item[{Ethernet\+Client \&}]{client}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00172}{172}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00174\ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clearBuffers}}();}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ index\ =\ 0;}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ startMs\ =}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ millis();}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{keywordflow}{while}\ (millis()\ -\/\ startMs\ <\ \doxymbox{\hyperlink{class_network_server_a2237bbaf07e08eca7df0da412b3c94af}{ReadTimeoutMs}})}
+\DoxyCodeLine{00183\ \ \ \ \ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (client.available()\ >\ 0)}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c\ =}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ client.read();}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)r'})}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{trimLine}}(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}});}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ strlen(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}})\ >\ 0;}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (index\ <\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}})\ -\/\ 1)}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ c;}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ index++;}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ startMs\ =}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ millis();}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ delay(1);}
+\DoxyCodeLine{00218\ \ \ \ \ \}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{trimLine}}(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}});}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{keywordflow}{return}\ strlen(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}})\ >\ 0;}
+\DoxyCodeLine{00225\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_network_server_8h_source_l00052}{\+\_\+command\+Buffer}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00125}{clear\+Buffers()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00056}{Reset\+Monitor::\+\+Kick()}}, \doxymbox{\hyperlink{_network_server_8h_source_l00036}{Read\+Timeout\+Ms}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00131}{trim\+Line()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00227}{handle\+One\+Client()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}\index{NetworkServer@{NetworkServer}!trimLine@{trimLine}}
+\index{trimLine@{trimLine}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{trimLine()}{trimLine()}}
+{\footnotesize\ttfamily \label{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309} 
+void Network\+Server::\+trim\+Line (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8cpp_source_l00131}{131}} of file \doxymbox{\hyperlink{_network_server_8cpp_source}{Network\+Server.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00133\ \{}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordflow}{if}\ (text\ ==\ NULL)}
+\DoxyCodeLine{00135\ \ \ \ \ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00137\ \ \ \ \ \}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ length\ =}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ strlen(text);}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordflow}{while}\ (length\ >\ 0\ \&\&}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ (text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\ '}\ ||}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\(\backslash\)t'}\ ||}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\(\backslash\)r'}\ ||}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\(\backslash\)n'}))}
+\DoxyCodeLine{00147\ \ \ \ \ \{}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ length-\/-\/;}
+\DoxyCodeLine{00150\ \ \ \ \ \}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{char}*\ start\ =}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ text;}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordflow}{while}\ (*start\ ==\ \textcolor{charliteral}{'\ '}\ ||}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ *start\ ==\ \textcolor{charliteral}{'\(\backslash\)t'}\ ||}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ *start\ ==\ \textcolor{charliteral}{'\(\backslash\)r'}\ ||}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ *start\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})}
+\DoxyCodeLine{00159\ \ \ \ \ \{}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ start++;}
+\DoxyCodeLine{00161\ \ \ \ \ \}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordflow}{if}\ (start\ !=\ text)}
+\DoxyCodeLine{00164\ \ \ \ \ \{}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ memmove(}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ text,}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ start,}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ strlen(start)\ +\ 1);}
+\DoxyCodeLine{00169\ \ \ \ \ \}}
+\DoxyCodeLine{00170\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00172}{read\+One\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_network_server_doc-variable-members}
+\Hypertarget{class_network_server_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}\index{NetworkServer@{NetworkServer}!\_commandBuffer@{\_commandBuffer}}
+\index{\_commandBuffer@{\_commandBuffer}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_commandBuffer}{\_commandBuffer}}
+{\footnotesize\ttfamily \label{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc} 
+char Network\+Server::\+\+\_\+command\+Buffer\+[64]\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00052}{52}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00125}{clear\+Buffers()}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00227}{handle\+One\+Client()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00172}{read\+One\+Command()}}.
+
+\Hypertarget{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}\index{NetworkServer@{NetworkServer}!\_dnsIp@{\_dnsIp}}
+\index{\_dnsIp@{\_dnsIp}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_dnsIp}{\_dnsIp}}
+{\footnotesize\ttfamily \label{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654} 
+IPAddress Network\+Server::\+\+\_\+dns\+Ip\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00044}{44}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}.
+
+\Hypertarget{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}\index{NetworkServer@{NetworkServer}!\_ethernetCsPin@{\_ethernetCsPin}}
+\index{\_ethernetCsPin@{\_ethernetCsPin}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_ethernetCsPin}{\_ethernetCsPin}}
+{\footnotesize\ttfamily \label{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d} 
+uint8\+\_\+t Network\+Server::\+\+\_\+ethernet\+Cs\+Pin\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00039}{39}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}.
+
+\Hypertarget{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}\index{NetworkServer@{NetworkServer}!\_fallbackIp@{\_fallbackIp}}
+\index{\_fallbackIp@{\_fallbackIp}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_fallbackIp}{\_fallbackIp}}
+{\footnotesize\ttfamily \label{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a} 
+IPAddress Network\+Server::\+\+\_\+fallback\+Ip\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00043}{43}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}.
+
+\Hypertarget{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}\index{NetworkServer@{NetworkServer}!\_gatewayIp@{\_gatewayIp}}
+\index{\_gatewayIp@{\_gatewayIp}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_gatewayIp}{\_gatewayIp}}
+{\footnotesize\ttfamily \label{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603} 
+IPAddress Network\+Server::\+\+\_\+gateway\+Ip\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00045}{45}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}.
+
+\Hypertarget{class_network_server_a687e64829fca1370df4d87a07cf76987}\index{NetworkServer@{NetworkServer}!\_isDhcpMode@{\_isDhcpMode}}
+\index{\_isDhcpMode@{\_isDhcpMode}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_isDhcpMode}{\_isDhcpMode}}
+{\footnotesize\ttfamily \label{class_network_server_a687e64829fca1370df4d87a07cf76987} 
+bool Network\+Server::\+\+\_\+is\+Dhcp\+Mode\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00050}{50}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00110}{is\+Dhcp\+Mode()}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00087}{poll()}}.
+
+\Hypertarget{class_network_server_a53a775caefbfa55b62f636595a315434}\index{NetworkServer@{NetworkServer}!\_macAddress@{\_macAddress}}
+\index{\_macAddress@{\_macAddress}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_macAddress}{\_macAddress}}
+{\footnotesize\ttfamily \label{class_network_server_a53a775caefbfa55b62f636595a315434} 
+byte Network\+Server::\+\+\_\+mac\+Address\+[6]\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00041}{41}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}.
+
+\Hypertarget{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}\index{NetworkServer@{NetworkServer}!\_port@{\_port}}
+\index{\_port@{\_port}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_port}{\_port}}
+{\footnotesize\ttfamily \label{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5} 
+uint16\+\_\+t Network\+Server::\+\+\_\+port\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00038}{38}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00115}{get\+Tcp\+Port()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}.
+
+\Hypertarget{class_network_server_a1e459689b286fdde3aec810419e6797d}\index{NetworkServer@{NetworkServer}!\_responseBuffer@{\_responseBuffer}}
+\index{\_responseBuffer@{\_responseBuffer}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_responseBuffer}{\_responseBuffer}}
+{\footnotesize\ttfamily \label{class_network_server_a1e459689b286fdde3aec810419e6797d} 
+char Network\+Server::\+\+\_\+response\+Buffer\+[128]\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00053}{53}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00125}{clear\+Buffers()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00227}{handle\+One\+Client()}}.
+
+\Hypertarget{class_network_server_a91afcdd3b047c3f373382508762e075b}\index{NetworkServer@{NetworkServer}!\_server@{\_server}}
+\index{\_server@{\_server}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_server}{\_server}}
+{\footnotesize\ttfamily \label{class_network_server_a91afcdd3b047c3f373382508762e075b} 
+Ethernet\+Server Network\+Server::\+\+\_\+server\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00048}{48}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00087}{poll()}}.
+
+\Hypertarget{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}\index{NetworkServer@{NetworkServer}!\_subnetMask@{\_subnetMask}}
+\index{\_subnetMask@{\_subnetMask}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{\_subnetMask}{\_subnetMask}}
+{\footnotesize\ttfamily \label{class_network_server_aaf446540be0f3a4286ad84cd14d9716a} 
+IPAddress Network\+Server::\+\+\_\+subnet\+Mask\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00046}{46}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00032}{begin()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00006}{Network\+Server()}}.
+
+\Hypertarget{class_network_server_a2237bbaf07e08eca7df0da412b3c94af}\index{NetworkServer@{NetworkServer}!ReadTimeoutMs@{ReadTimeoutMs}}
+\index{ReadTimeoutMs@{ReadTimeoutMs}!NetworkServer@{NetworkServer}}
+\doxysubsubsection{\texorpdfstring{ReadTimeoutMs}{ReadTimeoutMs}}
+{\footnotesize\ttfamily \label{class_network_server_a2237bbaf07e08eca7df0da412b3c94af} 
+const unsigned long Network\+Server::\+\+Read\+Timeout\+Ms = 800\+UL\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_network_server_8h_source_l00036}{36}} of file \doxymbox{\hyperlink{_network_server_8h_source}{Network\+Server.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_network_server_8cpp_source_l00172}{read\+One\+Command()}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+lib/\+\+Network\+Server/\+\doxymbox{\hyperlink{_network_server_8h}{Network\+Server.\+h}}\item 
+lib/\+\+Network\+Server/\+\doxymbox{\hyperlink{_network_server_8cpp}{Network\+Server.\+cpp}}\end{DoxyCompactItemize}

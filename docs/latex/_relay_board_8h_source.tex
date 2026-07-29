@@ -1,0 +1,32 @@
+\doxysection{Relay\+Board.\+h}
+\hypertarget{_relay_board_8h_source}{}\label{_relay_board_8h_source}\index{lib/RelayBoard/RelayBoard.h@{lib/RelayBoard/RelayBoard.h}}
+\doxymbox{\hyperlink{_relay_board_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00005}\doxymbox{\hyperlink{class_relay_board}{00005}}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_relay_board_aeed3ff03d5eb63073460d31da9c96137}{RelayBoard}}}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00006}00006\ \{}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00007}00007\ \ \ \ \ \textcolor{keyword}{private}:\ }
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00008}\doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{00008}}\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{RelayCount}}\ =\ 4;}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00009}\doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{00009}}\ \ \ \ \ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\_pins}}\ [\doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{RelayCount}}];}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00010}\doxymbox{\hyperlink{class_relay_board_a40db6819873c25aa8e4aa8aa0c561289}{00010}}\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_board_a40db6819873c25aa8e4aa8aa0c561289}{\_activeLow}};}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00011}00011\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_board_a2e6df4b75e486317207cfc0e87cdd67f}{writeRelayPin}}(uint8\_t\ relayIndex,\ \textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00013}00013\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00014}00014\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_board_aeed3ff03d5eb63073460d31da9c96137}{RelayBoard}}(}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00015}00015\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ relay1Pin,}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00016}00016\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ relay2Pin,}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00017}00017\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ relay3Pin,}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00018}00018\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ relay4Pin,}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00019}00019\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ activeLow}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00020}00020\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00021}00021\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00022}00022\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_board_a788e80a7bcfde7a149cb5601b8e327d8}{begin}}();}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_board_ae3c7477d98e97bc0cc2f99c96af6c6bd}{setRelay}}(uint8\_t\ relayIndex,\ \textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00025}00025\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_board_ad2d5b5d36e781a22244bb5cfbc67435e}{setAll}}(\textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_board_8h_source_l00026}00026\ \};}
+
+\end{DoxyCode}

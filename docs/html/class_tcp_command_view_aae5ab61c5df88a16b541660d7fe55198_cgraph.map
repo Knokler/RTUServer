@@ -1,0 +1,7 @@
+<map id="TcpCommandView::trim" name="TcpCommandView::trim">
+<area shape="rect" id="Node000001" title="Удаляет пробелы и служебные символы в начале и конце строки." alt="" coords="5,31,167,57"/>
+<area shape="rect" id="Node000002" href="$class_tcp_command_view.html#a7fd2f6ae3dc00947cbc23266658a8317" title="Удаляет пробелы и табуляцию с левой стороны строки." alt="" coords="219,5,402,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,32,206,30,201,31,167,38"/>
+<area shape="rect" id="Node000003" href="$class_tcp_command_view.html#aafa4675dd92d5cf265794daab88aae55" title="Удаляет пробелы, табуляцию и символы конца строки с правой стороны строки." alt="" coords="215,56,407,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,50,202,57,196,57,167,56"/>
+</map>

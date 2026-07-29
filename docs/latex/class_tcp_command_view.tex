@@ -1,0 +1,441 @@
+\doxysection{Tcp\+Command\+View Class Reference}
+\hypertarget{class_tcp_command_view}{}\label{class_tcp_command_view}\index{TcpCommandView@{TcpCommandView}}
+
+
+{\ttfamily \+\#include $<$Tcp\+Command\+View.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{class_tcp_command_view_a4fc5a333539402023406cec975820c0c}{readline}} (Ethernet\+Client \&client, char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Читает одну текстовую команду из TCP-\/соединения. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_tcp_command_view_aa065476a98df05efd45001bfbdffa67d}{writeline}} (Ethernet\+Client \&client, const char \texorpdfstring{$\ast$}{*}line)
+\begin{DoxyCompactList}\small\item\em Отправляет одну строку TCP-\/клиенту. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_tcp_command_view_aae5ab61c5df88a16b541660d7fe55198}{trim}} (char \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Удаляет пробелы и служебные символы в начале и конце строки. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_tcp_command_view_aafa4675dd92d5cf265794daab88aae55}{trim\+Right}} (char \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Удаляет пробелы, табуляцию и символы конца строки с правой стороны строки. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_tcp_command_view_a7fd2f6ae3dc00947cbc23266658a8317}{trim\+Left}} (char \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Удаляет пробелы и табуляцию с левой стороны строки. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \doxymbox{\hyperlink{_tcp_command_view_8h_source_l00006}{6}} of file \doxymbox{\hyperlink{_tcp_command_view_8h_source}{Tcp\+Command\+View.\+h}}.
+
+
+
+\label{class_tcp_command_view_doc-func-members}
+\Hypertarget{class_tcp_command_view_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_tcp_command_view_a4fc5a333539402023406cec975820c0c}\index{TcpCommandView@{TcpCommandView}!readline@{readline}}
+\index{readline@{readline}!TcpCommandView@{TcpCommandView}}
+\doxysubsubsection{\texorpdfstring{readline()}{readline()}}
+{\footnotesize\ttfamily \label{class_tcp_command_view_a4fc5a333539402023406cec975820c0c} 
+bool Tcp\+Command\+View::\+readline (\begin{DoxyParamCaption}\item[{Ethernet\+Client \&}]{client}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{size\+\_\+t}]{buffer\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Читает одну текстовую команду из TCP-\/соединения. 
+
+Метод читает символы из Ethernet\+Client до тех пор, пока:\+
+
+
+\begin{DoxyItemize}
+\item не встретит символ новой строки \textquotesingle{}~\newline
+\textquotesingle{};
+\item не истечёт таймаут;
+\item клиент не отключится.
+\end{DoxyItemize}
+
+Символ \textquotesingle{}\textbackslash{}r\textquotesingle{} игнорируется, поэтому поддерживаются окончания строк:\+
+
+
+\begin{DoxyItemize}
+\item "{}\textbackslash{}n"{}
+\item "{}\textbackslash{}r\textbackslash{}n"{}
+\end{DoxyItemize}
+
+После чтения строка очищается от пробелов и служебных символов в начале и конце.
+
+
+\begin{DoxyParams}{Parameters}
+{\em client} & Подключённый TCP-\/клиент. \\
+\hline
+{\em buffer} & Буфер, куда будет записана команда. \\
+\hline
+{\em buffer\+Size} & Размер буфера в байтах.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true, если получена непустая команда. 
+
+false, если команда не получена, пуста или размер буфера равен нулю. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00028}{28}} of file \doxymbox{\hyperlink{_tcp_command_view_8cpp_source}{Tcp\+Command\+View.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00032\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ \ \ \ \ *\ Нельзя\ записывать\ в\ буфер\ нулевого\ размера. }}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{if}\ (buffer\_size\ ==\ 0)}
+\DoxyCodeLine{00037\ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00039\ \ \ \ \ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ \ \ \ \ *\ Индекс\ следующей\ свободной\ позиции\ в\ буфере. }}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ index\ =\ 0;}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ \ \ \ \ *\ Запоминаем\ время\ начала\ ожидания\ команды. }}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ startedAt\ =\ millis();}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ \ \ \ \ *\ Читаем\ данные,\ пока: }}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ \ \ \ \ *\ -\/\ клиент\ подключён; }}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ \ \ \ \ *\ -\/\ не\ прошёл\ таймаут\ 1000\ мс. }}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordflow}{while}\ (client.connected()\ \&\&\ millis()\ -\/\ startedAt\ <\ 1000UL)}
+\DoxyCodeLine{00058\ \ \ \ \ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00060\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ Обрабатываем\ все\ доступные\ байты. }}
+\DoxyCodeLine{00061\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (client.available())}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00065\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Читаем\ один\ символ\ из\ TCP-\/потока. }}
+\DoxyCodeLine{00066\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c\ =\ client.read();}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00070\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Символ\ возврата\ каретки\ игнорируем. }}
+\DoxyCodeLine{00071\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00072\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Это\ нужно\ для\ строк,\ заканчивающихся\ "{}\(\backslash\)r\(\backslash\)n"{}. }}
+\DoxyCodeLine{00073\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)r'})}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00080\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Символ\ '\(\backslash\)n'\ означает\ конец\ команды. }}
+\DoxyCodeLine{00081\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00085\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\ Завершаем\ C-\/строку\ нулевым\ символом. }}
+\DoxyCodeLine{00086\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ buffer[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00090\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\ Удаляем\ пробелы\ и\ служебные\ символы }}
+\DoxyCodeLine{00091\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\ в\ начале\ и\ конце\ строки. }}
+\DoxyCodeLine{00092\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_tcp_command_view_aae5ab61c5df88a16b541660d7fe55198}{trim}}(buffer);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00096\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\ Возвращаем\ true\ только\ для\ непустой\ команды. }}
+\DoxyCodeLine{00097\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ strlen(buffer)\ >\ 0;}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00102\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Записываем\ символ\ только\ если\ в\ буфере }}
+\DoxyCodeLine{00103\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ осталось\ место\ для\ него\ и\ завершающего\ '\(\backslash\)0'. }}
+\DoxyCodeLine{00104\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (index\ <\ buffer\_size\ -\/\ 1)}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ buffer[index++]\ =\ c;}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00113\ \textcolor{comment}{\ \ \ \ \ *\ Если\ '\(\backslash\)n'\ не\ пришёл,\ но\ какие-\/то\ символы\ были\ получены, }}
+\DoxyCodeLine{00114\ \textcolor{comment}{\ \ \ \ \ *\ всё\ равно\ завершаем\ строку. }}
+\DoxyCodeLine{00115\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00116\ \ \ \ \ buffer[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00119\ \textcolor{comment}{\ \ \ \ \ *\ Очищаем\ строку\ от\ лишних\ пробелов. }}
+\DoxyCodeLine{00120\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00121\ \ \ \ \ \doxymbox{\hyperlink{class_tcp_command_view_aae5ab61c5df88a16b541660d7fe55198}{trim}}(buffer);}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00124\ \textcolor{comment}{\ \ \ \ \ *\ Возвращаем\ true,\ если\ строка\ не\ пустая. }}
+\DoxyCodeLine{00125\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordflow}{return}\ strlen(buffer)\ >\ 0;}
+\DoxyCodeLine{00127\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00152}{trim()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_tcp_command_view_a4fc5a333539402023406cec975820c0c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_tcp_command_view_aae5ab61c5df88a16b541660d7fe55198}\index{TcpCommandView@{TcpCommandView}!trim@{trim}}
+\index{trim@{trim}!TcpCommandView@{TcpCommandView}}
+\doxysubsubsection{\texorpdfstring{trim()}{trim()}}
+{\footnotesize\ttfamily \label{class_tcp_command_view_aae5ab61c5df88a16b541660d7fe55198} 
+void Tcp\+Command\+View::\+trim (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Удаляет пробелы и служебные символы в начале и конце строки. 
+
+Сначала удаляется правая часть строки, затем левая.
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & Изменяемая C-\/строка. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00152}{152}} of file \doxymbox{\hyperlink{_tcp_command_view_8cpp_source}{Tcp\+Command\+View.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00153\ \{}
+\DoxyCodeLine{00154\ \ \ \ \ \doxymbox{\hyperlink{class_tcp_command_view_aafa4675dd92d5cf265794daab88aae55}{trimRight}}(value);}
+\DoxyCodeLine{00155\ \ \ \ \ \doxymbox{\hyperlink{class_tcp_command_view_a7fd2f6ae3dc00947cbc23266658a8317}{trimLeft}}(value);}
+\DoxyCodeLine{00156\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00225}{trim\+Left()}}, and \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00172}{trim\+Right()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00028}{readline()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_tcp_command_view_aae5ab61c5df88a16b541660d7fe55198_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_tcp_command_view_aae5ab61c5df88a16b541660d7fe55198_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_tcp_command_view_a7fd2f6ae3dc00947cbc23266658a8317}\index{TcpCommandView@{TcpCommandView}!trimLeft@{trimLeft}}
+\index{trimLeft@{trimLeft}!TcpCommandView@{TcpCommandView}}
+\doxysubsubsection{\texorpdfstring{trimLeft()}{trimLeft()}}
+{\footnotesize\ttfamily \label{class_tcp_command_view_a7fd2f6ae3dc00947cbc23266658a8317} 
+void Tcp\+Command\+View::\+trim\+Left (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Удаляет пробелы и табуляцию с левой стороны строки. 
+
+Например:\+
+
+"{}   SET R1 ON"{}
+
+превратится в:\+
+
+"{}\+SET R1 ON"{}
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & Изменяемая C-\/строка. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00225}{225}} of file \doxymbox{\hyperlink{_tcp_command_view_8cpp_source}{Tcp\+Command\+View.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00226\ \{}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00228\ \textcolor{comment}{\ \ \ \ \ *\ Получаем\ длину\ строки. }}
+\DoxyCodeLine{00229\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{int}\ length\ =\ strlen(value);}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00233\ \textcolor{comment}{\ \ \ \ \ *\ Ищем\ индекс\ первого\ непробельного\ символа. }}
+\DoxyCodeLine{00234\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{int}\ start\ =\ 0;}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{keywordflow}{while}\ (start\ <\ length)}
+\DoxyCodeLine{00238\ \ \ \ \ \{}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c\ =\ value[start];}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\ '}\ ||\ c\ ==\ \textcolor{charliteral}{'\(\backslash\)t'})}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ start++;}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00249\ \ \ \ \ \}}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00252\ \textcolor{comment}{\ \ \ \ \ *\ Если\ в\ начале\ были\ пробелы, }}
+\DoxyCodeLine{00253\ \textcolor{comment}{\ \ \ \ \ *\ сдвигаем\ строку\ влево. }}
+\DoxyCodeLine{00254\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{00255\ \textcolor{comment}{\ \ \ \ \ *\ memmove()\ безопасен\ при\ перекрывающихся\ областях\ памяти. }}
+\DoxyCodeLine{00256\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keywordflow}{if}\ (start\ >\ 0)}
+\DoxyCodeLine{00258\ \ \ \ \ \{}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ memmove(}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ value,}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ value\ +\ start,}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ length\ -\/\ start\ +\ 1}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00264\ \ \ \ \ \}}
+\DoxyCodeLine{00265\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00152}{trim()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_tcp_command_view_a7fd2f6ae3dc00947cbc23266658a8317_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_tcp_command_view_aafa4675dd92d5cf265794daab88aae55}\index{TcpCommandView@{TcpCommandView}!trimRight@{trimRight}}
+\index{trimRight@{trimRight}!TcpCommandView@{TcpCommandView}}
+\doxysubsubsection{\texorpdfstring{trimRight()}{trimRight()}}
+{\footnotesize\ttfamily \label{class_tcp_command_view_aafa4675dd92d5cf265794daab88aae55} 
+void Tcp\+Command\+View::\+trim\+Right (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Удаляет пробелы, табуляцию и символы конца строки с правой стороны строки. 
+
+Например:\+
+
+"{}\+SET R1 ON   "{}
+
+превратится в:\+
+
+"{}\+SET R1 ON"{}
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & Изменяемая C-\/строка. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00172}{172}} of file \doxymbox{\hyperlink{_tcp_command_view_8cpp_source}{Tcp\+Command\+View.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00173\ \{}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00175\ \textcolor{comment}{\ \ \ \ \ *\ Получаем\ текущую\ длину\ строки. }}
+\DoxyCodeLine{00176\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{int}\ length\ =\ strlen(value);}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00180\ \textcolor{comment}{\ \ \ \ \ *\ Идём\ с\ конца\ строки\ к\ началу. }}
+\DoxyCodeLine{00181\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{keywordflow}{while}\ (length\ >\ 0)}
+\DoxyCodeLine{00183\ \ \ \ \ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00185\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ Читаем\ последний\ символ\ строки. }}
+\DoxyCodeLine{00186\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c\ =\ value[length\ -\/\ 1];}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00190\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ Если\ это\ пробел\ или\ служебный\ символ, }}
+\DoxyCodeLine{00191\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ заменяем\ его\ на\ завершающий\ '\(\backslash\)0'. }}
+\DoxyCodeLine{00192\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\ '}\ ||}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ c\ ==\ \textcolor{charliteral}{'\(\backslash\)t'}\ ||}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ c\ ==\ \textcolor{charliteral}{'\(\backslash\)n'}\ ||}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ c\ ==\ \textcolor{charliteral}{'\(\backslash\)r'})}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ value[length\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ length-\/-\/;}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00204\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Первый\ нормальный\ символ\ завершает\ очистку. }}
+\DoxyCodeLine{00205\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00208\ \ \ \ \ \}}
+\DoxyCodeLine{00209\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00152}{trim()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_tcp_command_view_aafa4675dd92d5cf265794daab88aae55_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_tcp_command_view_aa065476a98df05efd45001bfbdffa67d}\index{TcpCommandView@{TcpCommandView}!writeline@{writeline}}
+\index{writeline@{writeline}!TcpCommandView@{TcpCommandView}}
+\doxysubsubsection{\texorpdfstring{writeline()}{writeline()}}
+{\footnotesize\ttfamily \label{class_tcp_command_view_aa065476a98df05efd45001bfbdffa67d} 
+void Tcp\+Command\+View::\+writeline (\begin{DoxyParamCaption}\item[{Ethernet\+Client \&}]{client}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{line}{}\end{DoxyParamCaption})}
+
+
+
+Отправляет одну строку TCP-\/клиенту. 
+
+Метод использует println(), поэтому после текста автоматически добавляются символы конца строки.
+
+
+\begin{DoxyParams}{Parameters}
+{\em client} & Подключённый TCP-\/клиент. \\
+\hline
+{\em line} & Строка ответа, завершённая символом \textquotesingle{}\textbackslash{}0\textquotesingle{}. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_tcp_command_view_8cpp_source_l00138}{138}} of file \doxymbox{\hyperlink{_tcp_command_view_8cpp_source}{Tcp\+Command\+View.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00139\ \{}
+\DoxyCodeLine{00140\ \ \ \ \ client.println(line);}
+\DoxyCodeLine{00141\ \}}
+
+\end{DoxyCode}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+lib/\+\+Net\+Power\+View/\+\doxymbox{\hyperlink{_tcp_command_view_8h}{Tcp\+Command\+View.\+h}}\item 
+lib/\+\+Net\+Power\+View/\+\doxymbox{\hyperlink{_tcp_command_view_8cpp}{Tcp\+Command\+View.\+cpp}}\end{DoxyCompactItemize}

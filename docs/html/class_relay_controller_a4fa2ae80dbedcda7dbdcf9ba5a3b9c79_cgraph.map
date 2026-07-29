@@ -1,0 +1,7 @@
+<map id="RelayController::writeRelaysResponse" name="RelayController::writeRelaysResponse">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,35,194,77"/>
+<area shape="rect" id="Node000002" href="$class_relay_controller.html#a992055bd6708721f0c34dfafa3360e07" title=" " alt="" coords="250,5,421,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,42,237,39,232,40,195,47"/>
+<area shape="rect" id="Node000003" href="$class_relay_controller.html#afd9bb21d14f65442628ce51ac7f1e6d8" title=" " alt="" coords="242,72,429,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,65,229,72,224,72,194,70"/>
+</map>

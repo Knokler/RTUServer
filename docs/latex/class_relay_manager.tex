@@ -1,0 +1,456 @@
+\doxysection{Relay\+Manager Class Reference}
+\hypertarget{class_relay_manager}{}\label{class_relay_manager}\index{RelayManager@{RelayManager}}
+
+
+{\ttfamily \+\#include $<$Relay\+Manager.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_relay_manager_a41507877625e1d783329bfdd4593e8b1}{Relay\+Manager}} (const \texorpdfstring{$\ast$}{*}uint8\+\_\+t relays\+Pins, bool active\+Low) void begin()
+\item 
+bool \doxymbox{\hyperlink{class_relay_manager_ad73fe33734b68e55687326dff91a862f}{set\+Device\+State}} (uint8\+\_\+t relay\+Index, bool device\+State)
+\begin{DoxyCompactList}\small\item\em Функция установки состояния отдельного устройства \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a7479aebf609d1d58a7720261393552a4}{toggle\+Device\+State}} (uint8\+\_\+t relay\+Index)
+\begin{DoxyCompactList}\small\item\em Функция переключения состояния отдельного устройства \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_relay_manager_a42c418b57581220619109d4f0ca6a068}{set\+All\+Device\+State}} (bool device\+State)
+\begin{DoxyCompactList}\small\item\em установает Устройства \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a1d2882e1fcd1fe509f5e41563a656264}{get\+Device\+State}} (uint8\+\_\+t relay\+Index) const
+\begin{DoxyCompactList}\small\item\em получение статуса подключеного устройства \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a2b52b998668b6e0add5c6ae0b21bacfd}{get\+Coil\+State}} (uint relay\+Index) const
+\begin{DoxyCompactList}\small\item\em Получение статуса полярности катушки NC/\+\+NO. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_relay_manager_ab5b9610796f16162c0bcd3f247bf5c18}{set\+Contact\+Mode}} (uint8\+\_\+t relay\+Index, bool normally\+Closed)
+\begin{DoxyCompactList}\small\item\em Установка типа подключения устройства к контакту \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_relay_manager_aac5bea4738627c3a66b55259660152df}{set\+All\+Contact\+Mode}} (bool normally\+Closed)
+\begin{DoxyCompactList}\small\item\em Установка мода всех контактов \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a61ce40d96c311bb15c908b19328101dc}{is\+Normally\+Closed}} (uint8\+\_\+t relay\+Index) const
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_relay_manager_addb679aae0d79a7752d2a5f9fd759134}{get\+Contact\+Mode\+Text}} (uint8\+\_\+t relay\+Index) const
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{class_relay_manager_a5ca41f82fe8b5d336541fed2e4690e15}{get\+Invert\+Mask}} () const
+\item 
+unsigned long \doxymbox{\hyperlink{class_relay_manager_a20e134811313986c891f5eaab468fc68}{get\+Switch\+Counter}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const uint8\+\_\+t \doxymbox{\hyperlink{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06}{Relay\+Count}} = 4
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a4c0a64242a540bb837aa3218e94ea9db}{is\+Valid\+Index}} (uint8\+\_\+t relay\+Index, bool coil\+State)
+\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a1d385b9e0839902c0eb213069904338b}{write\+Hardware}} (uint8\+\_\+t relay\+Index, bool device\+State) const
+\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a796f0ab71929ef4b64042fa63ff9964f}{convert\+Coil\+State\+To\+Device\+State}} (uint8\+\_\+t relay\+Index, bool coil\+State) const
+\begin{DoxyCompactList}\small\item\em конвертер состояния реле в состояние устройства \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a093fa253d81866d438c065fe80598c5d}{convert\+Device\+State\+To\+Coil\+State}} (uint8\+\_\+t relay\+Index, bool device\+State) const
+\begin{DoxyCompactList}\small\item\em Конвертер состояния устройства в состояние реле \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_relay_manager_a66df7714739c144fc7d906b0fd0992dc}{load\+Config}} ()
+\begin{DoxyCompactList}\small\item\em Чтение стиля контактов из EEPROM. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_relay_manager_a127e9425904e9a2c51515f9395dee5f0}{safe\+Config}} ()
+\begin{DoxyCompactList}\small\item\em Запись параметров состояния стиля контакта в EEPROM. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_relay_manager_afa518de99ecb8a3345f48e5761219fcb}{set\+Default\+Config}} ()
+\item 
+void \doxymbox{\hyperlink{class_relay_manager_a810d16276d6233ed30789e6bedfd8f45}{apply\+Invert\+Mask}} (uint8\+\_\+t Mask)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{class_relay_manager_a9e164dce0ceaf86a1250f55326450190}{\+\_\+relay\+Pins}} \+[\doxymbox{\hyperlink{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06}{Relay\+Count}}]\+
+\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a24e1bd250e3f8ba798d80d135e8814da}{\+\_\+active\+Low}}
+\item 
+bool \doxymbox{\hyperlink{class_relay_manager_a79d4e234ede713b4d8391c5cd52366aa}{\+\_\+coil\+State}} \+[\doxymbox{\hyperlink{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06}{Relay\+Count}}]\+
+\item 
+bool \doxymbox{\hyperlink{class_relay_manager_af34c8dbde48b71d429fa5d901e0f86fa}{\+\_\+normalle\+Closed}}
+\item 
+unsigned long \doxymbox{\hyperlink{class_relay_manager_a80d7e11e11dcf8d6423a38d560bd7c63}{\+\_\+switch\+Counter}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8h_source_l00006}{6}} of file \doxymbox{\hyperlink{_relay_manager_8h_source}{Relay\+Manager.\+h}}.
+
+
+
+\label{class_relay_manager_doc-constructors}
+\Hypertarget{class_relay_manager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_relay_manager_a41507877625e1d783329bfdd4593e8b1}\index{RelayManager@{RelayManager}!RelayManager@{RelayManager}}
+\index{RelayManager@{RelayManager}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{RelayManager()}{RelayManager()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a41507877625e1d783329bfdd4593e8b1} 
+Relay\+Manager::\+\+Relay\+Manager (\begin{DoxyParamCaption}\item[{const \texorpdfstring{$\ast$}{*}uint8\+\_\+t}]{relays\+Pins}{, }\item[{bool}]{active\+Low}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8cpp_source_l00013}{13}} of file \doxymbox{\hyperlink{_relay_manager_8cpp_source}{Relay\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{class_relay_manager_a24e1bd250e3f8ba798d80d135e8814da}{\_activeLow}}(activeLow),\ \doxymbox{\hyperlink{class_relay_manager_a80d7e11e11dcf8d6423a38d560bd7c63}{\_switchCounter}}(0)\  }
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordflow}{for}(uint8\_t\ i\ =\ 0;\ i<\doxymbox{\hyperlink{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06}{RelayCount}};i++)}
+\DoxyCodeLine{00017\ \ \ \ \ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_manager_a9e164dce0ceaf86a1250f55326450190}{\_relayPins}}[i]\ =\ relayPins[i];}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_manager_a79d4e234ede713b4d8391c5cd52366aa}{\_coilState}}[i]\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \_normallyClosed[i]\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00021\ \ \ \ \ \}}
+\DoxyCodeLine{00022\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_manager_8h_source_l00054}{\+\_\+active\+Low}}, \doxymbox{\hyperlink{_relay_manager_8h_source_l00058}{\+\_\+coil\+State}}, \doxymbox{\hyperlink{_relay_manager_8h_source_l00053}{\+\_\+relay\+Pins}}, \doxymbox{\hyperlink{_relay_manager_8h_source_l00063}{\+\_\+switch\+Counter}}, and \doxymbox{\hyperlink{_relay_manager_8h_source_l00009}{Relay\+Count}}.
+
+
+
+\label{class_relay_manager_doc-func-members}
+\Hypertarget{class_relay_manager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_relay_manager_a810d16276d6233ed30789e6bedfd8f45}\index{RelayManager@{RelayManager}!applyInvertMask@{applyInvertMask}}
+\index{applyInvertMask@{applyInvertMask}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{applyInvertMask()}{applyInvertMask()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a810d16276d6233ed30789e6bedfd8f45} 
+void Relay\+Manager::\+apply\+Invert\+Mask (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{Mask}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_relay_manager_a796f0ab71929ef4b64042fa63ff9964f}\index{RelayManager@{RelayManager}!convertCoilStateToDeviceState@{convertCoilStateToDeviceState}}
+\index{convertCoilStateToDeviceState@{convertCoilStateToDeviceState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{convertCoilStateToDeviceState()}{convertCoilStateToDeviceState()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a796f0ab71929ef4b64042fa63ff9964f} 
+bool Relay\+Manager::\+convert\+Coil\+State\+To\+Device\+State (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{coil\+State}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+конвертер состояния реле в состояние устройства 
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & номер реле \\
+\hline
+{\em coil\+State} & состояние реле \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Состояния устройства 
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_a093fa253d81866d438c065fe80598c5d}\index{RelayManager@{RelayManager}!convertDeviceStateToCoilState@{convertDeviceStateToCoilState}}
+\index{convertDeviceStateToCoilState@{convertDeviceStateToCoilState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{convertDeviceStateToCoilState()}{convertDeviceStateToCoilState()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a093fa253d81866d438c065fe80598c5d} 
+bool Relay\+Manager::\+convert\+Device\+State\+To\+Coil\+State (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{device\+State}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Конвертер состояния устройства в состояние реле 
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & номер реле \\
+\hline
+{\em device\+State} & Состояние устройства \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Состояние устройства 
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_a2b52b998668b6e0add5c6ae0b21bacfd}\index{RelayManager@{RelayManager}!getCoilState@{getCoilState}}
+\index{getCoilState@{getCoilState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{getCoilState()}{getCoilState()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a2b52b998668b6e0add5c6ae0b21bacfd} 
+bool Relay\+Manager::\+get\+Coil\+State (\begin{DoxyParamCaption}\item[{uint}]{relay\+Index}{}\end{DoxyParamCaption}) const}
+
+
+
+Получение статуса полярности катушки NC/\+\+NO. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & Номер отдельного реле \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+логическое состояние вывода 
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_addb679aae0d79a7752d2a5f9fd759134}\index{RelayManager@{RelayManager}!getContactModeText@{getContactModeText}}
+\index{getContactModeText@{getContactModeText}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{getContactModeText()}{getContactModeText()}}
+{\footnotesize\ttfamily \label{class_relay_manager_addb679aae0d79a7752d2a5f9fd759134} 
+const char \texorpdfstring{$\ast$}{*} Relay\+Manager::\+get\+Contact\+Mode\+Text (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_relay_manager_a1d2882e1fcd1fe509f5e41563a656264}\index{RelayManager@{RelayManager}!getDeviceState@{getDeviceState}}
+\index{getDeviceState@{getDeviceState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{getDeviceState()}{getDeviceState()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a1d2882e1fcd1fe509f5e41563a656264} 
+bool Relay\+Manager::\+get\+Device\+State (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{}\end{DoxyParamCaption}) const}
+
+
+
+получение статуса подключеного устройства 
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & номер реле \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+состояние реле 
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_a5ca41f82fe8b5d336541fed2e4690e15}\index{RelayManager@{RelayManager}!getInvertMask@{getInvertMask}}
+\index{getInvertMask@{getInvertMask}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{getInvertMask()}{getInvertMask()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a5ca41f82fe8b5d336541fed2e4690e15} 
+uint8\+\_\+t Relay\+Manager::\+get\+Invert\+Mask (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_relay_manager_a20e134811313986c891f5eaab468fc68}\index{RelayManager@{RelayManager}!getSwitchCounter@{getSwitchCounter}}
+\index{getSwitchCounter@{getSwitchCounter}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{getSwitchCounter()}{getSwitchCounter()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a20e134811313986c891f5eaab468fc68} 
+unsigned long Relay\+Manager::\+get\+Switch\+Counter (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_relay_manager_a61ce40d96c311bb15c908b19328101dc}\index{RelayManager@{RelayManager}!isNormallyClosed@{isNormallyClosed}}
+\index{isNormallyClosed@{isNormallyClosed}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{isNormallyClosed()}{isNormallyClosed()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a61ce40d96c311bb15c908b19328101dc} 
+bool Relay\+Manager::\+is\+Normally\+Closed (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_a4c0a64242a540bb837aa3218e94ea9db}\index{RelayManager@{RelayManager}!isValidIndex@{isValidIndex}}
+\index{isValidIndex@{isValidIndex}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{isValidIndex()}{isValidIndex()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a4c0a64242a540bb837aa3218e94ea9db} 
+bool Relay\+Manager::\+is\+Valid\+Index (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{coil\+State}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8cpp_source_l00074}{74}} of file \doxymbox{\hyperlink{_relay_manager_8cpp_source}{Relay\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ relayIndex\ <\ RelayManadger::RelayCount;}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_relay_manager_a66df7714739c144fc7d906b0fd0992dc}\index{RelayManager@{RelayManager}!loadConfig@{loadConfig}}
+\index{loadConfig@{loadConfig}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{loadConfig()}{loadConfig()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a66df7714739c144fc7d906b0fd0992dc} 
+void Relay\+Manager::\+load\+Config (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Чтение стиля контактов из EEPROM. 
+
+\Hypertarget{class_relay_manager_a127e9425904e9a2c51515f9395dee5f0}\index{RelayManager@{RelayManager}!safeConfig@{safeConfig}}
+\index{safeConfig@{safeConfig}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{safeConfig()}{safeConfig()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a127e9425904e9a2c51515f9395dee5f0} 
+void Relay\+Manager::\+safe\+Config (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Запись параметров состояния стиля контакта в EEPROM. 
+
+\Hypertarget{class_relay_manager_aac5bea4738627c3a66b55259660152df}\index{RelayManager@{RelayManager}!setAllContactMode@{setAllContactMode}}
+\index{setAllContactMode@{setAllContactMode}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{setAllContactMode()}{setAllContactMode()}}
+{\footnotesize\ttfamily \label{class_relay_manager_aac5bea4738627c3a66b55259660152df} 
+void Relay\+Manager::\+set\+All\+Contact\+Mode (\begin{DoxyParamCaption}\item[{bool}]{normally\+Closed}{}\end{DoxyParamCaption})}
+
+
+
+Установка мода всех контактов 
+
+
+\begin{DoxyParams}{Parameters}
+{\em normally\+Closed} & флаг NC true \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_relay_manager_a42c418b57581220619109d4f0ca6a068}\index{RelayManager@{RelayManager}!setAllDeviceState@{setAllDeviceState}}
+\index{setAllDeviceState@{setAllDeviceState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{setAllDeviceState()}{setAllDeviceState()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a42c418b57581220619109d4f0ca6a068} 
+void Relay\+Manager::\+set\+All\+Device\+State (\begin{DoxyParamCaption}\item[{bool}]{device\+State}{}\end{DoxyParamCaption})}
+
+
+
+установает Устройства 
+
+
+\begin{DoxyParams}{Parameters}
+{\em device\+State} & состояние реле \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_relay_manager_ab5b9610796f16162c0bcd3f247bf5c18}\index{RelayManager@{RelayManager}!setContactMode@{setContactMode}}
+\index{setContactMode@{setContactMode}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{setContactMode()}{setContactMode()}}
+{\footnotesize\ttfamily \label{class_relay_manager_ab5b9610796f16162c0bcd3f247bf5c18} 
+bool Relay\+Manager::\+set\+Contact\+Mode (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{normally\+Closed}{}\end{DoxyParamCaption})}
+
+
+
+Установка типа подключения устройства к контакту 
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & номер реле \\
+\hline
+{\em normally\+Closed} & NC/\+\+NO \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_afa518de99ecb8a3345f48e5761219fcb}\index{RelayManager@{RelayManager}!setDefaultConfig@{setDefaultConfig}}
+\index{setDefaultConfig@{setDefaultConfig}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{setDefaultConfig()}{setDefaultConfig()}}
+{\footnotesize\ttfamily \label{class_relay_manager_afa518de99ecb8a3345f48e5761219fcb} 
+void Relay\+Manager::\+set\+Default\+Config (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_relay_manager_ad73fe33734b68e55687326dff91a862f}\index{RelayManager@{RelayManager}!setDeviceState@{setDeviceState}}
+\index{setDeviceState@{setDeviceState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{setDeviceState()}{setDeviceState()}}
+{\footnotesize\ttfamily \label{class_relay_manager_ad73fe33734b68e55687326dff91a862f} 
+bool Relay\+Manager::\+set\+Device\+State (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{device\+State}{}\end{DoxyParamCaption})}
+
+
+
+Функция установки состояния отдельного устройства 
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & номер реле \\
+\hline
+{\em device\+State} & Стутус устройства \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_a7479aebf609d1d58a7720261393552a4}\index{RelayManager@{RelayManager}!toggleDeviceState@{toggleDeviceState}}
+\index{toggleDeviceState@{toggleDeviceState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{toggleDeviceState()}{toggleDeviceState()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a7479aebf609d1d58a7720261393552a4} 
+bool Relay\+Manager::\+toggle\+Device\+State (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{}\end{DoxyParamCaption})}
+
+
+
+Функция переключения состояния отдельного устройства 
+
+
+\begin{DoxyParams}{Parameters}
+{\em relay\+Index} & номер отдельного реле \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_relay_manager_a1d385b9e0839902c0eb213069904338b}\index{RelayManager@{RelayManager}!writeHardware@{writeHardware}}
+\index{writeHardware@{writeHardware}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{writeHardware()}{writeHardware()}}
+{\footnotesize\ttfamily \label{class_relay_manager_a1d385b9e0839902c0eb213069904338b} 
+bool Relay\+Manager::\+write\+Hardware (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{device\+State}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{class_relay_manager_doc-variable-members}
+\Hypertarget{class_relay_manager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_relay_manager_a24e1bd250e3f8ba798d80d135e8814da}\index{RelayManager@{RelayManager}!\_activeLow@{\_activeLow}}
+\index{\_activeLow@{\_activeLow}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{\_activeLow}{\_activeLow}}
+{\footnotesize\ttfamily \label{class_relay_manager_a24e1bd250e3f8ba798d80d135e8814da} 
+bool Relay\+Manager::\+\+\_\+active\+Low\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8h_source_l00054}{54}} of file \doxymbox{\hyperlink{_relay_manager_8h_source}{Relay\+Manager.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_manager_8cpp_source_l00013}{Relay\+Manager()}}.
+
+\Hypertarget{class_relay_manager_a79d4e234ede713b4d8391c5cd52366aa}\index{RelayManager@{RelayManager}!\_coilState@{\_coilState}}
+\index{\_coilState@{\_coilState}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{\_coilState}{\_coilState}}
+{\footnotesize\ttfamily \label{class_relay_manager_a79d4e234ede713b4d8391c5cd52366aa} 
+bool Relay\+Manager::\+\+\_\+coil\+State\+[\doxymbox{\hyperlink{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06}{Relay\+Count}}]\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8h_source_l00058}{58}} of file \doxymbox{\hyperlink{_relay_manager_8h_source}{Relay\+Manager.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_manager_8cpp_source_l00013}{Relay\+Manager()}}.
+
+\Hypertarget{class_relay_manager_af34c8dbde48b71d429fa5d901e0f86fa}\index{RelayManager@{RelayManager}!\_normalleClosed@{\_normalleClosed}}
+\index{\_normalleClosed@{\_normalleClosed}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{\_normalleClosed}{\_normalleClosed}}
+{\footnotesize\ttfamily \label{class_relay_manager_af34c8dbde48b71d429fa5d901e0f86fa} 
+bool Relay\+Manager::\+\+\_\+normalle\+Closed\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8h_source_l00061}{61}} of file \doxymbox{\hyperlink{_relay_manager_8h_source}{Relay\+Manager.\+h}}.
+
+\Hypertarget{class_relay_manager_a9e164dce0ceaf86a1250f55326450190}\index{RelayManager@{RelayManager}!\_relayPins@{\_relayPins}}
+\index{\_relayPins@{\_relayPins}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{\_relayPins}{\_relayPins}}
+{\footnotesize\ttfamily \label{class_relay_manager_a9e164dce0ceaf86a1250f55326450190} 
+uint8\+\_\+t Relay\+Manager::\+\+\_\+relay\+Pins\+[\doxymbox{\hyperlink{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06}{Relay\+Count}}]\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8h_source_l00053}{53}} of file \doxymbox{\hyperlink{_relay_manager_8h_source}{Relay\+Manager.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_manager_8cpp_source_l00013}{Relay\+Manager()}}.
+
+\Hypertarget{class_relay_manager_a80d7e11e11dcf8d6423a38d560bd7c63}\index{RelayManager@{RelayManager}!\_switchCounter@{\_switchCounter}}
+\index{\_switchCounter@{\_switchCounter}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{\_switchCounter}{\_switchCounter}}
+{\footnotesize\ttfamily \label{class_relay_manager_a80d7e11e11dcf8d6423a38d560bd7c63} 
+unsigned long Relay\+Manager::\+\+\_\+switch\+Counter\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8h_source_l00063}{63}} of file \doxymbox{\hyperlink{_relay_manager_8h_source}{Relay\+Manager.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_manager_8cpp_source_l00013}{Relay\+Manager()}}.
+
+\Hypertarget{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06}\index{RelayManager@{RelayManager}!RelayCount@{RelayCount}}
+\index{RelayCount@{RelayCount}!RelayManager@{RelayManager}}
+\doxysubsubsection{\texorpdfstring{RelayCount}{RelayCount}}
+{\footnotesize\ttfamily \label{class_relay_manager_aca24ee6269367ec6a46ab845d5d81c06} 
+const uint8\+\_\+t Relay\+Manager::\+\+Relay\+Count = 4\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_manager_8h_source_l00009}{9}} of file \doxymbox{\hyperlink{_relay_manager_8h_source}{Relay\+Manager.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_manager_8cpp_source_l00013}{Relay\+Manager()}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+lib/\+\+Relay\+Manager/\+\doxymbox{\hyperlink{_relay_manager_8h}{Relay\+Manager.\+h}}\item 
+lib/\+\+Relay\+Manager/\+\doxymbox{\hyperlink{_relay_manager_8cpp}{Relay\+Manager.\+cpp}}\end{DoxyCompactItemize}

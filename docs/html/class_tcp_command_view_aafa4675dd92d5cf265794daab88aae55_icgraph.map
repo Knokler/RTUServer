@@ -1,0 +1,7 @@
+<map id="TcpCommandView::trimRight" name="TcpCommandView::trimRight">
+<area shape="rect" id="Node000001" title="Удаляет пробелы, табуляцию и символы конца строки с правой стороны строки." alt="" coords="447,5,639,32"/>
+<area shape="rect" id="Node000002" href="$class_tcp_command_view.html#aae5ab61c5df88a16b541660d7fe55198" title="Удаляет пробелы и служебные символы в начале и конце строки." alt="" coords="238,5,399,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,19,400,21,399,16,434,19"/>
+<area shape="rect" id="Node000003" href="$class_tcp_command_view.html#a4fc5a333539402023406cec975820c0c" title="Читает одну текстовую команду из TCP&#45;соединения." alt="" coords="5,5,190,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="219,19,190,21,190,16,224,19"/>
+</map>

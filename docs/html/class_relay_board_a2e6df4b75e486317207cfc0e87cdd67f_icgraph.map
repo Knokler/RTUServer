@@ -1,0 +1,7 @@
+<map id="RelayBoard::writeRelayPin" name="RelayBoard::writeRelayPin">
+<area shape="rect" id="Node000001" title=" " alt="" coords="360,5,538,32"/>
+<area shape="rect" id="Node000002" href="$class_relay_board.html#ad2d5b5d36e781a22244bb5cfbc67435e" title=" " alt="" coords="182,5,312,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="342,19,313,21,312,16,347,19"/>
+<area shape="rect" id="Node000003" href="$class_relay_board.html#a788e80a7bcfde7a149cb5601b8e327d8" title=" " alt="" coords="5,5,134,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="164,19,134,21,134,16,169,18"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="ResetMonitor::Kick" name="ResetMonitor::Kick">
+<area shape="rect" id="Node000001" title=" " alt="" coords="689,56,823,83"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#afe461d27b9c48d5921c00d521181f12f" title=" " alt="" coords="506,5,551,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="675,52,551,26,552,21,681,52"/>
+<area shape="rect" id="Node000003" href="$class_network_server.html#a45ce61f4449f90dc743b43e692942738" title=" " alt="" coords="5,85,142,112"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="674,75,142,98,142,93,674,70"/>
+<area shape="rect" id="Node000004" href="$class_network_server.html#a53698fbd8b3f8d9439c8bb8acc18df5e" title=" " alt="" coords="416,111,641,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="685,86,588,113,587,107,680,87"/>
+<area shape="rect" id="Node000005" href="$class_network_server.html#a18044dff2a7b787f1245b247caefe9a2" title=" " alt="" coords="190,107,368,149"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="398,126,368,129,368,124,403,126"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="172,113,142,111,142,106,177,113"/>
+</map>

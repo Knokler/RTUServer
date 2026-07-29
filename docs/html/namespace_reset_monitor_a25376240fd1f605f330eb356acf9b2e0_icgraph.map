@@ -1,0 +1,9 @@
+<map id="ResetMonitor::GetLastMarker" name="ResetMonitor::GetLastMarker">
+<area shape="rect" id="Node000001" title=" " alt="" coords="274,31,467,57"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#a70f0663282b80066f8261ad88e356d16" title=" " alt="" coords="99,5,226,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,31,226,29,226,24,261,30"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title=" " alt="" coords="136,56,189,83"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="261,57,190,69,189,64,256,58"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#afe461d27b9c48d5921c00d521181f12f" title=" " alt="" coords="5,5,51,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,20,52,21,50,16,85,17"/>
+</map>

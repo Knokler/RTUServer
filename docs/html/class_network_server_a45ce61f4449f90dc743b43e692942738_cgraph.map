@@ -1,0 +1,14 @@
+<map id="NetworkServer::poll" name="NetworkServer::poll">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,83,142,109"/>
+<area shape="rect" id="Node000002" href="$class_network_server.html#a18044dff2a7b787f1245b247caefe9a2" title=" " alt="" coords="190,45,368,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,84,176,81,171,82,143,89"/>
+<area shape="rect" id="Node000005" href="$namespace_reset_monitor.html#add4663cc249101d8452bde5b5881d1ce" title=" " alt="" coords="715,108,849,135"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="142,96,700,116,700,121,142,101"/>
+<area shape="rect" id="Node000003" href="$class_network_server.html#a53698fbd8b3f8d9439c8bb8acc18df5e" title=" " alt="" coords="416,55,641,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,64,403,67,398,68,369,70"/>
+<area shape="rect" id="Node000004" href="$class_network_server.html#a1f4617f702e14d754bc6afcbd2667efe" title=" " alt="" coords="689,5,875,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="600,51,692,36,697,35,601,57"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="595,79,703,104,698,104,595,85"/>
+<area shape="rect" id="Node000006" href="$class_network_server.html#ac542d3c6d23ce2d18cd8bcaa0b6bc309" title=" " alt="" coords="701,56,863,83"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="642,66,688,69,682,69,642,71"/>
+</map>

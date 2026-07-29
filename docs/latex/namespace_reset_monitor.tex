@@ -1,0 +1,327 @@
+\doxysection{Reset\+Monitor Namespace Reference}
+\hypertarget{namespace_reset_monitor}{}\label{namespace_reset_monitor}\index{ResetMonitor@{ResetMonitor}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{namespace_reset_monitor_adb12a68bf1d96962414188f8309b330d}{Prepare}} ()
+\item 
+void \doxymbox{\hyperlink{namespace_reset_monitor_abbe2d954bedef5b603634d055befea3e}{Enable}} ()
+\item 
+void \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{Kick}} ()
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{namespace_reset_monitor_aed2276889e3d07e524797cfc324cab36}{Mark\+Test\+Wdt}} ()
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{namespace_reset_monitor_a25376240fd1f605f330eb356acf9b2e0}{Get\+Last\+Marker}} ()
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{namespace_reset_monitor_a7cddc05538d2e7fe607dcd0ab07b8dc1}{Get\+Test\+Marker}} ()
+\item 
+int \doxymbox{\hyperlink{namespace_reset_monitor_a4d785c2398c121a41b0b60305b003cb9}{Get\+Marker\+Address}} ()
+\item 
+bool \doxymbox{\hyperlink{namespace_reset_monitor_a6b02c48afcf24f1c5e91d522ec1cf336}{Was\+Watchdog\+Reset}} ()
+\item 
+bool \doxymbox{\hyperlink{namespace_reset_monitor_a446105c2c14e63436e33142b6f65af8f}{Was\+Test\+Wdt\+Command}} ()
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{namespace_reset_monitor_a76073064447a00161e5f83c6e104c6b4}{Get\+Last\+Reset\+Text}} ()
+\end{DoxyCompactItemize}
+
+
+\label{namespace_reset_monitor_doc-func-members}
+\Hypertarget{namespace_reset_monitor_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespace_reset_monitor_abbe2d954bedef5b603634d055befea3e}\index{ResetMonitor@{ResetMonitor}!Enable@{Enable}}
+\index{Enable@{Enable}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{Enable()}{Enable()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_abbe2d954bedef5b603634d055befea3e} 
+void Reset\+Monitor::\+\+Enable (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00051}{51}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00052\ \ \ \ \ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ wdt\_enable(WDTO\_8S);}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00550}{setup()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=267pt]{namespace_reset_monitor_abbe2d954bedef5b603634d055befea3e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_a25376240fd1f605f330eb356acf9b2e0}\index{ResetMonitor@{ResetMonitor}!GetLastMarker@{GetLastMarker}}
+\index{GetLastMarker@{GetLastMarker}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{GetLastMarker()}{GetLastMarker()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_a25376240fd1f605f330eb356acf9b2e0} 
+uint8\+\_\+t Reset\+Monitor::\+\+Get\+Last\+Marker (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00072}{72}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00073\ \ \ \ \ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ lastResetMarker;}
+\DoxyCodeLine{00075\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00550}{setup()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_reset_monitor_a25376240fd1f605f330eb356acf9b2e0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_a76073064447a00161e5f83c6e104c6b4}\index{ResetMonitor@{ResetMonitor}!GetLastResetText@{GetLastResetText}}
+\index{GetLastResetText@{GetLastResetText}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{GetLastResetText()}{GetLastResetText()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_a76073064447a00161e5f83c6e104c6b4} 
+const char \texorpdfstring{$\ast$}{*} Reset\+Monitor::\+\+Get\+Last\+Reset\+Text (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00097}{97}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00098\ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (wasTestWdtCommand)}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WDT\_TEST"{}};}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (wasWatchdogReset)}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WDT\_UNKNOWN"{}};}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}NORMAL"{}};}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00550}{setup()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_reset_monitor_a76073064447a00161e5f83c6e104c6b4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_a4d785c2398c121a41b0b60305b003cb9}\index{ResetMonitor@{ResetMonitor}!GetMarkerAddress@{GetMarkerAddress}}
+\index{GetMarkerAddress@{GetMarkerAddress}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{GetMarkerAddress()}{GetMarkerAddress()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_a4d785c2398c121a41b0b60305b003cb9} 
+int Reset\+Monitor::\+\+Get\+Marker\+Address (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00082}{82}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00083\ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ResetMarkerAddress;}
+\DoxyCodeLine{00085\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_reset_monitor_a4d785c2398c121a41b0b60305b003cb9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_a7cddc05538d2e7fe607dcd0ab07b8dc1}\index{ResetMonitor@{ResetMonitor}!GetTestMarker@{GetTestMarker}}
+\index{GetTestMarker@{GetTestMarker}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{GetTestMarker()}{GetTestMarker()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_a7cddc05538d2e7fe607dcd0ab07b8dc1} 
+uint8\+\_\+t Reset\+Monitor::\+\+Get\+Test\+Marker (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00077}{77}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00078\ \ \ \ \ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ResetMarkerTestWdt;}
+\DoxyCodeLine{00080\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_reset_monitor_a7cddc05538d2e7fe607dcd0ab07b8dc1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}\index{ResetMonitor@{ResetMonitor}!Kick@{Kick}}
+\index{Kick@{Kick}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{Kick()}{Kick()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce} 
+void Reset\+Monitor::\+\+Kick (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00056}{56}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00057\ \ \ \ \ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ wdt\_reset();}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00579}{loop()}}, \doxymbox{\hyperlink{_network_server_8cpp_source_l00087}{Network\+Server::\+poll()}}, and \doxymbox{\hyperlink{_network_server_8cpp_source_l00172}{Network\+Server::\+read\+One\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_aed2276889e3d07e524797cfc324cab36}\index{ResetMonitor@{ResetMonitor}!MarkTestWdt@{MarkTestWdt}}
+\index{MarkTestWdt@{MarkTestWdt}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{MarkTestWdt()}{MarkTestWdt()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_aed2276889e3d07e524797cfc324cab36} 
+uint8\+\_\+t Reset\+Monitor::\+\+Mark\+Test\+Wdt (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00061}{61}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00062\ \ \ \ \ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ EEPROM.write(}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ ResetMarkerAddress,}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ ResetMarkerTestWdt);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ delay(20);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ EEPROM.read(ResetMarkerAddress);}
+\DoxyCodeLine{00070\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_reset_monitor_aed2276889e3d07e524797cfc324cab36_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_adb12a68bf1d96962414188f8309b330d}\index{ResetMonitor@{ResetMonitor}!Prepare@{Prepare}}
+\index{Prepare@{Prepare}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{Prepare()}{Prepare()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_adb12a68bf1d96962414188f8309b330d} 
+void Reset\+Monitor::\+\+Prepare (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00023}{23}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00024\ \ \ \ \ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ uint8\_t\ resetFlags\ =}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ MCUSR;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ MCUSR\ =\ 0;}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ wdt\_disable();}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ wasWatchdogReset\ =}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ (resetFlags\ \&\ \_BV(WDRF))\ !=\ 0;}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ lastResetMarker\ =}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ EEPROM.read(ResetMarkerAddress);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ wasTestWdtCommand\ =}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ lastResetMarker\ ==\ ResetMarkerTestWdt;}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lastResetMarker\ !=\ ResetMarkerNone)}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ EEPROM.write(}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ResetMarkerAddress,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ResetMarkerNone);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ delay(20);}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00049\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00550}{setup()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=270pt]{namespace_reset_monitor_adb12a68bf1d96962414188f8309b330d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_reset_monitor_a446105c2c14e63436e33142b6f65af8f}\index{ResetMonitor@{ResetMonitor}!WasTestWdtCommand@{WasTestWdtCommand}}
+\index{WasTestWdtCommand@{WasTestWdtCommand}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{WasTestWdtCommand()}{WasTestWdtCommand()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_a446105c2c14e63436e33142b6f65af8f} 
+bool Reset\+Monitor::\+\+Was\+Test\+Wdt\+Command (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00092}{92}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00093\ \ \ \ \ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wasTestWdtCommand;}
+\DoxyCodeLine{00095\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{namespace_reset_monitor_a6b02c48afcf24f1c5e91d522ec1cf336}\index{ResetMonitor@{ResetMonitor}!WasWatchdogReset@{WasWatchdogReset}}
+\index{WasWatchdogReset@{WasWatchdogReset}!ResetMonitor@{ResetMonitor}}
+\doxysubsubsection{\texorpdfstring{WasWatchdogReset()}{WasWatchdogReset()}}
+{\footnotesize\ttfamily \label{namespace_reset_monitor_a6b02c48afcf24f1c5e91d522ec1cf336} 
+bool Reset\+Monitor::\+\+Was\+Watchdog\+Reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00087}{87}} of file \doxymbox{\hyperlink{_reset_monitor_8cpp_source}{Reset\+Monitor.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00088\ \ \ \ \ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wasWatchdogReset;}
+\DoxyCodeLine{00090\ \ \ \ \ \}}
+
+\end{DoxyCode}

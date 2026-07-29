@@ -1,0 +1,5 @@
+<map id="RelayModel::getRelayState" name="RelayModel::getRelayState">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,187,32"/>
+<area shape="rect" id="Node000002" href="$class_relay_model.html#afe1c7849209963c52a0b34d5b153c607" title=" " alt="" coords="235,5,420,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,16,222,19,217,19,187,21"/>
+</map>

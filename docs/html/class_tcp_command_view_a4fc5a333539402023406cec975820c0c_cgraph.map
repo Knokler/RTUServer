@@ -1,0 +1,9 @@
+<map id="TcpCommandView::readline" name="TcpCommandView::readline">
+<area shape="rect" id="Node000001" title="Читает одну текстовую команду из TCP&#45;соединения." alt="" coords="5,31,190,57"/>
+<area shape="rect" id="Node000002" href="$class_tcp_command_view.html#aae5ab61c5df88a16b541660d7fe55198" title="Удаляет пробелы и служебные символы в начале и конце строки." alt="" coords="238,31,399,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,41,225,44,219,44,190,47"/>
+<area shape="rect" id="Node000003" href="$class_tcp_command_view.html#a7fd2f6ae3dc00947cbc23266658a8317" title="Удаляет пробелы и табуляцию с левой стороны строки." alt="" coords="452,5,635,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="399,32,439,30,433,31,400,38"/>
+<area shape="rect" id="Node000004" href="$class_tcp_command_view.html#aafa4675dd92d5cf265794daab88aae55" title="Удаляет пробелы, табуляцию и символы конца строки с правой стороны строки." alt="" coords="447,56,639,83"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="399,50,434,57,429,57,399,56"/>
+</map>

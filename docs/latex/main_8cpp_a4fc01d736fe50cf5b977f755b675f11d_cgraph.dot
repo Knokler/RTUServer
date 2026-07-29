@@ -1,0 +1,22 @@
+digraph "setup"
+{
+ // INTERACTIVE_SVG=YES
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node1 [id="Node000001",label="setup",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [id="edge7_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="beginRelays",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$main_8cpp.html#afd5beae3e74522cf3ae5c4445b64d7c4",tooltip=" "];
+  Node2 -> Node3 [id="edge8_Node000002_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="writeRelayHardware",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$main_8cpp.html#a7a9825d228789ebe74507544246716ce",tooltip=" "];
+  Node1 -> Node4 [id="edge9_Node000001_Node000004",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="ResetMonitor::Enable",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$namespace_reset_monitor.html#abbe2d954bedef5b603634d055befea3e",tooltip=" "];
+  Node1 -> Node5 [id="edge10_Node000001_Node000005",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="ResetMonitor::GetLastMarker",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$namespace_reset_monitor.html#a25376240fd1f605f330eb356acf9b2e0",tooltip=" "];
+  Node1 -> Node6 [id="edge11_Node000001_Node000006",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="ResetMonitor::GetLastResetText",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$namespace_reset_monitor.html#a76073064447a00161e5f83c6e104c6b4",tooltip=" "];
+  Node1 -> Node7 [id="edge12_Node000001_Node000007",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="ResetMonitor::Prepare",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$namespace_reset_monitor.html#adb12a68bf1d96962414188f8309b330d",tooltip=" "];
+}

@@ -1,0 +1,62 @@
+\doxysection{Relay\+Controller.\+h}
+\hypertarget{_relay_controller_8h_source}{}\label{_relay_controller_8h_source}\index{lib/RelayController/RelayController.h@{lib/RelayController/RelayController.h}}
+\doxymbox{\hyperlink{_relay_controller_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ RELAY\_CONTROLLER\_H}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ RELAY\_CONTROLLER\_H}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{_relay_model_8h}{RelayModel.h}}>}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{_relay_board_8h}{RelayBoard.h}}>}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00007}00007\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00008}00008\ \textcolor{comment}{/**}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00009}00009\ \textcolor{comment}{\ *\ @brief\ Контроллер\ команд\ реле.}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00010}00010\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00011}\doxymbox{\hyperlink{class_relay_controller}{00011}}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_relay_controller_aec834f59ab423b56548c0c7bb49ba658}{RelayController}}}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00012}00012\ \{}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00013}00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00015}00015\ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_aec834f59ab423b56548c0c7bb49ba658}{RelayController}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00016}00016\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_model}{RelayModel}}\&\ model,}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00017}00017\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_board}{RelayBoard}}\&\ board);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00019}00019\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_controller_ae02afff4a38ef4101827196aef5084ee}{begin}}();}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00021}00021\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_controller_a11740c9a658581da1a377b662a76a19c}{executeCommand}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00022}00022\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ command,}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}*\ response,}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ responseSize);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00026}00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00028}\doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{00028}}\ \ \ \ \ \doxymbox{\hyperlink{class_relay_model}{RelayModel}}\&\ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}};}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00029}\doxymbox{\hyperlink{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94}{00029}}\ \ \ \ \ \doxymbox{\hyperlink{class_relay_board}{RelayBoard}}\&\ \doxymbox{\hyperlink{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94}{\_board}};}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00031}00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0}{setRelay}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00032}00032\ \ \ \ \ \ \ \ \ uint8\_t\ relayNumber,}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00035}00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_controller_a50237a2ffb3f7973c3a342dbbd98929f}{toggleRelay}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00036}00036\ \ \ \ \ \ \ \ \ uint8\_t\ relayNumber);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00038}00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{getRelayStateSafe}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00039}00039\ \ \ \ \ \ \ \ \ uint8\_t\ relayIndex);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00041}00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01}{setAll}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00042}00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00044}00044\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_relay_controller_a850a6dd63546dff50232d63146aecdd1}{parseRelayNumber}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ relayText,}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00046}00046\ \ \ \ \ \ \ \ \ uint8\_t*\ relayNumber);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00048}00048\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{stateToText}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ state);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00051}00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_relay_controller_a4fa2ae80dbedcda7dbdcf9ba5a3b9c79}{writeRelaysResponse}}(}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}*\ response,}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ responseSize);}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00054}00054\ \};}
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{_relay_controller_8h_source_l00056}00056\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

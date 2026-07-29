@@ -1,0 +1,74 @@
+\doxysection{Network\+Server.\+h}
+\hypertarget{_network_server_8h_source}{}\label{_network_server_8h_source}\index{lib/NetworkServer/NetworkServer.h@{lib/NetworkServer/NetworkServer.h}}
+\doxymbox{\hyperlink{_network_server_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ NETWORK\_SERVER\_H}}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ NETWORK\_SERVER\_H}}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <UIPEthernet.h>}}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00007}\doxymbox{\hyperlink{class_network_server}{00007}}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_network_server_a28b639360496550c77d1d815e372f875}{NetworkServer}}}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00008}00008\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00009}00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00010}\doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{00010}}\ \ \ \ \ \textcolor{keyword}{typedef}\ void\ (*\doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{CommandHandler}})(}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00011}00011\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}*\ command,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00012}00012\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}*\ response,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00013}00013\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ responseSize);}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00015}00015\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a28b639360496550c77d1d815e372f875}{NetworkServer}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00016}00016\ \ \ \ \ \ \ \ \ uint16\_t\ port,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00017}00017\ \ \ \ \ \ \ \ \ uint8\_t\ ethernetCsPin,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00018}00018\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{byte}*\ macAddress,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ fallbackIp,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ dnsIp,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00021}00021\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ gatewayIp,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00022}00022\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ subnetMask);}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00024}00024\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a17c7f2e794806dcfc756410664d0c131}{begin}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00026}00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a45ce61f4449f90dc743b43e692942738}{poll}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00027}00027\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{CommandHandler}}\ commandHandler);}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00029}00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_server_aac0bd0ec9424c6b3f25326d709b2f726}{isDhcpMode}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00031}00031\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{class_network_server_ab23b3c67d6434c5031584116ac0ac7ef}{getTcpPort}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00033}00033\ \ \ \ \ IPAddress\ \doxymbox{\hyperlink{class_network_server_a22e9ac43e56bc2b8e7d8396d2a5ad385}{getLocalIp}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00035}00035\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00036}\doxymbox{\hyperlink{class_network_server_a2237bbaf07e08eca7df0da412b3c94af}{00036}}\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{class_network_server_a2237bbaf07e08eca7df0da412b3c94af}{ReadTimeoutMs}}\ =\ 800UL;}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00038}\doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{00038}}\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\_port}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00039}\doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{00039}}\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\_ethernetCsPin}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00041}\doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{00041}}\ \ \ \ \ \textcolor{keywordtype}{byte}\ \doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\_macAddress}}[6];}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00043}\doxymbox{\hyperlink{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}{00043}}\ \ \ \ \ IPAddress\ \doxymbox{\hyperlink{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}{\_fallbackIp}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00044}\doxymbox{\hyperlink{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}{00044}}\ \ \ \ \ IPAddress\ \doxymbox{\hyperlink{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}{\_dnsIp}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00045}\doxymbox{\hyperlink{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}{00045}}\ \ \ \ \ IPAddress\ \doxymbox{\hyperlink{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}{\_gatewayIp}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00046}\doxymbox{\hyperlink{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}{00046}}\ \ \ \ \ IPAddress\ \doxymbox{\hyperlink{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}{\_subnetMask}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00048}\doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{00048}}\ \ \ \ \ EthernetServer\ \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\_server}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00050}\doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{00050}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00052}\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{00052}}\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[64];}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00053}\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{00053}}\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}}[128];}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00055}00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clearBuffers}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00057}00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{trimLine}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}*\ text);}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00060}00060\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e}{readOneCommand}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00061}00061\ \ \ \ \ \ \ \ \ EthernetClient\&\ client);}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00063}00063\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a18044dff2a7b787f1245b247caefe9a2}{handleOneClient}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00064}00064\ \ \ \ \ \ \ \ \ EthernetClient\ client,}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00065}00065\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{CommandHandler}}\ commandHandler);}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00066}00066\ \};}
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8h_source_l00068}00068\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

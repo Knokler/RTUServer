@@ -1,0 +1,8 @@
+<map id="RelayController::stateToText" name="RelayController::stateToText">
+<area shape="rect" id="Node000001" title=" " alt="" coords="455,13,642,40"/>
+<area shape="rect" id="Node000002" href="$class_relay_controller.html#a11740c9a658581da1a377b662a76a19c" title=" " alt="" coords="5,5,171,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="437,23,407,25,219,25,171,26,171,21,219,20,407,20,442,23"/>
+<area shape="rect" id="Node000003" href="$class_relay_controller.html#a4fa2ae80dbedcda7dbdcf9ba5a3b9c79" title=" " alt="" coords="219,35,407,77"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="442,40,408,47,407,42,437,41"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="201,42,171,40,171,35,206,41"/>
+</map>

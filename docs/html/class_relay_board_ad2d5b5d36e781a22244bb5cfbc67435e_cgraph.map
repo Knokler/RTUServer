@@ -1,0 +1,5 @@
+<map id="RelayBoard::setAll" name="RelayBoard::setAll">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,136,32"/>
+<area shape="rect" id="Node000002" href="$class_relay_board.html#a2e6df4b75e486317207cfc0e87cdd67f" title=" " alt="" coords="184,5,362,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,16,171,18,165,19,136,21"/>
+</map>

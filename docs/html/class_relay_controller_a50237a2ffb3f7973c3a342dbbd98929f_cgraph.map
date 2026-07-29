@@ -1,0 +1,7 @@
+<map id="RelayController::toggleRelay" name="RelayController::toggleRelay">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,43,194,69"/>
+<area shape="rect" id="Node000002" href="$class_relay_controller.html#a992055bd6708721f0c34dfafa3360e07" title=" " alt="" coords="242,5,413,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,41,229,39,224,40,194,47"/>
+<area shape="rect" id="Node000003" href="$class_relay_controller.html#ab6bdc7a1a8a8af5b0540a179fbd984e0" title=" " alt="" coords="242,72,413,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,65,229,72,223,72,194,71"/>
+</map>

@@ -1,14 +1,26 @@
+// #error THIS_IS_THE_FILE_THAT_PLATFORMIO_BUILDS
 #include <Arduino.h>
 #include <stdio.h>
 #include <string.h>
 #include <ResetMonitor.h>
 #include <NetworkServer.h>
+#include <RelayManager.h>
 
 const char DeviceId[] = "NETPOWER-01";
 
 
 const uint8_t EthernetCsPin = 10;
-const uint16_t TcpPort = 5020;
+const uint16_t TcpPort = 5020; 
+/// @brief масив задействованых пинов для реле
+const uint8_t RelayPins[RelayManager::RelayCount] =
+{
+    2,3,4,5
+};
+/// @brief Каким логическим сигналом будет задействованно реле
+const bool RelayActiveLow = true;
+
+
+RelayManager Relays(RelayPins,RelayActiveLow);
 
 byte MacAddress[] =
 {
@@ -23,9 +35,7 @@ NetworkServer Network(
     IPAddress(192, 168, 1, 1),
     IPAddress(192, 168, 1, 1),
     IPAddress(255, 255, 255, 0));
-// ============================================================
-// RELAY SETTINGS
-// ============================================================
+unsigned long StartedAtMs = 0;
 
 // ВАЖНО:
 // D10 — CS Ethernet
@@ -34,147 +44,11 @@ NetworkServer Network(
 // D13 — SCK
 // Эти пины под реле не использовать.
 
-const uint8_t RelayCount = 4;
-
-const uint8_t RelayPins[RelayCount] =
-{
-    2,
-    3,
-    4,
-    5
-};
-
-// Большинство китайских модулей реле активируются LOW.
-const bool RelayActiveLow = true;
-
-bool RelayStates[RelayCount] =
-{
-    false,
-    false,
-    false,
-    false
-};
-
-unsigned long SwitchCounter = 0;
-unsigned long StartedAtMs = 0;
 
 // ============================================================
 // RELAY FUNCTIONS
 // ============================================================
 
-void writeRelayHardware(
-    uint8_t relayIndex,
-    bool state)
-{
-    if (relayIndex >= RelayCount)
-    {
-        return;
-    }
-
-    uint8_t pinLevel;
-
-    if (RelayActiveLow)
-    {
-        pinLevel =
-            state
-                ? LOW
-                : HIGH;
-    }
-    else
-    {
-        pinLevel =
-            state
-                ? HIGH
-                : LOW;
-    }
-
-    digitalWrite(
-        RelayPins[relayIndex],
-        pinLevel);
-}
-
-void beginRelays()
-{
-    for (uint8_t i = 0; i < RelayCount; i++)
-    {
-        RelayStates[i] = false;
-
-        // Сначала выставляем безопасный уровень OFF,
-        // потом включаем pinMode OUTPUT.
-        writeRelayHardware(
-            i,
-            false);
-
-        pinMode(
-            RelayPins[i],
-            OUTPUT);
-
-        writeRelayHardware(
-            i,
-            false);
-    }
-}
-
-bool setRelayState(
-    uint8_t relayNumber,
-    bool state)
-{
-    if (relayNumber < 1 ||
-        relayNumber > RelayCount)
-    {
-        return false;
-    }
-
-    uint8_t relayIndex =
-        relayNumber - 1;
-
-    if (RelayStates[relayIndex] != state)
-    {
-        SwitchCounter++;
-    }
-
-    RelayStates[relayIndex] =
-        state;
-
-    writeRelayHardware(
-        relayIndex,
-        state);
-
-    return true;
-}
-
-bool toggleRelay(
-    uint8_t relayNumber)
-{
-    if (relayNumber < 1 ||
-        relayNumber > RelayCount)
-    {
-        return false;
-    }
-
-    uint8_t relayIndex =
-        relayNumber - 1;
-
-    bool newState =
-        !RelayStates[relayIndex];
-
-    return setRelayState(
-        relayNumber,
-        newState);
-}
-
-void setAllRelays(
-    bool state)
-{
-    for (uint8_t relayNumber = 1;
-         relayNumber <= RelayCount;
-         relayNumber++)
-    {
-        setRelayState(
-            relayNumber,
-            state);
-    }
-}
 
 const char* stateToText(
     bool state)
@@ -284,12 +158,7 @@ void executeCommand(
 
     return;
 }
-
     // --------------------------------------------------------
-    // GET HEALTH
-    // --------------------------------------------------------
-
-        // --------------------------------------------------------
     // GET HEALTH
     // --------------------------------------------------------
 
@@ -306,7 +175,7 @@ void executeCommand(
             responseSize,
             "OK HEALTH UPTIME=%lu SWITCHES=%lu LASTRESET=%s RESETMARKER=0x%02X",
             uptimeSeconds,
-            SwitchCounter,
+            Relays.getSwitchCounter(),
             ResetMonitor::GetLastResetText(),
             (unsigned int)ResetMonitor::GetLastMarker());
 
@@ -329,17 +198,127 @@ if (strcmp(word1, "GET") == 0 &&
         response,
         responseSize,
         "OK RELAYS R1=%s R2=%s R3=%s R4=%s UPTIME=%lu SWITCHES=%lu LASTRESET=%s MARKER=0x%02X",
-        stateToText(RelayStates[0]),
-        stateToText(RelayStates[1]),
-        stateToText(RelayStates[2]),
-        stateToText(RelayStates[3]),
+        stateToText(Relays.getDeviceState(0)),
+        stateToText(Relays.getDeviceState(1)),
+        stateToText(Relays.getDeviceState(2)),
+        stateToText(Relays.getDeviceState(3)),
         uptimeSeconds,
-        SwitchCounter,
+        Relays.getSwitchCounter(),
         ResetMonitor::GetLastResetText(),
         (unsigned int)ResetMonitor::GetLastMarker());
 
     return;
 }
+    // --------------------------------------------------------
+    // GET CONFIG
+    // --------------------------------------------------------
+
+    if (strcmp(word1, "GET") == 0 &&
+        word2 != NULL &&
+        strcmp(word2, "CONFIG") == 0 &&
+        word3 == NULL)
+    {
+        snprintf(
+            response,
+            responseSize,
+            "OK CONFIG M1=%s M2=%s M3=%s M4=%s MASK=0x%02X",
+            Relays.getContactModeText(0),
+            Relays.getContactModeText(1),
+            Relays.getContactModeText(2),
+            Relays.getContactModeText(3),
+            Relays.getInvertMask());
+
+        return;
+    }
+
+    // --------------------------------------------------------
+    // MODE R1 NC / MODE R1 NO / MODE ALL NC / MODE ALL NO
+    // --------------------------------------------------------
+
+    if (strcmp(word1, "MODE") == 0 &&
+        word2 != NULL &&
+        word3 != NULL &&
+        word4 == NULL)
+    {
+        bool normallyClosed = false;
+
+        if (strcmp(word3, "NC") == 0)
+        {
+            normallyClosed = true;
+        }
+        else if (strcmp(word3, "NO") == 0)
+        {
+            normallyClosed = false;
+        }
+        else
+        {
+            snprintf(
+                response,
+                responseSize,
+                "ERR MODE USE NC OR NO");
+
+            return;
+        }
+
+        if (strcmp(word2, "ALL") == 0)
+        {
+            Relays.setAllContactMode(
+                normallyClosed);
+
+            snprintf(
+                response,
+                responseSize,
+                "OK CONFIG M1=%s M2=%s M3=%s M4=%s MASK=0x%02X",
+                Relays.getContactModeText(0),
+                Relays.getContactModeText(1),
+                Relays.getContactModeText(2),
+                Relays.getContactModeText(3),
+                Relays.getInvertMask());
+
+            return;
+        }
+
+        uint8_t relayNumber = 0;
+
+        if (!parseRelayNumber(
+                word2,
+                &relayNumber))
+        {
+            snprintf(
+                response,
+                responseSize,
+                "ERR INVALID RELAY");
+
+            return;
+        }
+
+        uint8_t relayIndex =
+            relayNumber - 1;
+
+        if (!Relays.setContactMode(
+                relayIndex,
+                normallyClosed))
+        {
+            snprintf(
+                response,
+                responseSize,
+                "ERR MODE FAILED");
+
+            return;
+        }
+
+        snprintf(
+            response,
+            responseSize,
+            "OK CONFIG M1=%s M2=%s M3=%s M4=%s MASK=0x%02X",
+            Relays.getContactModeText(0),
+            Relays.getContactModeText(1),
+            Relays.getContactModeText(2),
+            Relays.getContactModeText(3),
+            Relays.getInvertMask());
+
+        return;
+    }
     // --------------------------------------------------------
     // SET ALL ON / SET ALL OFF
     // --------------------------------------------------------
@@ -352,7 +331,7 @@ if (strcmp(word1, "GET") == 0 &&
     {
         if (strcmp(word3, "ON") == 0)
         {
-            setAllRelays(true);
+            Relays.setAllDeviceState(true);
 
             snprintf(
                 response,
@@ -364,7 +343,7 @@ if (strcmp(word1, "GET") == 0 &&
 
         if (strcmp(word3, "OFF") == 0)
         {
-            setAllRelays(false);
+            Relays.setAllDeviceState(false);
 
             snprintf(
                 response,
@@ -425,8 +404,10 @@ if (strcmp(word1, "GET") == 0 &&
             return;
         }
 
-        if (!setRelayState(
-                relayNumber,
+        uint8_t relayIndex = relayIndex - 1;
+        
+        if (!Relays.setDeviceState(
+                relayIndex,
                 state))
         {
             snprintf(
@@ -468,8 +449,10 @@ if (strcmp(word1, "GET") == 0 &&
 
             return;
         }
+        uint8_t relayIndex =
+            relayNumber - 1;
 
-        if (!toggleRelay(relayNumber))
+        if (!Relays.toogleDeviceState(relayIndex))
         {
             snprintf(
                 response,
@@ -479,15 +462,12 @@ if (strcmp(word1, "GET") == 0 &&
             return;
         }
 
-        uint8_t relayIndex =
-            relayNumber - 1;
-
         snprintf(
             response,
             responseSize,
             "OK R%u %s",
             relayNumber,
-            stateToText(RelayStates[relayIndex]));
+            stateToText(Relays.getDeviceState(relayIndex)));
 
         return;
     }
@@ -503,7 +483,7 @@ if (strcmp(word1, "GET") == 0 &&
         word3 == NULL &&
         word4 == NULL)
     {
-        setAllRelays(false);
+        Relays.setAllDeviceState(true);
 
         uint8_t writtenMarker =
             ResetMonitor::MarkTestWdt();
@@ -558,13 +538,18 @@ void setup()
     Serial.println(F("DEVICE: NETPOWER-01"));
     Serial.println(F("================================"));
 
-    StartedAtMs =
-        millis();
+    StartedAtMs = millis();
 
-    beginRelays();
-
+    Relays.begin();
+    Serial.println(F("RELAY MODE M1="));
+    Serial.println(Relays.getContactModeText(0));
+    Serial.println(F(" M2="));
+    Serial.println(Relays.getContactModeText(1));
+    Serial.println(F(" M3="));
+    Serial.println(Relays.getContactModeText(2));
+    Serial.println(F(" M4="));
+    Serial.println(Relays.getContactModeText(3));
     Serial.println(F("RELAYS READY"));
-    
     Network.begin();
     ResetMonitor::Enable();
    

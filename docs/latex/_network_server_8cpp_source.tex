@@ -1,0 +1,279 @@
+\doxysection{Network\+Server.\+cpp}
+\hypertarget{_network_server_8cpp_source}{}\label{_network_server_8cpp_source}\index{lib/NetworkServer/NetworkServer.cpp@{lib/NetworkServer/NetworkServer.cpp}}
+\doxymbox{\hyperlink{_network_server_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_network_server_8h}{NetworkServer.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{_reset_monitor_8h}{ResetMonitor.h}}>}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00006}\doxymbox{\hyperlink{class_network_server_a28b639360496550c77d1d815e372f875}{00006}}\ \doxymbox{\hyperlink{class_network_server_a28b639360496550c77d1d815e372f875}{NetworkServer::NetworkServer}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00007}00007\ \ \ \ \ uint16\_t\ port,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00008}00008\ \ \ \ \ uint8\_t\ ethernetCsPin,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00009}00009\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{byte}*\ macAddress,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00010}00010\ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ fallbackIp,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00011}00011\ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ dnsIp,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00012}00012\ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ gatewayIp,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00013}00013\ \ \ \ \ \textcolor{keyword}{const}\ IPAddress\&\ subnetMask)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00014}00014\ \ \ \ \ :\ \doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\_port}}(port),}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00015}00015\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\_ethernetCsPin}}(ethernetCsPin),}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00016}00016\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}{\_fallbackIp}}(fallbackIp),}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00017}00017\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}{\_dnsIp}}(dnsIp),}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00018}00018\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}{\_gatewayIp}}(gatewayIp),}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00019}00019\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}{\_subnetMask}}(subnetMask),}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00020}00020\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\_server}}(port),}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00021}00021\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}}(false)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00022}00022\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint8\_t\ i\ =\ 0;\ i\ <\ 6;\ i++)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00024}00024\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00025}00025\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\_macAddress}}[i]\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ \ \ \ \ macAddress[i];}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00027}00027\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00029}00029\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clearBuffers}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00030}00030\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00032}\doxymbox{\hyperlink{class_network_server_a17c7f2e794806dcfc756410664d0c131}{00032}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a17c7f2e794806dcfc756410664d0c131}{NetworkServer::begin}}()}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00033}00033\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00034}00034\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clearBuffers}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00036}00036\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}ETH\ INIT\ CS\ D"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00037}00037\ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\_ethernetCsPin}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00039}00039\ \ \ \ \ Ethernet.init(\doxymbox{\hyperlink{class_network_server_a9883ce764144ac01a21f4a5ae0f6d31d}{\_ethernetCsPin}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00041}00041\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}ETH\ DHCP\ START"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00043}00043\ \ \ \ \ \textcolor{keywordtype}{int}\ dhcpResult\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ Ethernet.begin(\doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\_macAddress}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00046}00046\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}DHCP\ RESULT:\ "{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00047}00047\ \ \ \ \ Serial.println(dhcpResult);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00049}00049\ \ \ \ \ \textcolor{keywordflow}{if}\ (dhcpResult\ ==\ 1)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00050}00050\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}DHCP\ OK"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00054}00054\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00055}00055\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00056}00056\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}DHCP\ FAILED"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}STATIC\ FALLBACK\ START"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ Ethernet.begin(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a53a775caefbfa55b62f636595a315434}{\_macAddress}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa07a6cb42ca8b7be988508d49b011c8a}{\_fallbackIp}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a4306cc90bbc1f8cbf3a811bfc9b09654}{\_dnsIp}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ad6b3d46965f4f6ae5692c7fb6e8c3603}{\_gatewayIp}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aaf446540be0f3a4286ad84cd14d9716a}{\_subnetMask}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}STATIC\ FALLBACK\ OK"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00070}00070\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00072}00072\ \ \ \ \ delay(100);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00074}00074\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}LOCAL\ IP:\ "{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00075}00075\ \ \ \ \ Serial.println(Ethernet.localIP());}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00077}00077\ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}TCP\ PORT:\ "{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00078}00078\ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\_port}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00080}00080\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\_server}}.begin();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00082}00082\ \ \ \ \ delay(100);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00084}00084\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}SERVER\ READY"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00085}00085\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00087}\doxymbox{\hyperlink{class_network_server_a45ce61f4449f90dc743b43e692942738}{00087}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a45ce61f4449f90dc743b43e692942738}{NetworkServer::poll}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00088}00088\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{CommandHandler}}\ commandHandler)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00089}00089\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00090}00090\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}})}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00093}00093\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00094}00094\ \ \ \ \ \ \ \ \ Ethernet.maintain();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00095}00095\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00097}00097\ \ \ \ \ EthernetClient\ client\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a91afcdd3b047c3f373382508762e075b}{\_server}}.available();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00100}00100\ \ \ \ \ \textcolor{keywordflow}{if}\ (client)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00101}00101\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a18044dff2a7b787f1245b247caefe9a2}{handleOneClient}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ client,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ commandHandler);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00105}00105\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00107}00107\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00108}00108\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00110}\doxymbox{\hyperlink{class_network_server_aac0bd0ec9424c6b3f25326d709b2f726}{00110}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_server_aac0bd0ec9424c6b3f25326d709b2f726}{NetworkServer::isDhcpMode}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00111}00111\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00112}00112\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_network_server_a687e64829fca1370df4d87a07cf76987}{\_isDhcpMode}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00113}00113\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00115}\doxymbox{\hyperlink{class_network_server_ab23b3c67d6434c5031584116ac0ac7ef}{00115}}\ uint16\_t\ \doxymbox{\hyperlink{class_network_server_ab23b3c67d6434c5031584116ac0ac7ef}{NetworkServer::getTcpPort}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00116}00116\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00117}00117\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_network_server_a23f65a2ae5bc502c1018d601e6811bc5}{\_port}};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00118}00118\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00120}\doxymbox{\hyperlink{class_network_server_a22e9ac43e56bc2b8e7d8396d2a5ad385}{00120}}\ IPAddress\ \doxymbox{\hyperlink{class_network_server_a22e9ac43e56bc2b8e7d8396d2a5ad385}{NetworkServer::getLocalIp}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00121}00121\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00122}00122\ \ \ \ \ \textcolor{keywordflow}{return}\ Ethernet.localIP();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00123}00123\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00125}\doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{00125}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{NetworkServer::clearBuffers}}()}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00126}00126\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00127}00127\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00128}00128\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}}[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00129}00129\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00130}00130\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00131}\doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{00131}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{NetworkServer::trimLine}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00132}00132\ \ \ \ \ \textcolor{keywordtype}{char}*\ text)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00133}00133\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00134}00134\ \ \ \ \ \textcolor{keywordflow}{if}\ (text\ ==\ NULL)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00135}00135\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00136}00136\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00137}00137\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00139}00139\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ length\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00140}00140\ \ \ \ \ \ \ \ \ strlen(text);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00142}00142\ \ \ \ \ \textcolor{keywordflow}{while}\ (length\ >\ 0\ \&\&}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ (text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\ '}\ ||}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\(\backslash\)t'}\ ||}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\(\backslash\)r'}\ ||}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ ==\ \textcolor{charliteral}{'\(\backslash\)n'}))}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00147}00147\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00148}00148\ \ \ \ \ \ \ \ \ text[length\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00149}00149\ \ \ \ \ \ \ \ \ length-\/-\/;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00150}00150\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00152}00152\ \ \ \ \ \textcolor{keywordtype}{char}*\ start\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00153}00153\ \ \ \ \ \ \ \ \ text;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00154}00154\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00155}00155\ \ \ \ \ \textcolor{keywordflow}{while}\ (*start\ ==\ \textcolor{charliteral}{'\ '}\ ||}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ *start\ ==\ \textcolor{charliteral}{'\(\backslash\)t'}\ ||}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ *start\ ==\ \textcolor{charliteral}{'\(\backslash\)r'}\ ||}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ *start\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00159}00159\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ start++;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00161}00161\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00162}00162\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00163}00163\ \ \ \ \ \textcolor{keywordflow}{if}\ (start\ !=\ text)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00164}00164\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ memmove(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ text,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ start,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ strlen(start)\ +\ 1);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00169}00169\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00170}00170\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00172}\doxymbox{\hyperlink{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e}{00172}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e}{NetworkServer::readOneCommand}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00173}00173\ \ \ \ \ EthernetClient\&\ client)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00174}00174\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00175}00175\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1f4617f702e14d754bc6afcbd2667efe}{clearBuffers}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00177}00177\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ index\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00178}00178\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00179}00179\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ startMs\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00180}00180\ \ \ \ \ \ \ \ \ millis();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00181}00181\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00182}00182\ \ \ \ \ \textcolor{keywordflow}{while}\ (millis()\ -\/\ startMs\ <\ \doxymbox{\hyperlink{class_network_server_a2237bbaf07e08eca7df0da412b3c94af}{ReadTimeoutMs}})}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00183}00183\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00184}00184\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00186}00186\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (client.available()\ >\ 0)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ client.read();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)r'})}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00195}00195\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00199}00199\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{trimLine}}(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00201}00201\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ strlen(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}})\ >\ 0;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00204}00204\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (index\ <\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}})\ -\/\ 1)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ c;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ index++;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00209}00209\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00210}00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00212}00212\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ startMs\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ millis();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00215}00215\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00217}00217\ \ \ \ \ \ \ \ \ delay(1);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00218}00218\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00219}00219\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00220}00220\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}}[index]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00222}00222\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_ac542d3c6d23ce2d18cd8bcaa0b6bc309}{trimLine}}(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00223}00223\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00224}00224\ \ \ \ \ \textcolor{keywordflow}{return}\ strlen(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}})\ >\ 0;}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00225}00225\ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00226}00226\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00227}\doxymbox{\hyperlink{class_network_server_a18044dff2a7b787f1245b247caefe9a2}{00227}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_server_a18044dff2a7b787f1245b247caefe9a2}{NetworkServer::handleOneClient}}(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00228}00228\ \ \ \ \ EthernetClient\ client,}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00229}00229\ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a68d93dc733590a0935abd041938e5bf5}{CommandHandler}}\ commandHandler)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00230}00230\ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00231}00231\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}CLIENT\ CONNECTED"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00232}00232\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00233}00233\ \ \ \ \ \textcolor{keywordtype}{bool}\ commandReceived\ =}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00234}00234\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a53698fbd8b3f8d9439c8bb8acc18df5e}{readOneCommand}}(client);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00235}00235\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00236}00236\ \ \ \ \ \textcolor{keywordflow}{if}\ (commandReceived)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00237}00237\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00238}00238\ \ \ \ \ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}COMMAND:\ "{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00239}00239\ \ \ \ \ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00240}00240\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00241}00241\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (commandHandler\ !=\ NULL)}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00242}00242\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ commandHandler(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00244}00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_aa5949c99237e69e0db11c0f4a56cf1cc}{\_commandBuffer}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00245}00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00246}00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00247}00247\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00248}00248\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00249}00249\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00250}00250\ \ \ \ \ \ \ \ \ \ \ \ \ strncpy(}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00251}00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ NO\ COMMAND\ HANDLER"{}},}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}})\ -\/\ 1);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00254}00254\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00255}00255\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}}[\textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}})\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00256}00256\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00257}00257\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00258}00258\ \ \ \ \ \ \ \ \ client.println(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00259}00259\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00260}00260\ \ \ \ \ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}RESPONSE:\ "{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00261}00261\ \ \ \ \ \ \ \ \ Serial.println(\doxymbox{\hyperlink{class_network_server_a1e459689b286fdde3aec810419e6797d}{\_responseBuffer}});}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00262}00262\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00263}00263\ \ \ \ \ \ \ \ \ delay(30);}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00264}00264\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00265}00265\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00266}00266\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00267}00267\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}NO\ COMMAND\ RECEIVED"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00268}00268\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00270}00270\ \ \ \ \ client.stop();}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00271}00271\ }
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00272}00272\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}CLIENT\ DISCONNECTED"{}}));}
+\DoxyCodeLine{\Hypertarget{_network_server_8cpp_source_l00273}00273\ \}}
+
+\end{DoxyCode}

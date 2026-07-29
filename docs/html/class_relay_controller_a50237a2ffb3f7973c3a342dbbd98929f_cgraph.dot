@@ -1,0 +1,14 @@
+digraph "RelayController::toggleRelay"
+{
+ // INTERACTIVE_SVG=YES
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node1 [id="Node000001",label="RelayController::toggleRelay",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="RelayController::getRelay\lStateSafe",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$class_relay_controller.html#a992055bd6708721f0c34dfafa3360e07",tooltip=" "];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="RelayController::setRelay",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$class_relay_controller.html#ab6bdc7a1a8a8af5b0540a179fbd984e0",tooltip=" "];
+}

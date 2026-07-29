@@ -1,0 +1,721 @@
+\doxysection{Relay\+Controller Class Reference}
+\hypertarget{class_relay_controller}{}\label{class_relay_controller}\index{RelayController@{RelayController}}
+
+
+Контроллер команд реле.  
+
+
+
+
+{\ttfamily \+\#include $<$Relay\+Controller.\+h$>$}
+
+
+
+Collaboration diagram for Relay\+Controller:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=232pt]{class_relay_controller__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_relay_controller_aec834f59ab423b56548c0c7bb49ba658}{Relay\+Controller}} (\doxymbox{\hyperlink{class_relay_model}{Relay\+Model}} \&model, \doxymbox{\hyperlink{class_relay_board}{Relay\+Board}} \&board)
+\item 
+void \doxymbox{\hyperlink{class_relay_controller_ae02afff4a38ef4101827196aef5084ee}{begin}} ()
+\item 
+void \doxymbox{\hyperlink{class_relay_controller_a11740c9a658581da1a377b662a76a19c}{execute\+Command}} (const char \texorpdfstring{$\ast$}{*}command, char \texorpdfstring{$\ast$}{*}response, size\+\_\+t response\+Size)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0}{set\+Relay}} (uint8\+\_\+t relay\+Number, bool state)
+\item 
+bool \doxymbox{\hyperlink{class_relay_controller_a50237a2ffb3f7973c3a342dbbd98929f}{toggle\+Relay}} (uint8\+\_\+t relay\+Number)
+\item 
+bool \doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{get\+Relay\+State\+Safe}} (uint8\+\_\+t relay\+Index)
+\item 
+void \doxymbox{\hyperlink{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01}{set\+All}} (bool state)
+\item 
+bool \doxymbox{\hyperlink{class_relay_controller_a850a6dd63546dff50232d63146aecdd1}{parse\+Relay\+Number}} (const char \texorpdfstring{$\ast$}{*}relay\+Text, uint8\+\_\+t \texorpdfstring{$\ast$}{*}relay\+Number)
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{state\+To\+Text}} (bool state)
+\item 
+void \doxymbox{\hyperlink{class_relay_controller_a4fa2ae80dbedcda7dbdcf9ba5a3b9c79}{write\+Relays\+Response}} (char \texorpdfstring{$\ast$}{*}response, size\+\_\+t response\+Size)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_relay_model}{Relay\+Model}} \& \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\+\_\+model}}
+\item 
+\doxymbox{\hyperlink{class_relay_board}{Relay\+Board}} \& \doxymbox{\hyperlink{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94}{\+\_\+board}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Контроллер команд реле. 
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8h_source_l00011}{11}} of file \doxymbox{\hyperlink{_relay_controller_8h_source}{Relay\+Controller.\+h}}.
+
+
+
+\label{class_relay_controller_doc-constructors}
+\Hypertarget{class_relay_controller_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_relay_controller_aec834f59ab423b56548c0c7bb49ba658}\index{RelayController@{RelayController}!RelayController@{RelayController}}
+\index{RelayController@{RelayController}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{RelayController()}{RelayController()}}
+{\footnotesize\ttfamily \label{class_relay_controller_aec834f59ab423b56548c0c7bb49ba658} 
+Relay\+Controller::\+\+Relay\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_relay_model}{Relay\+Model}} \&}]{model}{, }\item[{\doxymbox{\hyperlink{class_relay_board}{Relay\+Board}} \&}]{board}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00006}{6}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00009\ \ \ \ \ :\ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}(model),}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94}{\_board}}(board) }
+\DoxyCodeLine{00011\ \{}
+\DoxyCodeLine{00012\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8h_source_l00029}{\+\_\+board}}, and \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{\+\_\+model}}.
+
+
+
+\label{class_relay_controller_doc-func-members}
+\Hypertarget{class_relay_controller_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_relay_controller_ae02afff4a38ef4101827196aef5084ee}\index{RelayController@{RelayController}!begin@{begin}}
+\index{begin@{begin}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{class_relay_controller_ae02afff4a38ef4101827196aef5084ee} 
+void Relay\+Controller::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00014}{14}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}.begin();}
+\DoxyCodeLine{00017\ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94}{\_board}}.begin();}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01}{setAll}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{00020\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8h_source_l00029}{\+\_\+board}}, \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{\+\_\+model}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00302}{set\+All()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_ae02afff4a38ef4101827196aef5084ee_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_a11740c9a658581da1a377b662a76a19c}\index{RelayController@{RelayController}!executeCommand@{executeCommand}}
+\index{executeCommand@{executeCommand}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{executeCommand()}{executeCommand()}}
+{\footnotesize\ttfamily \label{class_relay_controller_a11740c9a658581da1a377b662a76a19c} 
+void Relay\+Controller::\+execute\+Command (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{command}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{response}{, }\item[{size\+\_\+t}]{response\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{22}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordflow}{if}\ (command\ ==\ NULL\ ||}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ response\ ==\ NULL\ ||}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ responseSize\ ==\ 0)}
+\DoxyCodeLine{00030\ \ \ \ \ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(command,\ \textcolor{stringliteral}{"{}PING"{}})\ ==\ 0)}
+\DoxyCodeLine{00035\ \ \ \ \ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ PONG"{}});}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00042\ \ \ \ \ \}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(command,\ \textcolor{stringliteral}{"{}GET\ INFO"{}})\ ==\ 0)}
+\DoxyCodeLine{00045\ \ \ \ \ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ INFO\ DEVICE=NET\_POWER\_RTU\ FW=0.1\ HW=NANO\_ENC28J60\ RELAYS=4"{}});}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00052\ \ \ \ \ \}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(command,\ \textcolor{stringliteral}{"{}GET\ HEALTH"{}})\ ==\ 0)}
+\DoxyCodeLine{00055\ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ HEALTH\ SWITCHES=\%lu"{}},}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}.getSwitchCounter());}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(command,\ \textcolor{stringliteral}{"{}GET\ RELAYS"{}})\ ==\ 0)}
+\DoxyCodeLine{00066\ \ \ \ \ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_a4fa2ae80dbedcda7dbdcf9ba5a3b9c79}{writeRelaysResponse}}(}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00072\ \ \ \ \ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(command,\ \textcolor{stringliteral}{"{}SET\ ALL\ ON"{}})\ ==\ 0)}
+\DoxyCodeLine{00075\ \ \ \ \ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01}{setAll}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ ALL\ ON"{}});}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(command,\ \textcolor{stringliteral}{"{}SET\ ALL\ OFF"{}})\ ==\ 0)}
+\DoxyCodeLine{00087\ \ \ \ \ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01}{setAll}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ ALL\ OFF"{}});}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{if}\ (strncmp(command,\ \textcolor{stringliteral}{"{}SET\ "{}},\ 4)\ ==\ 0)}
+\DoxyCodeLine{00099\ \ \ \ \ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ relayText[4]\ =\ \{\ 0\ \};}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ stateTextBuffer[8]\ =\ \{\ 0\ \};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ parsed\ =}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ sscanf(}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ command,}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}SET\ \%3s\ \%7s"{}},}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ relayText,}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stateTextBuffer);}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (parsed\ !=\ 2)}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ SET\ COMMAND"{}});}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ uint8\_t\ relayNumber\ =\ 0;}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_relay_controller_a850a6dd63546dff50232d63146aecdd1}{parseRelayNumber}}(}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ relayText,}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&relayNumber))}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ RELAY"{}});}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ state\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(stateTextBuffer,\ \textcolor{stringliteral}{"{}ON"{}})\ ==\ 0)}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(stateTextBuffer,\ \textcolor{stringliteral}{"{}OFF"{}})\ ==\ 0)}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ STATE"{}});}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0}{setRelay}}(}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state))}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ SET\ FAILED"{}});}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ R\%u\ \%s"{}},}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{stateToText}}(state));}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00174\ \ \ \ \ \}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordflow}{if}\ (strncmp(command,\ \textcolor{stringliteral}{"{}TOGGLE\ "{}},\ 7)\ ==\ 0)}
+\DoxyCodeLine{00177\ \ \ \ \ \{}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ relayText[4]\ =\ \{\ 0\ \};}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ parsed\ =}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ sscanf(}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ command,}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TOGGLE\ \%3s"{}},}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ relayText);}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (parsed\ !=\ 1)}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ TOGGLE\ COMMAND"{}});}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ uint8\_t\ relayNumber\ =\ 0;}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_relay_controller_a850a6dd63546dff50232d63146aecdd1}{parseRelayNumber}}(}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ relayText,}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&relayNumber))}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ RELAY"{}});}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_relay_controller_a50237a2ffb3f7973c3a342dbbd98929f}{toggleRelay}}(relayNumber))}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ TOGGLE\ FAILED"{}});}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ uint8\_t\ relayIndex\ =}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber\ -\/\ 1;}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ R\%u\ \%s"{}},}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{stateToText}}(}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{getRelayStateSafe}}(relayIndex)));}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00232\ \ \ \ \ \}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \ \ \ \ snprintf(}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ UNKNOWN\ COMMAND"{}});}
+\DoxyCodeLine{00238\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{\+\_\+model}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00290}{get\+Relay\+State\+Safe()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00315}{parse\+Relay\+Number()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00302}{set\+All()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00240}{set\+Relay()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00347}{state\+To\+Text()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00267}{toggle\+Relay()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00355}{write\+Relays\+Response()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_a11740c9a658581da1a377b662a76a19c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}\index{RelayController@{RelayController}!getRelayStateSafe@{getRelayStateSafe}}
+\index{getRelayStateSafe@{getRelayStateSafe}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{getRelayStateSafe()}{getRelayStateSafe()}}
+{\footnotesize\ttfamily \label{class_relay_controller_a992055bd6708721f0c34dfafa3360e07} 
+bool Relay\+Controller::\+get\+Relay\+State\+Safe (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00290}{290}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00292\ \{}
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{keywordtype}{bool}\ state\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}.getRelayState(}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ relayIndex,}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ state);}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \ \ \ \ \textcolor{keywordflow}{return}\ state;}
+\DoxyCodeLine{00300\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{\+\_\+model}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00267}{toggle\+Relay()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00355}{write\+Relays\+Response()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_a992055bd6708721f0c34dfafa3360e07_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_a850a6dd63546dff50232d63146aecdd1}\index{RelayController@{RelayController}!parseRelayNumber@{parseRelayNumber}}
+\index{parseRelayNumber@{parseRelayNumber}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{parseRelayNumber()}{parseRelayNumber()}}
+{\footnotesize\ttfamily \label{class_relay_controller_a850a6dd63546dff50232d63146aecdd1} 
+bool Relay\+Controller::\+parse\+Relay\+Number (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{relay\+Text}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{relay\+Number}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00315}{315}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00318\ \{}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayText\ ==\ NULL\ ||}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ relayNumber\ ==\ NULL)}
+\DoxyCodeLine{00321\ \ \ \ \ \{}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00323\ \ \ \ \ \}}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00325\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayText[0]\ !=\ \textcolor{charliteral}{'R'})}
+\DoxyCodeLine{00326\ \ \ \ \ \{}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00328\ \ \ \ \ \}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayText[1]\ <\ \textcolor{charliteral}{'1'}\ ||}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ relayText[1]\ >\ \textcolor{charliteral}{'4'})}
+\DoxyCodeLine{00332\ \ \ \ \ \{}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00334\ \ \ \ \ \}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayText[2]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'})}
+\DoxyCodeLine{00337\ \ \ \ \ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00339\ \ \ \ \ \}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ *relayNumber\ =}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ relayText[1]\ -\/\ \textcolor{charliteral}{'0'};}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00344\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00345\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_a850a6dd63546dff50232d63146aecdd1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01}\index{RelayController@{RelayController}!setAll@{setAll}}
+\index{setAll@{setAll}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{setAll()}{setAll()}}
+{\footnotesize\ttfamily \label{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01} 
+void Relay\+Controller::\+set\+All (\begin{DoxyParamCaption}\item[{bool}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00302}{302}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00304\ \{}
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint8\_t\ relayNumber\ =\ 1;}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ relayNumber\ <=\ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}.getRelayCount();}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ relayNumber++)}
+\DoxyCodeLine{00308\ \ \ \ \ \{}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0}{setRelay}}(}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ state);}
+\DoxyCodeLine{00312\ \ \ \ \ \}}
+\DoxyCodeLine{00313\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{\+\_\+model}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00240}{set\+Relay()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00014}{begin()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_aa591757e4f9c68f6087e31b67d26db01_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0}\index{RelayController@{RelayController}!setRelay@{setRelay}}
+\index{setRelay@{setRelay}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{setRelay()}{setRelay()}}
+{\footnotesize\ttfamily \label{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0} 
+bool Relay\+Controller::\+set\+Relay (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Number}{, }\item[{bool}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00240}{240}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00243\ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayNumber\ <\ 1\ ||}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ relayNumber\ >\ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}.getRelayCount())}
+\DoxyCodeLine{00246\ \ \ \ \ \{}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00248\ \ \ \ \ \}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ uint8\_t\ relayIndex\ =}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ relayNumber\ -\/\ 1;}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}.setRelayState(}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ relayIndex,}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ state))}
+\DoxyCodeLine{00256\ \ \ \ \ \{}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00258\ \ \ \ \ \}}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94}{\_board}}.setRelay(}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ relayIndex,}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ state);}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00265\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8h_source_l00029}{\+\_\+board}}, and \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{\+\_\+model}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00302}{set\+All()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00267}{toggle\+Relay()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}\index{RelayController@{RelayController}!stateToText@{stateToText}}
+\index{stateToText@{stateToText}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{stateToText()}{stateToText()}}
+{\footnotesize\ttfamily \label{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8} 
+const char \texorpdfstring{$\ast$}{*} Relay\+Controller::\+state\+To\+Text (\begin{DoxyParamCaption}\item[{bool}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00347}{347}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00349\ \{}
+\DoxyCodeLine{00350\ \ \ \ \ \textcolor{keywordflow}{return}\ state}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ ?\ \textcolor{stringliteral}{"{}ON"{}}}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}OFF"{}};}
+\DoxyCodeLine{00353\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00355}{write\+Relays\+Response()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_a50237a2ffb3f7973c3a342dbbd98929f}\index{RelayController@{RelayController}!toggleRelay@{toggleRelay}}
+\index{toggleRelay@{toggleRelay}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{toggleRelay()}{toggleRelay()}}
+{\footnotesize\ttfamily \label{class_relay_controller_a50237a2ffb3f7973c3a342dbbd98929f} 
+bool Relay\+Controller::\+toggle\+Relay (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Number}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00267}{267}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00269\ \{}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayNumber\ <\ 1\ ||}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ relayNumber\ >\ \doxymbox{\hyperlink{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}{\_model}}.getRelayCount())}
+\DoxyCodeLine{00272\ \ \ \ \ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00274\ \ \ \ \ \}}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ \ \ \ \ uint8\_t\ relayIndex\ =}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ relayNumber\ -\/\ 1;}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordtype}{bool}\ currentState\ =}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{getRelayStateSafe}}(relayIndex);}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{keywordtype}{bool}\ newState\ =}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ !currentState;}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_relay_controller_ab6bdc7a1a8a8af5b0540a179fbd984e0}{setRelay}}(}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ newState);}
+\DoxyCodeLine{00288\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{\+\_\+model}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00290}{get\+Relay\+State\+Safe()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00240}{set\+Relay()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_a50237a2ffb3f7973c3a342dbbd98929f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_a50237a2ffb3f7973c3a342dbbd98929f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_controller_a4fa2ae80dbedcda7dbdcf9ba5a3b9c79}\index{RelayController@{RelayController}!writeRelaysResponse@{writeRelaysResponse}}
+\index{writeRelaysResponse@{writeRelaysResponse}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{writeRelaysResponse()}{writeRelaysResponse()}}
+{\footnotesize\ttfamily \label{class_relay_controller_a4fa2ae80dbedcda7dbdcf9ba5a3b9c79} 
+void Relay\+Controller::\+write\+Relays\+Response (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{response}{, }\item[{size\+\_\+t}]{response\+Size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00355}{355}} of file \doxymbox{\hyperlink{_relay_controller_8cpp_source}{Relay\+Controller.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00358\ \{}
+\DoxyCodeLine{00359\ \ \ \ \ snprintf(}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ RELAYS\ R1=\%s\ R2=\%s\ R3=\%s\ R4=\%s"{}},}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{stateToText}}(\doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{getRelayStateSafe}}(0)),}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{stateToText}}(\doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{getRelayStateSafe}}(1)),}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{stateToText}}(\doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{getRelayStateSafe}}(2)),}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_controller_afd9bb21d14f65442628ce51ac7f1e6d8}{stateToText}}(\doxymbox{\hyperlink{class_relay_controller_a992055bd6708721f0c34dfafa3360e07}{getRelayStateSafe}}(3)));}
+\DoxyCodeLine{00367\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00290}{get\+Relay\+State\+Safe()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00347}{state\+To\+Text()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_a4fa2ae80dbedcda7dbdcf9ba5a3b9c79_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_controller_a4fa2ae80dbedcda7dbdcf9ba5a3b9c79_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_relay_controller_doc-variable-members}
+\Hypertarget{class_relay_controller_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94}\index{RelayController@{RelayController}!\_board@{\_board}}
+\index{\_board@{\_board}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{\_board}{\_board}}
+{\footnotesize\ttfamily \label{class_relay_controller_a4e993d27b798bf90536f45e39d5b3e94} 
+\doxymbox{\hyperlink{class_relay_board}{Relay\+Board}}\& Relay\+Controller::\+\+\_\+board\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8h_source_l00029}{29}} of file \doxymbox{\hyperlink{_relay_controller_8h_source}{Relay\+Controller.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00014}{begin()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00006}{Relay\+Controller()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00240}{set\+Relay()}}.
+
+\Hypertarget{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327}\index{RelayController@{RelayController}!\_model@{\_model}}
+\index{\_model@{\_model}!RelayController@{RelayController}}
+\doxysubsubsection{\texorpdfstring{\_model}{\_model}}
+{\footnotesize\ttfamily \label{class_relay_controller_ad6b0ac4829fb9de2890c38c881460327} 
+\doxymbox{\hyperlink{class_relay_model}{Relay\+Model}}\& Relay\+Controller::\+\+\_\+model\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_controller_8h_source_l00028}{28}} of file \doxymbox{\hyperlink{_relay_controller_8h_source}{Relay\+Controller.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00014}{begin()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00022}{execute\+Command()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00290}{get\+Relay\+State\+Safe()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00006}{Relay\+Controller()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00302}{set\+All()}}, \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00240}{set\+Relay()}}, and \doxymbox{\hyperlink{_relay_controller_8cpp_source_l00267}{toggle\+Relay()}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+lib/\+\+Relay\+Controller/\+\doxymbox{\hyperlink{_relay_controller_8h}{Relay\+Controller.\+h}}\item 
+lib/\+\+Relay\+Controller/\+\doxymbox{\hyperlink{_relay_controller_8cpp}{Relay\+Controller.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,1066 @@
+\doxysection{src/\+main.cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{src/main.cpp@{src/main.cpp}}
+{\ttfamily \+\#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$Reset\+Monitor.\+h$>$}\newline
+{\ttfamily \+\#include $<$Network\+Server.\+h$>$}\newline
+{\ttfamily \+\#include $<$Relay\+Menager.\+h$>$}\newline
+Include dependency graph for main.\+cpp:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{main_8cpp_a7a9825d228789ebe74507544246716ce}{write\+Relay\+Hardware}} (uint8\+\_\+t relay\+Index, bool state)
+\item 
+void \doxymbox{\hyperlink{main_8cpp_afd5beae3e74522cf3ae5c4445b64d7c4}{begin\+Relays}} ()
+\item 
+bool \doxymbox{\hyperlink{main_8cpp_ab0d64b5cc919743842fd09db498ed4af}{set\+Relay\+State}} (uint8\+\_\+t relay\+Number, bool state)
+\item 
+bool \doxymbox{\hyperlink{main_8cpp_ade016c5376a60ae54e440da49988b50f}{toggle\+Relay}} (uint8\+\_\+t relay\+Number)
+\item 
+void \doxymbox{\hyperlink{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986}{set\+All\+Relays}} (bool state)
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}{state\+To\+Text}} (bool state)
+\item 
+bool \doxymbox{\hyperlink{main_8cpp_a3b9478611a29c4bf56fb2835c683ad7b}{parse\+Relay\+Number}} (const char \texorpdfstring{$\ast$}{*}text, uint8\+\_\+t \texorpdfstring{$\ast$}{*}relay\+Number)
+\item 
+void \doxymbox{\hyperlink{main_8cpp_a70f0663282b80066f8261ad88e356d16}{execute\+Command}} (char \texorpdfstring{$\ast$}{*}command, char \texorpdfstring{$\ast$}{*}response, size\+\_\+t response\+Size)
+\item 
+void \doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}} ()
+\item 
+void \doxymbox{\hyperlink{main_8cpp_afe461d27b9c48d5921c00d521181f12f}{loop}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const char \doxymbox{\hyperlink{main_8cpp_a927dd1744f6a14e29c529cc57f29e417}{Device\+Id}} \+[$\,$]\+ = "{}NETPOWER-\/01"{}
+\item 
+const uint8\+\_\+t \doxymbox{\hyperlink{main_8cpp_a4eb0a8e1789467dda32bac51e1f8b12e}{Ethernet\+Cs\+Pin}} = 10
+\item 
+const uint16\+\_\+t \doxymbox{\hyperlink{main_8cpp_ac02bbefd061d6d93d67e6c119d88193d}{Tcp\+Port}} = 5020
+\item 
+byte \doxymbox{\hyperlink{main_8cpp_add6081e7bd03ff09023f54fb0382b4c1}{Mac\+Address}} \+[$\,$]\+
+\item 
+\doxymbox{\hyperlink{class_network_server}{Network\+Server}} \doxymbox{\hyperlink{main_8cpp_aa218795c6ce9f69357dbe9563cddc7f4}{Network}} (\doxymbox{\hyperlink{main_8cpp_ac02bbefd061d6d93d67e6c119d88193d}{Tcp\+Port}}, \doxymbox{\hyperlink{main_8cpp_a4eb0a8e1789467dda32bac51e1f8b12e}{Ethernet\+Cs\+Pin}}, \doxymbox{\hyperlink{main_8cpp_add6081e7bd03ff09023f54fb0382b4c1}{Mac\+Address}}, IPAddress(192, 168, 1, 222), IPAddress(192, 168, 1, 1), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0))
+\item 
+const uint8\+\_\+t \doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{Relay\+Count}} = 4
+\item 
+const uint8\+\_\+t \doxymbox{\hyperlink{main_8cpp_a8bcd75a7394c6af7c554fe13d900586a}{Relay\+Pins}} \+[\doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{Relay\+Count}}]\+
+\item 
+const bool \doxymbox{\hyperlink{main_8cpp_a3acf475ffd481228b1d8b399a932e2ad}{Relay\+Active\+Low}} = true
+\item 
+bool \doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{Relay\+States}} \+[\doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{Relay\+Count}}]\+
+\item 
+unsigned long \doxymbox{\hyperlink{main_8cpp_a8b7e3e4265aa75abe742974b82e47f5b}{Switch\+Counter}} = 0
+\item 
+unsigned long \doxymbox{\hyperlink{main_8cpp_a81d878e41db9e3b6ef7bad58c3b35cac}{Started\+At\+Ms}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{main_8cpp_doc-func-members}
+\Hypertarget{main_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_afd5beae3e74522cf3ae5c4445b64d7c4}\index{main.cpp@{main.cpp}!beginRelays@{beginRelays}}
+\index{beginRelays@{beginRelays}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{beginRelays()}{beginRelays()}}
+{\footnotesize\ttfamily \label{main_8cpp_afd5beae3e74522cf3ae5c4445b64d7c4} 
+void begin\+Relays (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00097}{97}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00098\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint8\_t\ i\ =\ 0;\ i\ <\ \doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{RelayCount}};\ i++)}
+\DoxyCodeLine{00100\ \ \ \ \ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[i]\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Сначала\ выставляем\ безопасный\ уровень\ OFF,}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ потом\ включаем\ pinMode\ OUTPUT.}}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a7a9825d228789ebe74507544246716ce}{writeRelayHardware}}(}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ i,}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{false});}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ pinMode(}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a8bcd75a7394c6af7c554fe13d900586a}{RelayPins}}[i],}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ OUTPUT);}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a7a9825d228789ebe74507544246716ce}{writeRelayHardware}}(}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ i,}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{false});}
+\DoxyCodeLine{00116\ \ \ \ \ \}}
+\DoxyCodeLine{00117\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00038}{Relay\+Count}}, \doxymbox{\hyperlink{main_8cpp_source_l00040}{Relay\+Pins}}, \doxymbox{\hyperlink{main_8cpp_source_l00051}{Relay\+States}}, and \doxymbox{\hyperlink{main_8cpp_source_l00066}{write\+Relay\+Hardware()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00550}{setup()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=291pt]{main_8cpp_afd5beae3e74522cf3ae5c4445b64d7c4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{main_8cpp_afd5beae3e74522cf3ae5c4445b64d7c4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a70f0663282b80066f8261ad88e356d16}\index{main.cpp@{main.cpp}!executeCommand@{executeCommand}}
+\index{executeCommand@{executeCommand}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{executeCommand()}{executeCommand()}}
+{\footnotesize\ttfamily \label{main_8cpp_a70f0663282b80066f8261ad88e356d16} 
+void execute\+Command (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{command}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{response}{, }\item[{size\+\_\+t}]{response\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00220}{220}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00224\ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordflow}{if}\ (command\ ==\ NULL\ ||}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ response\ ==\ NULL\ ||}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ responseSize\ ==\ 0)}
+\DoxyCodeLine{00228\ \ \ \ \ \{}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00230\ \ \ \ \ \}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ response[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keywordtype}{char}*\ word1\ =}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ strtok(command,\ \textcolor{stringliteral}{"{}\ "{}});}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{keywordtype}{char}*\ word2\ =}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ strtok(NULL,\ \textcolor{stringliteral}{"{}\ "{}});}
+\DoxyCodeLine{00239\ }
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordtype}{char}*\ word3\ =}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ strtok(NULL,\ \textcolor{stringliteral}{"{}\ "{}});}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{char}*\ word4\ =}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ strtok(NULL,\ \textcolor{stringliteral}{"{}\ "{}});}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{keywordflow}{if}\ (word1\ ==\ NULL)}
+\DoxyCodeLine{00247\ \ \ \ \ \{}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ EMPTY\ COMMAND"{}});}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00254\ \ \ \ \ \}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{comment}{//\ PING}}
+\DoxyCodeLine{00258\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}PING"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ word2\ ==\ NULL)}
+\DoxyCodeLine{00262\ \ \ \ \ \{}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ PONG"{}});}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00269\ \ \ \ \ \}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{comment}{//\ GET\ INFO}}
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}GET"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00276\ \ \ \ \ word2\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00277\ \ \ \ \ strcmp(word2,\ \textcolor{stringliteral}{"{}INFO"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00278\ \ \ \ \ word3\ ==\ NULL)}
+\DoxyCodeLine{00279\ \{}
+\DoxyCodeLine{00280\ \ \ \ \ snprintf(}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ INFO\ DEVICE=NET\_POWER\_RTU\ ID=\%s\ FW=0.1\ HW=NANO\_ENC28J60\ RELAYS=4"{}},}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a927dd1744f6a14e29c529cc57f29e417}{DeviceId}});}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00287\ \}}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{comment}{//\ GET\ HEALTH}}
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{comment}{//\ GET\ HEALTH}}
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}GET"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ word2\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ strcmp(word2,\ \textcolor{stringliteral}{"{}HEALTH"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ word3\ ==\ NULL)}
+\DoxyCodeLine{00301\ \ \ \ \ \{}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ uptimeSeconds\ =}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ (millis()\ -\/\ \doxymbox{\hyperlink{main_8cpp_a81d878e41db9e3b6ef7bad58c3b35cac}{StartedAtMs}})\ /\ 1000UL;}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ HEALTH\ UPTIME=\%lu\ SWITCHES=\%lu\ LASTRESET=\%s\ RESETMARKER=0x\%02X"{}},}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ uptimeSeconds,}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a8b7e3e4265aa75abe742974b82e47f5b}{SwitchCounter}},}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_a76073064447a00161e5f83c6e104c6b4}{ResetMonitor::GetLastResetText}}(),}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int})\doxymbox{\hyperlink{namespace_reset_monitor_a25376240fd1f605f330eb356acf9b2e0}{ResetMonitor::GetLastMarker}}());}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00315\ \ \ \ \ \}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00318\ \textcolor{comment}{//\ GET\ RELAYS}}
+\DoxyCodeLine{00319\ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}GET"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00322\ \ \ \ \ word2\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00323\ \ \ \ \ strcmp(word2,\ \textcolor{stringliteral}{"{}RELAYS"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00324\ \ \ \ \ word3\ ==\ NULL)}
+\DoxyCodeLine{00325\ \{}
+\DoxyCodeLine{00326\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ uptimeSeconds\ =}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ (millis()\ -\/\ \doxymbox{\hyperlink{main_8cpp_a81d878e41db9e3b6ef7bad58c3b35cac}{StartedAtMs}})\ /\ 1000UL;}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \ \ \ \ snprintf(}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ RELAYS\ R1=\%s\ R2=\%s\ R3=\%s\ R4=\%s\ UPTIME=\%lu\ SWITCHES=\%lu\ LASTRESET=\%s\ MARKER=0x\%02X"{}},}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}{stateToText}}(\doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[0]),}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}{stateToText}}(\doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[1]),}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}{stateToText}}(\doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[2]),}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}{stateToText}}(\doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[3]),}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ uptimeSeconds,}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a8b7e3e4265aa75abe742974b82e47f5b}{SwitchCounter}},}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_a76073064447a00161e5f83c6e104c6b4}{ResetMonitor::GetLastResetText}}(),}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int})\doxymbox{\hyperlink{namespace_reset_monitor_a25376240fd1f605f330eb356acf9b2e0}{ResetMonitor::GetLastMarker}}());}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00343\ \}}
+\DoxyCodeLine{00344\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00345\ \ \ \ \ \textcolor{comment}{//\ SET\ ALL\ ON\ /\ SET\ ALL\ OFF}}
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}SET"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ word2\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ strcmp(word2,\ \textcolor{stringliteral}{"{}ALL"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ word3\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ word4\ ==\ NULL)}
+\DoxyCodeLine{00353\ \ \ \ \ \{}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word3,\ \textcolor{stringliteral}{"{}ON"{}})\ ==\ 0)}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986}{setAllRelays}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ ALL\ ON"{}});}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word3,\ \textcolor{stringliteral}{"{}OFF"{}})\ ==\ 0)}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986}{setAllRelays}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ ALL\ OFF"{}});}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ STATE"{}});}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00384\ \ \ \ \ \}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00386\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00387\ \ \ \ \ \textcolor{comment}{//\ SET\ R1\ ON\ /\ SET\ R1\ OFF}}
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}SET"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ word2\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ word3\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ word4\ ==\ NULL)}
+\DoxyCodeLine{00394\ \ \ \ \ \{}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ uint8\_t\ relayNumber\ =\ 0;}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main_8cpp_a3b9478611a29c4bf56fb2835c683ad7b}{parseRelayNumber}}(}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ word2,}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&relayNumber))}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ RELAY"{}});}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ state\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word3,\ \textcolor{stringliteral}{"{}ON"{}})\ ==\ 0)}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(word3,\ \textcolor{stringliteral}{"{}OFF"{}})\ ==\ 0)}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ STATE"{}});}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main_8cpp_ab0d64b5cc919743842fd09db498ed4af}{setRelayState}}(}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state))}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ SET\ FAILED"{}});}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ R\%u\ \%s"{}},}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}{stateToText}}(state));}
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00449\ \ \ \ \ \}}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00451\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00452\ \ \ \ \ \textcolor{comment}{//\ TOGGLE\ R1}}
+\DoxyCodeLine{00453\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00454\ }
+\DoxyCodeLine{00455\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}TOGGLE"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ word2\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ word3\ ==\ NULL)}
+\DoxyCodeLine{00458\ \ \ \ \ \{}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ uint8\_t\ relayNumber\ =\ 0;}
+\DoxyCodeLine{00460\ }
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main_8cpp_a3b9478611a29c4bf56fb2835c683ad7b}{parseRelayNumber}}(}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ word2,}
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&relayNumber))}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ INVALID\ RELAY"{}});}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main_8cpp_ade016c5376a60ae54e440da49988b50f}{toggleRelay}}(relayNumber))}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ TOGGLE\ FAILED"{}});}
+\DoxyCodeLine{00479\ }
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00482\ }
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ uint8\_t\ relayIndex\ =}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber\ -\/\ 1;}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ snprintf(}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}OK\ R\%u\ \%s"{}},}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}{stateToText}}(\doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[relayIndex]));}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00494\ \ \ \ \ \}}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00496\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00498\ \ \ \ \ \textcolor{comment}{//\ TEST\ WDT}}
+\DoxyCodeLine{00499\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00501\ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(word1,\ \textcolor{stringliteral}{"{}TEST"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ word2\ !=\ NULL\ \&\&}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ strcmp(word2,\ \textcolor{stringliteral}{"{}WDT"{}})\ ==\ 0\ \&\&}
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ word3\ ==\ NULL\ \&\&}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ word4\ ==\ NULL)}
+\DoxyCodeLine{00506\ \ \ \ \ \{}
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986}{setAllRelays}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{00508\ }
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ uint8\_t\ writtenMarker\ =}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_aed2276889e3d07e524797cfc324cab36}{ResetMonitor::MarkTestWdt}}();}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}WDT\ TEST\ START"{}}));}
+\DoxyCodeLine{00513\ }
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}EEPROM\ WRITE\ ADDR:\ "{}}));}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ Serial.println(\doxymbox{\hyperlink{namespace_reset_monitor_a4d785c2398c121a41b0b60305b003cb9}{ResetMonitor::GetMarkerAddress}}());}
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}EEPROM\ EXPECTED\ RAW:\ 0x"{}}));}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ Serial.println(\doxymbox{\hyperlink{namespace_reset_monitor_a7cddc05538d2e7fe607dcd0ab07b8dc1}{ResetMonitor::GetTestMarker}}(),\ HEX);}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ Serial.print(F(\textcolor{stringliteral}{"{}EEPROM\ WRITTEN\ RAW:\ 0x"{}}));}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ Serial.println(writtenMarker,\ HEX);}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (writtenMarker\ ==\ \doxymbox{\hyperlink{namespace_reset_monitor_a7cddc05538d2e7fe607dcd0ab07b8dc1}{ResetMonitor::GetTestMarker}}())}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00525\ \ \ \ \ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}RESET\ MARKER\ WRITE\ OK"{}}));}
+\DoxyCodeLine{00526\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00527\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}RESET\ MARKER\ WRITE\ FAILED"{}}));}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00532\ \ \ \ \ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}DEVICE\ WILL\ HANG\ NOW"{}}));}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00534\ \ \ \ \ \ \ \ \ Serial.flush();}
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00536\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Специальное\ зависание\ для\ проверки\ watchdog.}}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00540\ \ \ \ \ \}}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00542\ \ \ \ \ snprintf(}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ response,}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \ \ responseSize,}
+\DoxyCodeLine{00545\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}ERR\ UNKNOWN\ COMMAND"{}});}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00548\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00008}{Device\+Id}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00072}{Reset\+Monitor::\+\+Get\+Last\+Marker()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00097}{Reset\+Monitor::\+\+Get\+Last\+Reset\+Text()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00082}{Reset\+Monitor::\+\+Get\+Marker\+Address()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00077}{Reset\+Monitor::\+\+Get\+Test\+Marker()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00061}{Reset\+Monitor::\+\+Mark\+Test\+Wdt()}}, \doxymbox{\hyperlink{main_8cpp_source_l00188}{parse\+Relay\+Number()}}, \doxymbox{\hyperlink{main_8cpp_source_l00051}{Relay\+States}}, \doxymbox{\hyperlink{main_8cpp_source_l00167}{set\+All\+Relays()}}, \doxymbox{\hyperlink{main_8cpp_source_l00119}{set\+Relay\+State()}}, \doxymbox{\hyperlink{main_8cpp_source_l00060}{Started\+At\+Ms}}, \doxymbox{\hyperlink{main_8cpp_source_l00180}{state\+To\+Text()}}, \doxymbox{\hyperlink{main_8cpp_source_l00059}{Switch\+Counter}}, and \doxymbox{\hyperlink{main_8cpp_source_l00147}{toggle\+Relay()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00579}{loop()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a70f0663282b80066f8261ad88e356d16_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=246pt]{main_8cpp_a70f0663282b80066f8261ad88e356d16_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_afe461d27b9c48d5921c00d521181f12f}\index{main.cpp@{main.cpp}!loop@{loop}}
+\index{loop@{loop}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{loop()}{loop()}}
+{\footnotesize\ttfamily \label{main_8cpp_afe461d27b9c48d5921c00d521181f12f} 
+void loop (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00579}{579}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00580\ \{}
+\DoxyCodeLine{00581\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{00582\ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_aa218795c6ce9f69357dbe9563cddc7f4}{Network}}.poll(\doxymbox{\hyperlink{main_8cpp_a70f0663282b80066f8261ad88e356d16}{executeCommand}});}
+\DoxyCodeLine{00583\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_add4663cc249101d8452bde5b5881d1ce}{ResetMonitor::Kick}}();}
+\DoxyCodeLine{00584\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00056}{Reset\+Monitor::\+\+Kick()}}, and \doxymbox{\hyperlink{main_8cpp_aa218795c6ce9f69357dbe9563cddc7f4}{Network}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_afe461d27b9c48d5921c00d521181f12f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a3b9478611a29c4bf56fb2835c683ad7b}\index{main.cpp@{main.cpp}!parseRelayNumber@{parseRelayNumber}}
+\index{parseRelayNumber@{parseRelayNumber}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{parseRelayNumber()}{parseRelayNumber()}}
+{\footnotesize\ttfamily \label{main_8cpp_a3b9478611a29c4bf56fb2835c683ad7b} 
+bool parse\+Relay\+Number (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{relay\+Number}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00188}{188}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00191\ \{}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keywordflow}{if}\ (text\ ==\ NULL\ ||}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ relayNumber\ ==\ NULL)}
+\DoxyCodeLine{00194\ \ \ \ \ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00196\ \ \ \ \ \}}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordflow}{if}\ (text[0]\ !=\ \textcolor{charliteral}{'R'})}
+\DoxyCodeLine{00199\ \ \ \ \ \{}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00201\ \ \ \ \ \}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordflow}{if}\ (text[1]\ <\ \textcolor{charliteral}{'1'}\ ||}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ text[1]\ >\ \textcolor{charliteral}{'4'})}
+\DoxyCodeLine{00205\ \ \ \ \ \{}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00207\ \ \ \ \ \}}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{keywordflow}{if}\ (text[2]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'})}
+\DoxyCodeLine{00210\ \ \ \ \ \{}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00212\ \ \ \ \ \}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \ \ \ \ *relayNumber\ =}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ text[1]\ -\/\ \textcolor{charliteral}{'0'};}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00218\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a3b9478611a29c4bf56fb2835c683ad7b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986}\index{main.cpp@{main.cpp}!setAllRelays@{setAllRelays}}
+\index{setAllRelays@{setAllRelays}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{setAllRelays()}{setAllRelays()}}
+{\footnotesize\ttfamily \label{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986} 
+void set\+All\+Relays (\begin{DoxyParamCaption}\item[{bool}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00167}{167}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00169\ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint8\_t\ relayNumber\ =\ 1;}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ relayNumber\ <=\ \doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{RelayCount}};}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ relayNumber++)}
+\DoxyCodeLine{00173\ \ \ \ \ \{}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_ab0d64b5cc919743842fd09db498ed4af}{setRelayState}}(}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ state);}
+\DoxyCodeLine{00177\ \ \ \ \ \}}
+\DoxyCodeLine{00178\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00038}{Relay\+Count}}, and \doxymbox{\hyperlink{main_8cpp_source_l00119}{set\+Relay\+State()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a633ffc83b64a9caf1166dcd5cc345986_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_ab0d64b5cc919743842fd09db498ed4af}\index{main.cpp@{main.cpp}!setRelayState@{setRelayState}}
+\index{setRelayState@{setRelayState}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{setRelayState()}{setRelayState()}}
+{\footnotesize\ttfamily \label{main_8cpp_ab0d64b5cc919743842fd09db498ed4af} 
+bool set\+Relay\+State (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Number}{, }\item[{bool}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00119}{119}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00122\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayNumber\ <\ 1\ ||}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ relayNumber\ >\ \doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{RelayCount}})}
+\DoxyCodeLine{00125\ \ \ \ \ \{}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00127\ \ \ \ \ \}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ uint8\_t\ relayIndex\ =}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ relayNumber\ -\/\ 1;}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[relayIndex]\ !=\ state)}
+\DoxyCodeLine{00133\ \ \ \ \ \{}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a8b7e3e4265aa75abe742974b82e47f5b}{SwitchCounter}}++;}
+\DoxyCodeLine{00135\ \ \ \ \ \}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[relayIndex]\ =}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ state;}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a7a9825d228789ebe74507544246716ce}{writeRelayHardware}}(}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ relayIndex,}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ state);}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00145\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00038}{Relay\+Count}}, \doxymbox{\hyperlink{main_8cpp_source_l00051}{Relay\+States}}, \doxymbox{\hyperlink{main_8cpp_source_l00059}{Switch\+Counter}}, and \doxymbox{\hyperlink{main_8cpp_source_l00066}{write\+Relay\+Hardware()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}, \doxymbox{\hyperlink{main_8cpp_source_l00167}{set\+All\+Relays()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00147}{toggle\+Relay()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=299pt]{main_8cpp_ab0d64b5cc919743842fd09db498ed4af_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_ab0d64b5cc919743842fd09db498ed4af_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}\index{main.cpp@{main.cpp}!setup@{setup}}
+\index{setup@{setup}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{setup()}{setup()}}
+{\footnotesize\ttfamily \label{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d} 
+void setup (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00550}{550}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00551\ \{}
+\DoxyCodeLine{00552\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_adb12a68bf1d96962414188f8309b330d}{ResetMonitor::Prepare}}();}
+\DoxyCodeLine{00553\ \ \ \ \ Serial.begin(9600);}
+\DoxyCodeLine{00554\ \ \ \ \ delay(3000);}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}================================"{}}));}
+\DoxyCodeLine{00557\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}NET\ POWER\ RTU\ START"{}}));}
+\DoxyCodeLine{00558\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}MODE:\ DHCP\ WITH\ STATIC\ FALLBACK"{}}));}
+\DoxyCodeLine{00559\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}DEVICE:\ NETPOWER-\/01"{}}));}
+\DoxyCodeLine{00560\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}================================"{}}));}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00562\ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a81d878e41db9e3b6ef7bad58c3b35cac}{StartedAtMs}}\ =}
+\DoxyCodeLine{00563\ \ \ \ \ \ \ \ \ millis();}
+\DoxyCodeLine{00564\ }
+\DoxyCodeLine{00565\ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_afd5beae3e74522cf3ae5c4445b64d7c4}{beginRelays}}();}
+\DoxyCodeLine{00566\ }
+\DoxyCodeLine{00567\ \ \ \ \ Serial.println(F(\textcolor{stringliteral}{"{}RELAYS\ READY"{}}));}
+\DoxyCodeLine{00568\ \ \ \ \ }
+\DoxyCodeLine{00569\ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_aa218795c6ce9f69357dbe9563cddc7f4}{Network}}.begin();}
+\DoxyCodeLine{00570\ \ \ \ \ \doxymbox{\hyperlink{namespace_reset_monitor_abbe2d954bedef5b603634d055befea3e}{ResetMonitor::Enable}}();}
+\DoxyCodeLine{00571\ \ \ \ }
+\DoxyCodeLine{00572\ Serial.println(F(\textcolor{stringliteral}{"{}WATCHDOG\ ENABLED\ 8S"{}}));}
+\DoxyCodeLine{00573\ Serial.print(F(\textcolor{stringliteral}{"{}RESET\ MARKER\ RAW:\ 0x"{}}));}
+\DoxyCodeLine{00574\ Serial.println(\doxymbox{\hyperlink{namespace_reset_monitor_a25376240fd1f605f330eb356acf9b2e0}{ResetMonitor::GetLastMarker}}(),\ HEX);}
+\DoxyCodeLine{00575\ Serial.print(F(\textcolor{stringliteral}{"{}LAST\ RESET:\ "{}}));}
+\DoxyCodeLine{00576\ Serial.println(\doxymbox{\hyperlink{namespace_reset_monitor_a76073064447a00161e5f83c6e104c6b4}{ResetMonitor::GetLastResetText}}());}
+\DoxyCodeLine{00577\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00097}{begin\+Relays()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00051}{Reset\+Monitor::\+\+Enable()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00072}{Reset\+Monitor::\+\+Get\+Last\+Marker()}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00097}{Reset\+Monitor::\+\+Get\+Last\+Reset\+Text()}}, \doxymbox{\hyperlink{main_8cpp_aa218795c6ce9f69357dbe9563cddc7f4}{Network}}, \doxymbox{\hyperlink{_reset_monitor_8cpp_source_l00023}{Reset\+Monitor::\+\+Prepare()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00060}{Started\+At\+Ms}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a504669a80e88723e3725cadeb5f4c76b}\index{main.cpp@{main.cpp}!stateToText@{stateToText}}
+\index{stateToText@{stateToText}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{stateToText()}{stateToText()}}
+{\footnotesize\ttfamily \label{main_8cpp_a504669a80e88723e3725cadeb5f4c76b} 
+const char \texorpdfstring{$\ast$}{*} state\+To\+Text (\begin{DoxyParamCaption}\item[{bool}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00180}{180}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00182\ \{}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordflow}{return}\ state}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ ?\ \textcolor{stringliteral}{"{}ON"{}}}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}OFF"{}};}
+\DoxyCodeLine{00186\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=349pt]{main_8cpp_a504669a80e88723e3725cadeb5f4c76b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_ade016c5376a60ae54e440da49988b50f}\index{main.cpp@{main.cpp}!toggleRelay@{toggleRelay}}
+\index{toggleRelay@{toggleRelay}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{toggleRelay()}{toggleRelay()}}
+{\footnotesize\ttfamily \label{main_8cpp_ade016c5376a60ae54e440da49988b50f} 
+bool toggle\+Relay (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Number}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00147}{147}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00149\ \{}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayNumber\ <\ 1\ ||}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ relayNumber\ >\ \doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{RelayCount}})}
+\DoxyCodeLine{00152\ \ \ \ \ \{}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00154\ \ \ \ \ \}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \ \ uint8\_t\ relayIndex\ =}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ relayNumber\ -\/\ 1;}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keywordtype}{bool}\ newState\ =}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ !\doxymbox{\hyperlink{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}{RelayStates}}[relayIndex];}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{main_8cpp_ab0d64b5cc919743842fd09db498ed4af}{setRelayState}}(}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ relayNumber,}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ newState);}
+\DoxyCodeLine{00165\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00038}{Relay\+Count}}, \doxymbox{\hyperlink{main_8cpp_source_l00051}{Relay\+States}}, and \doxymbox{\hyperlink{main_8cpp_source_l00119}{set\+Relay\+State()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_ade016c5376a60ae54e440da49988b50f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=349pt]{main_8cpp_ade016c5376a60ae54e440da49988b50f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a7a9825d228789ebe74507544246716ce}\index{main.cpp@{main.cpp}!writeRelayHardware@{writeRelayHardware}}
+\index{writeRelayHardware@{writeRelayHardware}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{writeRelayHardware()}{writeRelayHardware()}}
+{\footnotesize\ttfamily \label{main_8cpp_a7a9825d228789ebe74507544246716ce} 
+void write\+Relay\+Hardware (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00066}{66}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00069\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordflow}{if}\ (relayIndex\ >=\ \doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{RelayCount}})}
+\DoxyCodeLine{00071\ \ \ \ \ \{}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00073\ \ \ \ \ \}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ uint8\_t\ pinLevel;}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{main_8cpp_a3acf475ffd481228b1d8b399a932e2ad}{RelayActiveLow}})}
+\DoxyCodeLine{00078\ \ \ \ \ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ pinLevel\ =}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ state}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ?\ LOW}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ HIGH;}
+\DoxyCodeLine{00083\ \ \ \ \ \}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00085\ \ \ \ \ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ pinLevel\ =}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ state}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ?\ HIGH}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ LOW;}
+\DoxyCodeLine{00090\ \ \ \ \ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ digitalWrite(}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main_8cpp_a8bcd75a7394c6af7c554fe13d900586a}{RelayPins}}[relayIndex],}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ pinLevel);}
+\DoxyCodeLine{00095\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{main_8cpp_source_l00049}{Relay\+Active\+Low}}, \doxymbox{\hyperlink{main_8cpp_source_l00038}{Relay\+Count}}, and \doxymbox{\hyperlink{main_8cpp_source_l00040}{Relay\+Pins}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00097}{begin\+Relays()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00119}{set\+Relay\+State()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a7a9825d228789ebe74507544246716ce_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{main_8cpp_doc-var-members}
+\Hypertarget{main_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8cpp_a927dd1744f6a14e29c529cc57f29e417}\index{main.cpp@{main.cpp}!DeviceId@{DeviceId}}
+\index{DeviceId@{DeviceId}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{DeviceId}{DeviceId}}
+{\footnotesize\ttfamily \label{main_8cpp_a927dd1744f6a14e29c529cc57f29e417} 
+const char Device\+Id\+[$\,$]\+ = "{}NETPOWER-\/01"{}}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00008}{8}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}.
+
+\Hypertarget{main_8cpp_a4eb0a8e1789467dda32bac51e1f8b12e}\index{main.cpp@{main.cpp}!EthernetCsPin@{EthernetCsPin}}
+\index{EthernetCsPin@{EthernetCsPin}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{EthernetCsPin}{EthernetCsPin}}
+{\footnotesize\ttfamily \label{main_8cpp_a4eb0a8e1789467dda32bac51e1f8b12e} 
+const uint8\+\_\+t Ethernet\+Cs\+Pin = 10}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00011}{11}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+\Hypertarget{main_8cpp_add6081e7bd03ff09023f54fb0382b4c1}\index{main.cpp@{main.cpp}!MacAddress@{MacAddress}}
+\index{MacAddress@{MacAddress}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{MacAddress}{MacAddress}}
+{\footnotesize\ttfamily \label{main_8cpp_add6081e7bd03ff09023f54fb0382b4c1} 
+byte Mac\+Address\+[$\,$]\+}
+
+{\bfseries Initial value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ 0x02,\ 0x4E,\ 0x50,\ 0x00,\ 0x00,\ 0x01}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00014}{14}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ 0x02,\ 0x4E,\ 0x50,\ 0x00,\ 0x00,\ 0x01}
+\DoxyCodeLine{00017\ \};}
+
+\end{DoxyCode}
+\Hypertarget{main_8cpp_aa218795c6ce9f69357dbe9563cddc7f4}\index{main.cpp@{main.cpp}!Network@{Network}}
+\index{Network@{Network}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{Network}{Network}}
+{\footnotesize\ttfamily \label{main_8cpp_aa218795c6ce9f69357dbe9563cddc7f4} 
+\doxymbox{\hyperlink{class_network_server}{Network\+Server}} Network(\doxymbox{\hyperlink{main_8cpp_ac02bbefd061d6d93d67e6c119d88193d}{Tcp\+Port}}, \doxymbox{\hyperlink{main_8cpp_a4eb0a8e1789467dda32bac51e1f8b12e}{Ethernet\+Cs\+Pin}}, \doxymbox{\hyperlink{main_8cpp_add6081e7bd03ff09023f54fb0382b4c1}{Mac\+Address}}, IPAddress(192, 168, 1, 222), IPAddress(192, 168, 1, 1), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0)) (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{main_8cpp_ac02bbefd061d6d93d67e6c119d88193d}{Tcp\+Port}}}]{}{, }\item[{\doxymbox{\hyperlink{main_8cpp_a4eb0a8e1789467dda32bac51e1f8b12e}{Ethernet\+Cs\+Pin}}}]{}{, }\item[{\doxymbox{\hyperlink{main_8cpp_add6081e7bd03ff09023f54fb0382b4c1}{Mac\+Address}}}]{}{, }\item[{IPAddress(192, 168, 1, 222)}]{}{, }\item[{IPAddress(192, 168, 1, 1)}]{}{, }\item[{IPAddress(192, 168, 1, 1)}]{}{, }\item[{IPAddress(255, 255, 255, 0)}]{}{}\end{DoxyParamCaption})}
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00579}{loop()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00550}{setup()}}.
+
+\Hypertarget{main_8cpp_a3acf475ffd481228b1d8b399a932e2ad}\index{main.cpp@{main.cpp}!RelayActiveLow@{RelayActiveLow}}
+\index{RelayActiveLow@{RelayActiveLow}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{RelayActiveLow}{RelayActiveLow}}
+{\footnotesize\ttfamily \label{main_8cpp_a3acf475ffd481228b1d8b399a932e2ad} 
+const bool Relay\+Active\+Low = true}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00049}{49}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00066}{write\+Relay\+Hardware()}}.
+
+\Hypertarget{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}\index{main.cpp@{main.cpp}!RelayCount@{RelayCount}}
+\index{RelayCount@{RelayCount}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{RelayCount}{RelayCount}}
+{\footnotesize\ttfamily \label{main_8cpp_a668449ec879cdc3e460c7066060c5c2b} 
+const uint8\+\_\+t Relay\+Count = 4}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00038}{38}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00097}{begin\+Relays()}}, \doxymbox{\hyperlink{main_8cpp_source_l00167}{set\+All\+Relays()}}, \doxymbox{\hyperlink{main_8cpp_source_l00119}{set\+Relay\+State()}}, \doxymbox{\hyperlink{main_8cpp_source_l00147}{toggle\+Relay()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00066}{write\+Relay\+Hardware()}}.
+
+\Hypertarget{main_8cpp_a8bcd75a7394c6af7c554fe13d900586a}\index{main.cpp@{main.cpp}!RelayPins@{RelayPins}}
+\index{RelayPins@{RelayPins}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{RelayPins}{RelayPins}}
+{\footnotesize\ttfamily \label{main_8cpp_a8bcd75a7394c6af7c554fe13d900586a} 
+const uint8\+\_\+t Relay\+Pins\+[\doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{Relay\+Count}}]\+}
+
+{\bfseries Initial value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ 2,}
+\DoxyCodeLine{\ \ \ \ 3,}
+\DoxyCodeLine{\ \ \ \ 4,}
+\DoxyCodeLine{\ \ \ \ 5}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00040}{40}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00041\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ 2,}
+\DoxyCodeLine{00043\ \ \ \ \ 3,}
+\DoxyCodeLine{00044\ \ \ \ \ 4,}
+\DoxyCodeLine{00045\ \ \ \ \ 5}
+\DoxyCodeLine{00046\ \};}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00097}{begin\+Relays()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00066}{write\+Relay\+Hardware()}}.
+
+\Hypertarget{main_8cpp_a639dbe3f063495f5053eec7edd7b160e}\index{main.cpp@{main.cpp}!RelayStates@{RelayStates}}
+\index{RelayStates@{RelayStates}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{RelayStates}{RelayStates}}
+{\footnotesize\ttfamily \label{main_8cpp_a639dbe3f063495f5053eec7edd7b160e} 
+bool Relay\+States\+[\doxymbox{\hyperlink{main_8cpp_a668449ec879cdc3e460c7066060c5c2b}{Relay\+Count}}]\+}
+
+{\bfseries Initial value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{false},}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{false},}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{false},}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{false}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00051}{51}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00052\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{false},}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{false},}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{false},}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{false}}
+\DoxyCodeLine{00057\ \};}
+
+\end{DoxyCode}
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00097}{begin\+Relays()}}, \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}, \doxymbox{\hyperlink{main_8cpp_source_l00119}{set\+Relay\+State()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00147}{toggle\+Relay()}}.
+
+\Hypertarget{main_8cpp_a81d878e41db9e3b6ef7bad58c3b35cac}\index{main.cpp@{main.cpp}!StartedAtMs@{StartedAtMs}}
+\index{StartedAtMs@{StartedAtMs}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{StartedAtMs}{StartedAtMs}}
+{\footnotesize\ttfamily \label{main_8cpp_a81d878e41db9e3b6ef7bad58c3b35cac} 
+unsigned long Started\+At\+Ms = 0}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00060}{60}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00550}{setup()}}.
+
+\Hypertarget{main_8cpp_a8b7e3e4265aa75abe742974b82e47f5b}\index{main.cpp@{main.cpp}!SwitchCounter@{SwitchCounter}}
+\index{SwitchCounter@{SwitchCounter}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{SwitchCounter}{SwitchCounter}}
+{\footnotesize\ttfamily \label{main_8cpp_a8b7e3e4265aa75abe742974b82e47f5b} 
+unsigned long Switch\+Counter = 0}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00059}{59}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{main_8cpp_source_l00220}{execute\+Command()}}, and \doxymbox{\hyperlink{main_8cpp_source_l00119}{set\+Relay\+State()}}.
+
+\Hypertarget{main_8cpp_ac02bbefd061d6d93d67e6c119d88193d}\index{main.cpp@{main.cpp}!TcpPort@{TcpPort}}
+\index{TcpPort@{TcpPort}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{TcpPort}{TcpPort}}
+{\footnotesize\ttfamily \label{main_8cpp_ac02bbefd061d6d93d67e6c119d88193d} 
+const uint16\+\_\+t Tcp\+Port = 5020}
+
+
+
+Definition at line \doxymbox{\hyperlink{main_8cpp_source_l00012}{12}} of file \doxymbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+

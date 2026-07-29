@@ -1,0 +1,276 @@
+\doxysection{Relay\+Board Class Reference}
+\hypertarget{class_relay_board}{}\label{class_relay_board}\index{RelayBoard@{RelayBoard}}
+
+
+{\ttfamily \+\#include $<$Relay\+Board.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_relay_board_aeed3ff03d5eb63073460d31da9c96137}{Relay\+Board}} (uint8\+\_\+t relay1\+Pin, uint8\+\_\+t relay2\+Pin, uint8\+\_\+t relay3\+Pin, uint8\+\_\+t relay4\+Pin, bool active\+Low)
+\item 
+void \doxymbox{\hyperlink{class_relay_board_a788e80a7bcfde7a149cb5601b8e327d8}{begin}} ()
+\item 
+bool \doxymbox{\hyperlink{class_relay_board_ae3c7477d98e97bc0cc2f99c96af6c6bd}{set\+Relay}} (uint8\+\_\+t relay\+Index, bool state)
+\item 
+void \doxymbox{\hyperlink{class_relay_board_ad2d5b5d36e781a22244bb5cfbc67435e}{set\+All}} (bool state)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_relay_board_a2e6df4b75e486317207cfc0e87cdd67f}{write\+Relay\+Pin}} (uint8\+\_\+t relay\+Index, bool state)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\+\_\+pins}} \+[\doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{Relay\+Count}}]\+
+\item 
+bool \doxymbox{\hyperlink{class_relay_board_a40db6819873c25aa8e4aa8aa0c561289}{\+\_\+active\+Low}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const uint8\+\_\+t \doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{Relay\+Count}} = 4
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8h_source_l00005}{5}} of file \doxymbox{\hyperlink{_relay_board_8h_source}{Relay\+Board.\+h}}.
+
+
+
+\label{class_relay_board_doc-constructors}
+\Hypertarget{class_relay_board_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_relay_board_aeed3ff03d5eb63073460d31da9c96137}\index{RelayBoard@{RelayBoard}!RelayBoard@{RelayBoard}}
+\index{RelayBoard@{RelayBoard}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{RelayBoard()}{RelayBoard()}}
+{\footnotesize\ttfamily \label{class_relay_board_aeed3ff03d5eb63073460d31da9c96137} 
+Relay\+Board::\+\+Relay\+Board (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay1\+Pin}{, }\item[{uint8\+\_\+t}]{relay2\+Pin}{, }\item[{uint8\+\_\+t}]{relay3\+Pin}{, }\item[{uint8\+\_\+t}]{relay4\+Pin}{, }\item[{bool}]{active\+Low}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8cpp_source_l00003}{3}} of file \doxymbox{\hyperlink{_relay_board_8cpp_source}{Relay\+Board.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00010\ \ \ \ \ :\ \doxymbox{\hyperlink{class_relay_board_a40db6819873c25aa8e4aa8aa0c561289}{\_activeLow}}(activeLow) }
+\DoxyCodeLine{00011\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\_pins}}[0]\ =\ relay1Pin;}
+\DoxyCodeLine{00013\ \ \ \ \ \doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\_pins}}[1]\ =\ relay2Pin;}
+\DoxyCodeLine{00014\ \ \ \ \ \doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\_pins}}[2]\ =\ relay3Pin;}
+\DoxyCodeLine{00015\ \ \ \ \ \doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\_pins}}[3]\ =\ relay4Pin;}
+\DoxyCodeLine{00016\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_board_8h_source_l00010}{\+\_\+active\+Low}}, and \doxymbox{\hyperlink{_relay_board_8h_source_l00009}{\+\_\+pins}}.
+
+
+
+\label{class_relay_board_doc-func-members}
+\Hypertarget{class_relay_board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_relay_board_a788e80a7bcfde7a149cb5601b8e327d8}\index{RelayBoard@{RelayBoard}!begin@{begin}}
+\index{begin@{begin}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{class_relay_board_a788e80a7bcfde7a149cb5601b8e327d8} 
+void Relay\+Board::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8cpp_source_l00018}{18}} of file \doxymbox{\hyperlink{_relay_board_8cpp_source}{Relay\+Board.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00019\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordflow}{for}(uint8\_t\ i=0;\ i<\doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{RelayCount}};\ i++)}
+\DoxyCodeLine{00021\ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ pinMode(\doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\_pins}}[i],\ OUTPUT);}
+\DoxyCodeLine{00023\ \ \ \ \ \}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{class_relay_board_ad2d5b5d36e781a22244bb5cfbc67435e}{setAll}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{00026\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_board_8h_source_l00009}{\+\_\+pins}}, \doxymbox{\hyperlink{_relay_board_8h_source_l00008}{Relay\+Count}}, and \doxymbox{\hyperlink{_relay_board_8cpp_source_l00039}{set\+All()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_board_a788e80a7bcfde7a149cb5601b8e327d8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_board_ad2d5b5d36e781a22244bb5cfbc67435e}\index{RelayBoard@{RelayBoard}!setAll@{setAll}}
+\index{setAll@{setAll}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{setAll()}{setAll()}}
+{\footnotesize\ttfamily \label{class_relay_board_ad2d5b5d36e781a22244bb5cfbc67435e} 
+void Relay\+Board::\+set\+All (\begin{DoxyParamCaption}\item[{bool}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8cpp_source_l00039}{39}} of file \doxymbox{\hyperlink{_relay_board_8cpp_source}{Relay\+Board.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00040\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordflow}{for}(uint8\_t\ i=0;\ i\ <\ \doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{RelayCount}};\ i++)}
+\DoxyCodeLine{00042\ \ \ \ \ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_relay_board_a2e6df4b75e486317207cfc0e87cdd67f}{writeRelayPin}}(i,\ state);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \}}
+\DoxyCodeLine{00046\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_board_8h_source_l00008}{Relay\+Count}}, and \doxymbox{\hyperlink{_relay_board_8cpp_source_l00048}{write\+Relay\+Pin()}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_board_8cpp_source_l00018}{begin()}}.
+
+Here is the call graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{class_relay_board_ad2d5b5d36e781a22244bb5cfbc67435e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=310pt]{class_relay_board_ad2d5b5d36e781a22244bb5cfbc67435e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_relay_board_ae3c7477d98e97bc0cc2f99c96af6c6bd}\index{RelayBoard@{RelayBoard}!setRelay@{setRelay}}
+\index{setRelay@{setRelay}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{setRelay()}{setRelay()}}
+{\footnotesize\ttfamily \label{class_relay_board_ae3c7477d98e97bc0cc2f99c96af6c6bd} 
+bool Relay\+Board::\+set\+Relay (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8cpp_source_l00028}{28}} of file \doxymbox{\hyperlink{_relay_board_8cpp_source}{Relay\+Board.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00029\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{if}(relayIndex>=\doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{RelayCount}})}
+\DoxyCodeLine{00031\ \ \ \ \ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00033\ \ \ \ \ \}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00035\ \ \ \ \ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00037\ \ \ \ \ \}}
+\DoxyCodeLine{00038\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_board_8h_source_l00008}{Relay\+Count}}.
+
+\Hypertarget{class_relay_board_a2e6df4b75e486317207cfc0e87cdd67f}\index{RelayBoard@{RelayBoard}!writeRelayPin@{writeRelayPin}}
+\index{writeRelayPin@{writeRelayPin}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{writeRelayPin()}{writeRelayPin()}}
+{\footnotesize\ttfamily \label{class_relay_board_a2e6df4b75e486317207cfc0e87cdd67f} 
+void Relay\+Board::\+write\+Relay\+Pin (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{relay\+Index}{, }\item[{bool}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8cpp_source_l00048}{48}} of file \doxymbox{\hyperlink{_relay_board_8cpp_source}{Relay\+Board.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00049\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ uint8\_t\ level;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordflow}{if}(\doxymbox{\hyperlink{class_relay_board_a40db6819873c25aa8e4aa8aa0c561289}{\_activeLow}})}
+\DoxyCodeLine{00053\ \ \ \ \ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ level\ =\ state\ ?\ LOW\ :\ HIGH;\ }
+\DoxyCodeLine{00055\ \ \ \ \ \}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00057\ \ \ \ \ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ level\ =\ state\ ?\ HIGH\ :\ LOW;}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ digitalWrite(\doxymbox{\hyperlink{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}{\_pins}}[relayIndex],level);}
+\DoxyCodeLine{00062\ \}}
+
+\end{DoxyCode}
+
+
+References \doxymbox{\hyperlink{_relay_board_8h_source_l00010}{\+\_\+active\+Low}}, and \doxymbox{\hyperlink{_relay_board_8h_source_l00009}{\+\_\+pins}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_board_8cpp_source_l00039}{set\+All()}}.
+
+Here is the caller graph for this function:\+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_relay_board_a2e6df4b75e486317207cfc0e87cdd67f_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_relay_board_doc-variable-members}
+\Hypertarget{class_relay_board_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_relay_board_a40db6819873c25aa8e4aa8aa0c561289}\index{RelayBoard@{RelayBoard}!\_activeLow@{\_activeLow}}
+\index{\_activeLow@{\_activeLow}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{\_activeLow}{\_activeLow}}
+{\footnotesize\ttfamily \label{class_relay_board_a40db6819873c25aa8e4aa8aa0c561289} 
+bool Relay\+Board::\+\+\_\+active\+Low\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8h_source_l00010}{10}} of file \doxymbox{\hyperlink{_relay_board_8h_source}{Relay\+Board.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_board_8cpp_source_l00003}{Relay\+Board()}}, and \doxymbox{\hyperlink{_relay_board_8cpp_source_l00048}{write\+Relay\+Pin()}}.
+
+\Hypertarget{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a}\index{RelayBoard@{RelayBoard}!\_pins@{\_pins}}
+\index{\_pins@{\_pins}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{\_pins}{\_pins}}
+{\footnotesize\ttfamily \label{class_relay_board_a883bf0ed1719a9a6635097bbfc35159a} 
+uint8\+\_\+t Relay\+Board::\+\+\_\+pins\+[\doxymbox{\hyperlink{class_relay_board_ab3a1638a1293865c2984b85839ff346c}{Relay\+Count}}]\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8h_source_l00009}{9}} of file \doxymbox{\hyperlink{_relay_board_8h_source}{Relay\+Board.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_board_8cpp_source_l00018}{begin()}}, \doxymbox{\hyperlink{_relay_board_8cpp_source_l00003}{Relay\+Board()}}, and \doxymbox{\hyperlink{_relay_board_8cpp_source_l00048}{write\+Relay\+Pin()}}.
+
+\Hypertarget{class_relay_board_ab3a1638a1293865c2984b85839ff346c}\index{RelayBoard@{RelayBoard}!RelayCount@{RelayCount}}
+\index{RelayCount@{RelayCount}!RelayBoard@{RelayBoard}}
+\doxysubsubsection{\texorpdfstring{RelayCount}{RelayCount}}
+{\footnotesize\ttfamily \label{class_relay_board_ab3a1638a1293865c2984b85839ff346c} 
+const uint8\+\_\+t Relay\+Board::\+\+Relay\+Count = 4\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_relay_board_8h_source_l00008}{8}} of file \doxymbox{\hyperlink{_relay_board_8h_source}{Relay\+Board.\+h}}.
+
+
+
+Referenced by \doxymbox{\hyperlink{_relay_board_8cpp_source_l00018}{begin()}}, \doxymbox{\hyperlink{_relay_board_8cpp_source_l00039}{set\+All()}}, and \doxymbox{\hyperlink{_relay_board_8cpp_source_l00028}{set\+Relay()}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+lib/\+\+Relay\+Board/\+\doxymbox{\hyperlink{_relay_board_8h}{Relay\+Board.\+h}}\item 
+lib/\+\+Relay\+Board/\+\doxymbox{\hyperlink{_relay_board_8cpp}{Relay\+Board.\+cpp}}\end{DoxyCompactItemize}

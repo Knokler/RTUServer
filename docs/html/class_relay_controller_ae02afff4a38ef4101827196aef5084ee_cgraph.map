@@ -1,0 +1,7 @@
+<map id="RelayController::begin" name="RelayController::begin">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,156,32"/>
+<area shape="rect" id="Node000002" href="$class_relay_controller.html#aa591757e4f9c68f6087e31b67d26db01" title=" " alt="" coords="204,5,356,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,16,191,19,186,19,156,21"/>
+<area shape="rect" id="Node000003" href="$class_relay_controller.html#ab6bdc7a1a8a8af5b0540a179fbd984e0" title=" " alt="" coords="404,5,575,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="357,16,391,19,386,19,357,21"/>
+</map>
