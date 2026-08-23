@@ -1,0 +1,40 @@
+@startuml
+title NetPowerRTU - DeviceController.Init
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:ConfigStorage.Load();
+
+if (Конфигурация EEPROM исправна?) then (да)
+    :Использовать загруженную конфигурацию;
+    :MemoryStatus = OK;
+else (нет)
+    :Использовать безопасную конфигурацию;
+    :MemoryStatus = FAULT;
+endif
+
+:Создать / подготовить коллекцию каналов;
+
+:Инициализировать RelayChannel R1;
+:Инициализировать RelayChannel R2;
+:Инициализировать RelayChannel R3;
+:Инициализировать RelayChannel R4;
+
+note right
+Количество каналов в первой версии
+может быть задано статически.
+
+Архитектурно система уже работает
+с каналами, а не с общей маской реле.
+end note
+
+:Перевести все выходы в безопасное начальное состояние;
+
+:Сформировать начальный снимок состояния;
+
+stop
+
+@enduml

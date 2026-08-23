@@ -1,0 +1,19 @@
+@startuml
+title Relay init with double EEPROM mask
+start
+:read connectionMaskA;
+:read connectionMaskB;
+if((connectionMaskA XOR connectionMaskB == 0?) then (yes)
+:connectionMask = connectionMaskA;
+:memoryFault = false;
+else (no)
+    :connectionMask = DefaultStateConectionMask;
+    :memoryFault = true;
+    :Set MEMORY_FAULT alarm;
+endif
+
+:coilmask = 0x00;
+:Configure relay GPIO;
+:Write all coils OFF;
+stop
+@enduml

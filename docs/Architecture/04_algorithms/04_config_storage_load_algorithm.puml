@@ -1,0 +1,26 @@
+@startuml
+title NetPowerRTU - ConfigStorage.Load
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:Прочитать первую копию маски из EEPROM;
+:Прочитать вторую копию маски из EEPROM;
+
+if (Копии маски одинаковые?) then (да)
+    :connectionMask = первая копия;
+    :MemoryStatus = OK;
+else (нет)
+    :connectionMask = безопасная маска;
+    :MemoryStatus = FAULT;
+endif
+
+:Создать ChannelConfigSnapshot;
+
+:Вернуть конфигурацию каналов;
+
+stop
+
+@enduml

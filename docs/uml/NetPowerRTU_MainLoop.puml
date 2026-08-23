@@ -1,0 +1,43 @@
+@startuml
+title NetPowerRTU Firmware - Main Loop Algoritm
+start
+:Firmware initialized;
+while(true) is (main loop)
+:kick watchdog;
+
+partition "Network Service"{
+:Check TCP Server;
+if(client connection?) then (yes)
+    :ReadCommand Line;
+    if(command line recieved?) then (yes)
+        :Execute command;
+        :Send response;
+    else (no)
+        :Close client if timeout/error;
+    endif
+else (no)
+    :No Network command;
+endif
+}
+partition "Periodic telemetry"{
+    if(telemetry interval elapsed?) then (yes)
+        :Read voltage sensors;
+        :Read curent sensors;
+        :Read motion sensors;
+        :Update telemetry snapshot;
+    else (no)
+        : Skip telemetry update;     
+    endif
+}
+partition "Alarm analysis"{
+    if(alarm analysis interval elapsed?) then (yes)
+        :Analyze relay state + sensore;
+        :Update alarm flags;
+    else (no)
+        :Skip alarm analyze;
+    endif
+}
+:kick watchdog;
+endwhile
+end
+@enduml

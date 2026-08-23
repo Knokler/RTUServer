@@ -1,0 +1,17 @@
+@startuml
+title NetPowerRTU - Safety Set All Device Off Algoritm
+start
+:SafetyCommandHandler.Handle(parsedCommand);
+:Relaymanager.SetAllLogicalOff();
+:Select relay R1;
+:Relaymanager.SetLogicalState(R1,Off);
+:Select relay R2;
+:Relaymanager.SetLogicalState(R2,Off);
+:Select relay R3;
+:Relaymanager.SetLogicalState(R3,Off);
+:Select relay R4;
+:Relaymanager.SetLogicalState(R4,Off);
+:BuildSafrty response;
+:Return response;
+stop
+@enduml

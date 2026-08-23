@@ -1,0 +1,53 @@
+@startuml
+title NetPowerRTU Firmware - Command Dispatcher
+start
+:Recived parsed command;
+
+
+if (PING?) then (yes)
+note left
+    Проверка связи
+    end note
+    :Return OK PONG;    
+    
+    stop
+    
+endif
+if (GET STATE?) then (yes)
+note left
+    запрос состояния
+    end note
+    :Return device INFO;
+    stop
+endif
+
+if (SET Rn ON/OFF) then (yes)
+note left
+    включение или выключение
+    end note
+    :Execute relay SET algoritm;
+stop
+endif
+
+if (MODE Rn NC/NO?) then (yes)
+note left
+    Установка типа контакта
+    end note
+    :Change connection bit;
+    :Save double EEPROM mask;
+    :Return update config;
+    stop
+endif
+
+if(SET ALL OFF?) then (yes)
+    note left
+    Аварийное выключение сразу всего
+    end note
+    :SET ALL OFF;
+    
+    stop
+endif
+
+:Return unknown command;
+end
+@enduml

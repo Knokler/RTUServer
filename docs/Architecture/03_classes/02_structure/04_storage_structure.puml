@@ -1,0 +1,112 @@
+@startuml
+title NetPowerRTU - Структура классов хранения конфигурации
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+enum MemoryStatus {
+    OK
+    FAULT
+}
+
+enum ConnectionMode {
+    NC
+    NO
+}
+
+enum OperationStatus {
+    OK
+    ERROR
+    MEMORY_FAULT
+}
+
+class ConfigStorage {
+    - eeprom : EepromDriver
+    - connectionMask : uint8_t
+    - memoryStatus : MemoryStatus
+
+    +load() : ChannelConfigSnapshot
+    +save(config : ChannelConfigSnapshot) : OperationStatus
+    +getConnectionMask() : uint8_t
+    +getMemoryStatus() : MemoryStatus
+
+    - buildConfigFromMask(mask : uint8_t) : ChannelConfigSnapshot
+}
+
+class EepromDriver {
+    +readByte(address : int) : uint8_t
+    +writeByte(address : int, value : uint8_t)
+}
+
+class EepromLayout {
+    +connectionMaskCopyAAddress : int
+    +connectionMaskCopyBAddress : int
+}
+
+class ChannelConfigSnapshot {
+    +connectionMask : uint8_t
+    +memoryStatus : MemoryStatus
+
+    +getConnectionMode(channelNumber : uint8_t) : ConnectionMode
+    +setConnectionMode(channelNumber : uint8_t, mode : ConnectionMode)
+}
+
+class SafeConfig {
+    +safeConnectionMask : uint8_t
+}
+
+ConfigStorage *-- EepromDriver
+ConfigStorage --> EepromLayout
+ConfigStorage --> ChannelConfigSnapshot
+ConfigStorage --> SafeConfig
+
+ChannelConfigSnapshot --> MemoryStatus
+ChannelConfigSnapshot --> ConnectionMode
+
+ConfigStorage --> MemoryStatus
+ConfigStorage --> OperationStatus
+
+note bottom of ConfigStorage
+ConfigStorage отвечает только
+за постоянную конфигурацию.
+
+Он:
+- читает две копии маски
+- сравнивает их
+- формирует MemoryStatus
+- сохраняет две копии маски
+
+Он не управляет реле.
+end note
+
+note bottom of EepromDriver
+EepromDriver — тонкая обёртка
+над EEPROM.read и EEPROM.write.
+
+Он не знает:
+- что такое NC
+- что такое NO
+- что такое канал
+- что такое реле
+end note
+
+note bottom of ChannelConfigSnapshot
+ChannelConfigSnapshot — это данные
+конфигурации каналов.
+
+В первой версии внутри него
+достаточно одной маски connectionMask.
+end note
+
+note bottom of SafeConfig
+SafeConfig хранится в прошивке,
+а не в EEPROM.
+
+При ошибке EEPROM используется
+безопасная маска из прошивки.
+end note
+
+@enduml

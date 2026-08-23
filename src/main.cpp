@@ -5,8 +5,9 @@
 #include <ResetMonitor.h>
 #include <NetworkServer.h>
 #include <RelayManager.h>
+#include <RelayDebug.h>
 
-const char DeviceId[] = "NETPOWER-01";
+const char DeviceId[] = "NETPOWER-RM-TEST";
 
 
 const uint8_t EthernetCsPin = 10;
@@ -153,7 +154,7 @@ void executeCommand(
     snprintf(
         response,
         responseSize,
-        "OK INFO DEVICE=NET_POWER_RTU ID=%s FW=0.1 HW=NANO_ENC28J60 RELAYS=4",
+        "OK INFO ID=%s FW=0.1 RELAYS=4",
         DeviceId);
 
     return;
@@ -163,24 +164,24 @@ void executeCommand(
     // --------------------------------------------------------
 
     if (strcmp(word1, "GET") == 0 &&
-        word2 != NULL &&
-        strcmp(word2, "HEALTH") == 0 &&
-        word3 == NULL)
-    {
-        unsigned long uptimeSeconds =
-            (millis() - StartedAtMs) / 1000UL;
+    word2 != NULL &&
+    strcmp(word2, "HEALTH") == 0 &&
+    word3 == NULL)
+{
+    unsigned long uptimeSeconds =
+        (millis() - StartedAtMs) / 1000UL;
 
-        snprintf(
-            response,
-            responseSize,
-            "OK HEALTH UPTIME=%lu SWITCHES=%lu LASTRESET=%s RESETMARKER=0x%02X",
-            uptimeSeconds,
-            Relays.getSwitchCounter(),
-            ResetMonitor::GetLastResetText(),
-            (unsigned int)ResetMonitor::GetLastMarker());
+    snprintf(
+        response,
+        responseSize,
+        "OK HEALTH UP=%lu SW=%lu LR=%s MK=%02X",
+        uptimeSeconds,
+        Relays.getSwitchCounter(),
+        ResetMonitor::GetLastResetText(),
+        (unsigned int)ResetMonitor::GetLastMarker());
 
-        return;
-    }
+    return;
+}
 
 // --------------------------------------------------------
 // GET RELAYS
@@ -191,21 +192,14 @@ if (strcmp(word1, "GET") == 0 &&
     strcmp(word2, "RELAYS") == 0 &&
     word3 == NULL)
 {
-    unsigned long uptimeSeconds =
-        (millis() - StartedAtMs) / 1000UL;
-
     snprintf(
         response,
         responseSize,
-        "OK RELAYS R1=%s R2=%s R3=%s R4=%s UPTIME=%lu SWITCHES=%lu LASTRESET=%s MARKER=0x%02X",
+        "OK RELAYS R1=%s R2=%s R3=%s R4=%s",
         stateToText(Relays.getDeviceState(0)),
         stateToText(Relays.getDeviceState(1)),
         stateToText(Relays.getDeviceState(2)),
-        stateToText(Relays.getDeviceState(3)),
-        uptimeSeconds,
-        Relays.getSwitchCounter(),
-        ResetMonitor::GetLastResetText(),
-        (unsigned int)ResetMonitor::GetLastMarker());
+        stateToText(Relays.getDeviceState(3)));
 
     return;
 }
@@ -226,8 +220,27 @@ if (strcmp(word1, "GET") == 0 &&
             Relays.getContactModeText(1),
             Relays.getContactModeText(2),
             Relays.getContactModeText(3),
-            Relays.getInvertMask());
+            (unsigned int)(Relays.getInvertMask()&0x0F));
 
+        return;
+    }
+    //----------------------------------------------------------------------------
+    //GET DEBUG
+    //----------------------------------------------------------------------------
+    if(strcmp(word1, "GET")==0 && word2!=0 && strcmp(word2,"DEBUG") == 0 && word3 == NULL )
+    {
+        NetPowerRtu :: RelayDebugSnapShot snapshot;
+        snapshot.mainSize = sizeof(Relays);
+        snapshot.implementationSize = Relays.getImplementationSize();
+        snapshot.normallyClosedMask = Relays.getNormallyClosedMask();
+        snapshot.coilMask = Relays.getCoilRawMask();
+        snapshot.deviceMask = Relays.getDeviceRawMask();
+        snapshot.switchCounter = Relays.getSwitchCounter();
+        NetPowerRtu::RelayDebug::format(
+            snapshot,
+            response,
+            responseSize
+        );
         return;
     }
 
@@ -273,7 +286,7 @@ if (strcmp(word1, "GET") == 0 &&
                 Relays.getContactModeText(1),
                 Relays.getContactModeText(2),
                 Relays.getContactModeText(3),
-                Relays.getInvertMask());
+                (unsigned int)(Relays.getInvertMask()&0x0F));
 
             return;
         }
@@ -315,7 +328,7 @@ if (strcmp(word1, "GET") == 0 &&
             Relays.getContactModeText(1),
             Relays.getContactModeText(2),
             Relays.getContactModeText(3),
-            Relays.getInvertMask());
+            (unsigned int)(Relays.getInvertMask()&0x0F));
 
         return;
     }
@@ -404,7 +417,7 @@ if (strcmp(word1, "GET") == 0 &&
             return;
         }
 
-        uint8_t relayIndex = relayIndex - 1;
+        uint8_t relayIndex = relayNumber - 1;
         
         if (!Relays.setDeviceState(
                 relayIndex,
@@ -423,7 +436,7 @@ if (strcmp(word1, "GET") == 0 &&
             responseSize,
             "OK R%u %s",
             relayNumber,
-            stateToText(state));
+            stateToText(Relays.getDeviceState(relayIndex)));
 
         return;
     }
@@ -534,7 +547,7 @@ void setup()
 
     Serial.println(F("================================"));
     Serial.println(F("NET POWER RTU START"));
-    Serial.println(F("MODE: DHCP WITH STATIC FALLBACK"));
+    Serial.println(F("MODE: DHCP ONLY"));
     Serial.println(F("DEVICE: NETPOWER-01"));
     Serial.println(F("================================"));
 

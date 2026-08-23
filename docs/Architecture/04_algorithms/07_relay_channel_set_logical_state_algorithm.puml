@@ -1,0 +1,29 @@
+@startuml
+title NetPowerRTU - RelayChannel.SetLogicalState
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:Получить запрошенное логическое состояние;
+
+:Прочитать собственный ConnectionMode;
+
+if (ConnectionMode == NC?) then (да)
+    :Целевое состояние катушки = инверсия логического состояния;
+else (нет)
+    :Целевое состояние катушки = логическое состояние;
+endif
+
+:RelayHardware.WriteCoil(targetCoilState);
+
+:Сохранить CoilState в RAM;
+
+:Вычислить фактическое логическое состояние;
+
+:Вернуть результат;
+
+stop
+
+@enduml

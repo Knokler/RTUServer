@@ -1,0 +1,69 @@
+@startuml
+title NetPowerRTU - Смысловые связи сущностей
+
+left to right direction
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+rectangle "NetPowerRTU" as RTU
+rectangle "Сетевой клиент" as Client
+rectangle "Команда" as Command
+
+rectangle "Коллекция каналов" as Channels
+rectangle "Релейный канал" as RelayChannel
+rectangle "Нагрузка" as Load
+
+rectangle "Тип подключения\nNC / NO" as ConnectionMode
+rectangle "Состояние катушки\nфизическое состояние реле" as CoilState
+rectangle "Логическое состояние\nсостояние нагрузки для клиента" as LogicalState
+
+rectangle "EEPROM\nхранилище конфигурации" as EEPROM
+rectangle "Проверка двух копий маски" as DoubleMask
+rectangle "Статус памяти" as MemoryStatus
+
+rectangle "Снимок состояния" as Snapshot
+
+Client --> Command : отправляет
+Command --> RTU : принимает
+
+RTU --> Channels : содержит
+Channels --> RelayChannel : включает один или несколько
+
+RelayChannel --> Load : управляет
+RelayChannel --> ConnectionMode : имеет настройку
+RelayChannel --> CoilState : имеет физическое состояние
+RelayChannel --> LogicalState : вычисляет
+
+EEPROM --> DoubleMask : хранит две копии конфигурации
+DoubleMask --> MemoryStatus : формирует
+EEPROM --> ConnectionMode : хранит
+
+RTU --> Snapshot : собирает
+Snapshot --> RelayChannel : читает
+Snapshot --> MemoryStatus : включает
+
+note right of LogicalState
+Логическое состояние не хранится
+как отдельная истина.
+
+Оно вычисляется из:
+- типа подключения
+- состояния катушки
+end note
+
+note bottom of ConnectionMode
+Команда изменения режима меняет
+только тип подключения NC/NO.
+
+Она не должна переключать реле.
+end note
+
+note bottom of CoilState
+Состояние катушки — это физическое
+runtime-состояние.
+
+Оно хранится только в RAM.
+end note
+
+@enduml

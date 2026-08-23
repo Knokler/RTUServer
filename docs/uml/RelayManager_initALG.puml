@@ -1,0 +1,23 @@
+@startuml
+title NetPowerRTU - RelayManager Init Algorithm
+start
+:RelayConfigStorage.Load;
+note left
+RelayConfigStorage читает 2 копии
+connectionMask из EEPROM 
+end note
+if(EEPROM masks equal?) then (yes)
+    :Use connection Mask;
+    :Set memory status OK;
+else (no)
+    :Use safe connection mask;
+    :Set memory status FAULT;
+endif
+:coilMask=0;
+:RelayHardvare.ConfigurePins();
+:RelayHardvare.WriteAllCoilsOff();
+:Build initial RelayStateSnapShot;
+stop
+
+
+@enduml

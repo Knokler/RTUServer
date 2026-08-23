@@ -1,0 +1,58 @@
+@startuml
+title NetPowerRTU - Алгоритм запуска прошивки
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:Питание включено / MCU reset;
+
+:ResetMonitor.Prepare();
+
+note right
+На этом шаге:
+- читается причина прошлого сброса
+- отключается старый watchdog
+- сохраняется информация о сбросе
+end note
+
+:DeviceController.Init();
+
+note right
+DeviceController:
+- загружает конфигурацию из EEPROM
+- проверяет две копии маски
+- создаёт / подготавливает релейные каналы
+- переводит выходы в безопасное начальное состояние
+end note
+
+:NetworkServer.Init();
+
+note right
+NetworkServer:
+- запускает Ethernet
+- получает IP через DHCP
+- запускает TCP-сервер
+
+Статический fallback-IP
+в первой версии не используется.
+end note
+
+:CommandProcessor.Init();
+
+:WatchdogService.Enable();
+
+note right
+Watchdog включается после
+инициализации основных подсистем.
+
+Так меньше риск получить сброс
+во время долгого DHCP-старта.
+end note
+
+:Переход в главный цикл;
+
+stop
+
+@enduml

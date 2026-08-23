@@ -1,0 +1,178 @@
+@startuml
+title NetPowerRTU - Структура классов каналов
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+enum LogicalState {
+    ON
+    OFF
+}
+
+enum CoilState {
+    ON
+    OFF
+}
+
+enum ConnectionMode {
+    NC
+    NO
+}
+
+enum OperationStatus {
+    OK
+    ERROR
+    INVALID_CHANNEL
+    MEMORY_FAULT
+}
+
+class DeviceController {
+    - configStorage : ConfigStorage
+    - relayChannels : RelayChannel[4]
+
+    +init()
+    +poll()
+
+    +findRelayChannel(channelNumber : uint8_t) : RelayChannel*
+    +setChannelLogicalState(channelNumber : uint8_t, state : LogicalState) : OperationStatus
+    +setAllLogicalOff() : OperationStatus
+
+    +setConnectionMode(channelNumber : uint8_t, mode : ConnectionMode) : OperationStatus
+
+    +getStateSnapshot() : DeviceStateSnapshot
+}
+
+class RelayChannel {
+    - channelNumber : uint8_t
+    - connectionMode : ConnectionMode
+    - coilState : CoilState
+    - hardware : RelayHardware
+
+    +init(config : RelayChannelConfig)
+    +setLogicalState(state : LogicalState) : OperationStatus
+    +getLogicalState() : LogicalState
+
+    +setConnectionMode(mode : ConnectionMode)
+    +getConnectionMode() : ConnectionMode
+
+    +getCoilState() : CoilState
+    +getStateSnapshot() : RelayChannelSnapshot
+
+    - logicalToCoil(state : LogicalState) : CoilState
+    - coilToLogical() : LogicalState
+}
+
+class RelayHardware {
+    - pin : uint8_t
+    - activeLow : bool
+
+    +init(pin : uint8_t, activeLow : bool)
+    +writeCoil(state : CoilState) : OperationStatus
+}
+
+class RelayChannelConfig {
+    +channelNumber : uint8_t
+    +connectionMode : ConnectionMode
+    +hardwarePin : uint8_t
+    +activeLow : bool
+}
+
+class DeviceStateSnapshot {
+    +relayCount : uint8_t
+    +memoryStatus : MemoryStatus
+    +relaySnapshots : RelayChannelSnapshot[4]
+}
+
+class RelayChannelSnapshot {
+    +channelNumber : uint8_t
+    +logicalState : LogicalState
+    +coilState : CoilState
+    +connectionMode : ConnectionMode
+}
+
+class ConfigStorage {
+    +load() : ChannelConfigSnapshot
+    +save(config : ChannelConfigSnapshot)
+    +getMemoryStatus() : MemoryStatus
+}
+
+class ChannelConfigSnapshot {
+    +connectionMask : uint8_t
+    +memoryStatus : MemoryStatus
+}
+
+enum MemoryStatus {
+    OK
+    FAULT
+}
+
+DeviceController *-- RelayChannel : содержит 4 релейных канала
+RelayChannel *-- RelayHardware : владеет GPIO-управлением
+RelayChannel --> RelayChannelConfig : инициализируется из
+RelayChannel --> RelayChannelSnapshot : формирует
+
+DeviceController --> ConfigStorage : загружает и сохраняет конфигурацию
+DeviceController --> ChannelConfigSnapshot : получает конфигурацию
+DeviceController --> DeviceStateSnapshot : формирует состояние
+
+DeviceStateSnapshot *-- RelayChannelSnapshot : содержит
+
+RelayChannel --> LogicalState
+RelayChannel --> CoilState
+RelayChannel --> ConnectionMode
+RelayChannel --> OperationStatus
+
+RelayHardware --> CoilState
+RelayHardware --> OperationStatus
+
+ConfigStorage --> MemoryStatus
+ChannelConfigSnapshot --> MemoryStatus
+
+note bottom of DeviceController
+DeviceController управляет каналами,
+но не знает физическую формулу NC/NO.
+
+Он вызывает RelayChannel,
+а RelayChannel сам решает,
+какое состояние катушки нужно.
+end note
+
+note bottom of RelayChannel
+RelayChannel не хранит отдельный
+LogicalState как поле.
+
+Логическое состояние вычисляется из:
+- connectionMode
+- coilState
+
+Это защищает от двух разных "истин".
+end note
+
+note bottom of RelayHardware
+RelayHardware знает только GPIO.
+
+Он не знает:
+- NC
+- NO
+- LogicalState
+- команды клиента
+- EEPROM
+
+Он просто пишет состояние катушки
+на физический выход.
+end note
+
+note bottom of RelayChannelConfig
+RelayChannelConfig содержит стартовые настройки канала.
+
+Для первой версии:
+- номер канала
+- NC/NO
+- GPIO pin
+- activeLow
+end note
+
+@enduml

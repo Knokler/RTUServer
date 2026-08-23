@@ -1,0 +1,88 @@
+@startuml
+title NetPowerRTU - Основные классы прошивки
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+class MainFirmware {
+    Ответственность:
+    запуск прошивки
+    главный цикл
+    связывание подсистем
+}
+
+class ResetMonitor {
+    Ответственность:
+    подготовка после сброса
+    определение причины сброса
+}
+
+class WatchdogService {
+    Ответственность:
+    включение watchdog
+    периодический сброс watchdog
+}
+
+class NetworkServer {
+    Ответственность:
+    запуск Ethernet
+    DHCP
+    TCP server
+    приём команд
+    отправка ответов
+}
+
+class CommandProcessor {
+    Ответственность:
+    обработка текстовой команды
+    выбор нужного обработчика
+    возврат ответа
+}
+
+class DeviceController {
+    Ответственность:
+    хранение каналов
+    поиск канала по номеру
+    управление каналами
+}
+
+class ConfigStorage {
+    Ответственность:
+    чтение EEPROM
+    запись EEPROM
+    проверка двух копий конфигурации
+}
+
+class StateBuilder {
+    Ответственность:
+    сбор состояния устройства
+    формирование снимка состояния
+}
+
+MainFirmware --> ResetMonitor
+MainFirmware --> WatchdogService
+MainFirmware --> NetworkServer
+MainFirmware --> CommandProcessor
+MainFirmware --> DeviceController
+
+NetworkServer --> CommandProcessor
+
+CommandProcessor --> DeviceController
+CommandProcessor --> StateBuilder
+
+DeviceController --> ConfigStorage
+StateBuilder --> DeviceController
+StateBuilder --> ConfigStorage
+
+note bottom of MainFirmware
+MainFirmware не должен содержать
+логику реле, EEPROM и команд.
+
+Он только запускает подсистемы
+и вызывает их в главном цикле.
+end note
+
+@enduml

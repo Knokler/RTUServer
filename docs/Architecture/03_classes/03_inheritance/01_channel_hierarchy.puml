@@ -1,0 +1,169 @@
+@startuml
+title NetPowerRTU - Иерархия каналов
+
+top to bottom direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+abstract class Channel {
+    # channelNumber : uint8_t
+
+    +getChannelNumber() : uint8_t
+    +getChannelType() : ChannelType
+    +getStateSnapshot() : ChannelStateSnapshot
+}
+
+abstract class ControlledChannel {
+    +setLogicalState(state : LogicalState) : OperationStatus
+    +getLogicalState() : LogicalState
+}
+
+abstract class SensorChannel {
+    +poll()
+    +getSensorState() : SensorState
+}
+
+class RelayChannel {
+    - connectionMode : ConnectionMode
+    - coilState : CoilState
+    - hardware : RelayHardware
+
+    +init(config : RelayChannelConfig)
+    +setLogicalState(state : LogicalState) : OperationStatus
+    +getLogicalState() : LogicalState
+    +setConnectionMode(mode : ConnectionMode)
+    +getConnectionMode() : ConnectionMode
+    +getCoilState() : CoilState
+}
+
+class MotorChannel {
+    - direction : MotorDirection
+    - motorState : MotorState
+
+    +setDirection(direction : MotorDirection)
+    +stop()
+    +getLogicalState() : LogicalState
+}
+
+class MotionSensorChannel {
+    - motionState : MotionState
+
+    +poll()
+    +getMotionState() : MotionState
+}
+
+class LimitSwitchChannel {
+    - active : bool
+
+    +poll()
+    +isActive() : bool
+}
+
+class VoltageSensorChannel {
+    - voltage : uint16_t
+
+    +poll()
+    +getVoltage() : uint16_t
+}
+
+class CurrentSensorChannel {
+    - current : uint16_t
+
+    +poll()
+    +getCurrent() : uint16_t
+}
+
+enum ChannelType {
+    RELAY
+    MOTOR
+    MOTION_SENSOR
+    LIMIT_SWITCH
+    VOLTAGE_SENSOR
+    CURRENT_SENSOR
+}
+
+enum LogicalState {
+    ON
+    OFF
+}
+
+enum OperationStatus {
+    OK
+    ERROR
+    INVALID_CHANNEL
+    UNSUPPORTED
+}
+
+class ChannelStateSnapshot {
+    +channelNumber : uint8_t
+    +channelType : ChannelType
+}
+
+Channel <|-- ControlledChannel
+Channel <|-- SensorChannel
+
+ControlledChannel <|-- RelayChannel
+ControlledChannel <|-- MotorChannel
+
+SensorChannel <|-- MotionSensorChannel
+SensorChannel <|-- LimitSwitchChannel
+SensorChannel <|-- VoltageSensorChannel
+SensorChannel <|-- CurrentSensorChannel
+
+Channel --> ChannelType
+Channel --> ChannelStateSnapshot
+
+ControlledChannel --> LogicalState
+ControlledChannel --> OperationStatus
+
+note right of Channel
+Channel — базовая сущность.
+
+Любой канал имеет:
+- номер
+- тип
+- снимок состояния
+end note
+
+note right of ControlledChannel
+ControlledChannel — канал,
+который может изменить
+физическое состояние.
+
+Примеры:
+- реле
+- двигатель
+- исполнительный механизм
+end note
+
+note right of SensorChannel
+SensorChannel — канал,
+который только наблюдает
+физическое состояние.
+
+Примеры:
+- движение
+- концевик
+- ток
+- напряжение
+end note
+
+note bottom of RelayChannel
+RelayChannel — текущая реальная
+реализация управляемого канала
+для первой версии NetPowerRTU.
+end note
+
+note bottom of MotorChannel
+MotorChannel — будущий вариант.
+
+Например:
+- шаговый двигатель
+- привод
+- заслонка
+- механизм с концевиками
+end note
+
+@enduml

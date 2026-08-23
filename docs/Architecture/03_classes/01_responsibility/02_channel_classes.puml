@@ -1,0 +1,108 @@
+@startuml
+title NetPowerRTU - Классы каналов
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+class DeviceController {
+    Ответственность:
+    хранит коллекцию каналов
+    ищет канал по номеру
+    вызывает методы каналов
+}
+
+class Channel {
+    Общая сущность:
+    один канал устройства
+}
+
+class ControlledChannel {
+    Общая сущность:
+    канал, который может
+    менять физическое состояние
+}
+
+class SensorChannel {
+    Общая сущность:
+    канал, который только
+    наблюдает физическое состояние
+}
+
+class RelayChannel {
+    Ответственность:
+    управление одним реле
+    хранение состояния катушки
+    вычисление логического состояния
+}
+
+class MotorChannel {
+    Будущее расширение:
+    шаговый двигатель
+    направление
+    концевики
+}
+
+class MotionSensorChannel {
+    Будущее расширение:
+    датчик движения
+}
+
+class LimitSwitchChannel {
+    Будущее расширение:
+    концевик
+}
+
+class RelayHardware {
+    Ответственность:
+    настройка GPIO
+    запись состояния катушки
+}
+
+class RelayChannelConfig {
+    Ответственность:
+    тип подключения NC или NO
+}
+
+class ChannelStateSnapshot {
+    Ответственность:
+    состояние канала
+    для ответа клиенту
+}
+
+DeviceController --> Channel : содержит
+
+Channel <|-- ControlledChannel
+Channel <|-- SensorChannel
+
+ControlledChannel <|-- RelayChannel
+ControlledChannel <|-- MotorChannel
+
+SensorChannel <|-- MotionSensorChannel
+SensorChannel <|-- LimitSwitchChannel
+
+RelayChannel --> RelayHardware
+RelayChannel --> RelayChannelConfig
+RelayChannel --> ChannelStateSnapshot
+
+note bottom of RelayChannel
+RelayChannel не хранит отдельный
+логический флаг как вторую истину.
+
+Логическое состояние вычисляется
+из состояния катушки и типа подключения.
+end note
+
+note bottom of RelayHardware
+RelayHardware знает только GPIO.
+
+Он не знает:
+- NC
+- NO
+- логическое состояние нагрузки
+- команды клиента
+end note
+
+@enduml

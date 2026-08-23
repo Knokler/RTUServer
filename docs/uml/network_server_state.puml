@@ -1,0 +1,28 @@
+@startuml NetworkServerState
+title NetworkServer DHCP State Machine
+
+[*] --> EthernetInit
+
+EthernetInit --> DhcpWait : begin()
+DhcpWait --> DhcpTry : start DHCP attempt
+
+DhcpTry --> DhcpOk : DHCP success
+DhcpTry --> DhcpFailed : DHCP failed
+
+DhcpFailed --> RetrayDelay : print error
+RetrayDelay --> DhcpTry : wait 5 second
+
+DhcpOk --> ServerStart : print IP
+ServerStart --> ServerReady : Server.begin()  
+
+ServerReady --> Polling : loop()
+
+Polling --> Polling : Ethernet.maintain()
+Polling --> ClientConnected : client avaible
+
+ClientConnected --> CommandRead : read command
+CommandRead --> CommandExecute : executeCommand()
+CommandExecute --> ResponseSend : client.println()
+ResponseSend --> Polling : client.stop()
+
+@enduml

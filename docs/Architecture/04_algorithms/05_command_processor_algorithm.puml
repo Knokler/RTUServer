@@ -1,0 +1,33 @@
+@startuml
+title NetPowerRTU - CommandProcessor.Process
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:Получить текст команды;
+
+:CommandParser.Parse(commandText);
+
+if (Команда разобрана успешно?) then (да)
+    :Создать ParsedCommand;
+else (нет)
+    :Создать ответ с ошибкой разбора;
+    :Вернуть CommandResponse;
+    stop
+endif
+
+:CommandRouter.SelectHandler(parsedCommand);
+
+if (Обработчик найден?) then (да)
+    :Handler.Handle(parsedCommand);
+    :Вернуть CommandResponse;
+else (нет)
+    :Создать ответ неизвестной команды;
+    :Вернуть CommandResponse;
+endif
+
+stop
+
+@enduml

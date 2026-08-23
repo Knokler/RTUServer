@@ -1,0 +1,27 @@
+@startuml NetworkServerDhcpActiviti
+title DHCP Retry Algoritm
+start
+:ClearBuffer;
+:EthernetInitCSpin(CS pin);
+
+:DHCP OK = false;
+
+while(DHCP OK?) is (no)
+:DHCP TRY;
+:dhcpResult = Ethernet.begin(mac);
+
+if(dhcpResult == 1?) then (yes)
+    :DHCP OK = true;
+    :Save DHCP mode;
+    :Print local IP;
+else (no)
+    :Print DHCP failed;
+    :Wait 5 second;
+endif
+
+endWhile(yes)
+    :serever.begin();
+    :Print SERVER READY;
+stop 
+
+@enduml

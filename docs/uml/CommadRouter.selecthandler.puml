@@ -1,0 +1,25 @@
+@startuml
+title NetPowerRTU - CommandRouter.SelectHandler Algorithm
+start
+:Receved ParsedCommand;
+if(Command group is SYSTEM?) then (yes)
+    :Select SystemCommandHandler;
+    :Return handler;
+    stop
+else (no)
+endif
+if(Command group is RELAY?) then (yes)
+    :Select SafetyCommandHandler;
+    :Return handler;
+    stop
+else (no)
+endif
+if(Command group is CONFIG?) then (no)
+    :Select ConfigCommandHandler;
+    :Return handler;
+    stop
+else (no)
+:Return no handler;
+stop
+endif
+@enduml

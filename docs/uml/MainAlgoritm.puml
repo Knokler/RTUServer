@@ -1,0 +1,40 @@
+@startuml
+title NetPowerRTU Main Algorithm
+start
+:MCU reset / power on
+:ResetMonitor.Prepare();
+:RelayManager.Init(); 
+
+note left
+Внутри Relaymanager.Init:
+    -загрузка connectionMask
+    -проверка двойной EEPROM маски
+    -coilMask = 0
+    -все катушки OFF
+end note
+:NetworkServer.Init();
+note left
+Внутри NetworkServer.Init()
+-Ethernet Init
+-DHCP
+-TCP server
+end note
+:CommandProcessing.Init();
+:Watchdog.Eneble();
+:Main loop cycle;
+:Watchdog.Kick;
+:NetworkServer.Poll();
+
+if(Command received?) then (yes)
+:CommandProcessor.Process(command);
+:NetworkServer.Send(response);
+else (no)
+    :No command;
+endif
+:Watchdog.Kick();
+:repeat main loop forever;
+
+
+
+end
+@enduml

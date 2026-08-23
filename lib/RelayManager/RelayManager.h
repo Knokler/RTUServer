@@ -1,91 +1,117 @@
 #ifndef RELAY_MANAGER_H
 #define RELAY_MANAGER_H
 
-#include<arduino.h>
+#include <Arduino.h>
 
 /// @brief Все операции производимые с реле
 class RelayManager
 {
-    public: 
-        static const uint8_t RelayCount = 4;
-        
-        RelayManager (const uint8_t* relaysPins, bool activeLow);
+public:
+    static const uint8_t RelayCount = 4;
 
-        void begin();
+    RelayManager(
+        const uint8_t* relayPins,
+        bool activeLow);
 
-        /// @brief Функция установки состояния отдельного устройства
-        /// @param relayIndex номер реле
-        /// @param deviceState Стутус устройства
-        /// @return 
-        bool setDeviceState(uint8_t relayIndex, bool deviceState);
-        /// @brief Функция переключения состояния отдельного устройства
-        /// @param relayIndex номер отдельного реле
-        /// @return 
-        bool toogleDeviceState(uint8_t relayIndex);
-        /// @brief установает Устройства
-        /// @param deviceState состояние реле
-        void setAllDeviceState(bool deviceState);
-        /// @brief получение статуса подключеного устройства
-        /// @param relayIndex номер реле
-        /// @return состояние реле
-        bool getDeviceState(uint8_t relayIndex) const;
-        /// @brief Получение статуса полярности катушки NC/NO
-        /// @param relayIndex Номер отдельного реле
-        /// @return логическое состояние вывода
-        bool getCoilState(uint8_t relayIndex) const;
-        /// @brief Установка типа подключения устройства к контакту
-        /// @param relayIndex номер реле
-        /// @param normallyClosed NC/NO
-        /// @return 
-        bool setContactMode(uint8_t relayIndex,bool normallyClosed);
-        /// @brief Установка мода всех контактов  
-        /// @param normallyClosed флаг NC true 
-        void setAllContactMode(bool normallyClosed);
-        /// @brief 
-        /// @param relayIndex 
-        /// @return 
-        bool isNormallyClosed(uint8_t relayIndex) const;
+    void begin();
+    ///@brief установка состояния отдельного реле
+    ///@param relayIndex номер реле
+    ///@param deviceState состояние реле ON/OFF true/false
+    ///@return false не правельный индекс, true успех операции    
+    bool setDeviceState(uint8_t relayIndex,bool deviceState);
+    /// @brief переключение состояния реле
+    /// @param relayIndex номер реле
+    /// @return false не правельный индекс, true успех опреации
+    bool toogleDeviceState(uint8_t relayIndex);
+    /// @brief устьановка сразу всех устройств
+    /// @param состояние устройства
+    void setAllDeviceState(bool deviceState);
+    /// @brief получение состояния устройства
+    /// @param номер устройства
+    /// @return текущее состояние устройства
+    bool getDeviceState(uint8_t relayIndex) const;
+    /// @brief получение состояния катушки реле
+    /// @param номер реле
+    /// @return состояние катушки
+    bool getCoilState(uint8_t relayIndex) const;
+    /// @brief установка типа контакта реле 
+    /// @param номер реле
+    /// @param  true/false NС/NO
+    /// @return true/false успех/неправельный индекс
+    bool setContactMode(uint8_t relayIndex,bool normallyClosed);
+    /// @brief установка типа контакта всех устройств
+    /// @param true/false NC/NO
+    void setAllContactMode(bool normallyClosed);
+    /// @brief гетер для масива NC
+    /// @param номер реле
+    /// @return true/false успех/неправельный индекс
+    bool isNormallyClosed(uint8_t relayIndex) const;
+    /// @brief преобразования битовой маски в текст
+    /// @param индекс реле
+    /// @return NC/NO ERR неправельный индекс
+    const char* getContactModeText(uint8_t relayIndex) const;
+    /// @brief получение маски инверсии
+    /// @return битовая маска
+    uint8_t getInvertMask() const;
+    /// @brief получение количества исполненых переключений
+    /// @return количество переключений
+    unsigned long getSwitchCounter() const;
 
-        const char* getContactModeText(uint8_t relayIndex) const;
-        uint8_t getInvertMask() const;
-        unsigned long getSwitchCounter() const;
+    /// @brief получение отладочной маски
+    /// @return отладочная маска
+    uint8_t getNormallyClosedMask() const;
+    /// @brief получение тладочной маски катух
+    /// @return маска катух
+    uint8_t getCoilRawMask() const;
+    /// @brief получение отладочной макски устройств
+    /// @return маска устройств
+    uint8_t getDeviceRawMask() const;
     
-    private:
-        uint8_t _relayPins[RelayCount];
-        bool _activeLow;
-        
-        /// @brief true катуха включенна false выключенна
-        bool _coilStates[RelayCount];
-        /// @brief тип подключение нагрузки true=NC,false=NO
-        bool _normallyClosed[RelayCount];
+    unsigned int getImplementationSize() const;
 
-        unsigned long _switchCounter;
 
-        bool isValidIndex(uint8_t relayIndex) const;
-        
-        /// @brief установка состояния конкретного реле
-        /// @param relayIndex 
-        /// @param deviceState 
-        void writeHardware(uint8_t relayIndex, bool deviceState);
-        
-        /// @brief конвертер состояния реле в состояние устройства
-        /// @param relayIndex номер реле
-        /// @param coilState состояние реле
-        /// @return Состояния устройства
-        bool convertCoilStateToDeviceState(uint8_t relayIndex,bool coilState) const;
-        
-        /// @brief Конвертер состояния устройства в состояние реле
-        /// @param relayIndex номер реле
-        /// @param deviceState Состояние устройства
-        /// @return Состояние устройства
-        bool convertDeviceStateToCoilState(uint8_t relayIndex, bool deviceState) const;
 
-        /// @brief Чтение стиля контактов из EEPROM
-        void loadConfig();
-        /// @brief Запись параметров состояния стиля контакта в EEPROM
-        void saveConfig();
-        /// @brief По умолчанию все каналы NC,потому что в твоей схеме это режим восстановления питания: катушка OFF = устройство включено.
-        void setDefaultConfig();
-        void applyInvertMask(uint8_t Mask);
+
+private:
+       
+    uint8_t _relayPins[RelayCount];
+
+    bool _activeLow;
+
+    /// @brief true = устройство логически включено
+    bool _deviceStates[RelayCount];
+
+    /// @brief true = катушка реле включена
+    bool _coilStates[RelayCount];
+
+    /// @brief true = нагрузка подключена через NC, false = через NO
+    bool _normallyClosed[RelayCount];
+
+    unsigned long _switchCounter;
+
+    bool isValidIndex(
+        uint8_t relayIndex) const;
+
+    void writeHardware(
+        uint8_t relayIndex,
+        bool coilState);
+
+    bool convertCoilStateToDeviceState(
+        uint8_t relayIndex,
+        bool coilState) const;
+
+    bool convertDeviceStateToCoilState(
+        uint8_t relayIndex,
+        bool deviceState) const;
+
+    void loadConfig();
+
+    void saveConfig();
+
+    void setDefaultConfig();
+
+    void applyInvertMask(
+        uint8_t mask);
 };
+
 #endif

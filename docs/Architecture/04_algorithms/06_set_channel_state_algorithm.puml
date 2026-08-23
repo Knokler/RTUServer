@@ -1,0 +1,35 @@
+@startuml
+title NetPowerRTU - Управление одним каналом
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:ChannelCommandHandler.Handle(parsedCommand);
+
+:Проверить номер канала;
+
+if (Номер канала корректный?) then (да)
+    :DeviceController.FindChannel(channelNumber);
+else (нет)
+    :Вернуть ошибку неверного канала;
+    stop
+endif
+
+if (Канал найден?) then (да)
+    :Передать команду найденному каналу;
+else (нет)
+    :Вернуть ошибку отсутствующего канала;
+    stop
+endif
+
+:ControlledChannel.SetLogicalState(requestedState);
+
+:Получить фактическое логическое состояние канала;
+
+:Сформировать ответ;
+
+stop
+
+@enduml

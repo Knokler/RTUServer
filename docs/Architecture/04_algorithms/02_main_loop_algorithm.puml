@@ -1,0 +1,47 @@
+@startuml
+title NetPowerRTU - Алгоритм главного цикла
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:Начало цикла loop();
+
+:WatchdogService.Kick();
+
+:NetworkServer.Poll();
+
+if (Получена TCP-команда?) then (да)
+    :Прочитать текст команды;
+
+    :CommandProcessor.Process(commandText);
+
+    :Получить CommandResponse;
+
+    :NetworkServer.SendResponse(response);
+else (нет)
+    :Сетевой команды нет;
+endif
+
+:DeviceController.Poll();
+
+note right
+В первой версии DeviceController.Poll()
+может быть пустым.
+
+В будущем здесь могут обновляться:
+- датчики движения
+- концевики
+- датчики напряжения
+- датчики тока
+- состояние двигателей
+end note
+
+:WatchdogService.Kick();
+
+:Повторить loop();
+
+stop
+
+@enduml

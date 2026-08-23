@@ -1,0 +1,174 @@
+@startuml
+title NetPowerRTU - Структура основных классов прошивки
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+class MainFirmware {
+    - resetMonitor : ResetMonitor
+    - watchdog : WatchdogService
+    - networkServer : NetworkServer
+    - commandProcessor : CommandProcessor
+    - deviceController : DeviceController
+
+    +setup()
+    +loop()
+}
+
+class ResetMonitor {
+    - lastResetReason : ResetReason
+
+    +prepare()
+    +getLastResetReason() : ResetReason
+}
+
+class WatchdogService {
+    +enable()
+    +kick()
+}
+
+class NetworkServer {
+    - commandBuffer : char[]
+    - responseBuffer : char[]
+
+    +init()
+    +poll()
+    +hasCommand() : bool
+    +getCommandText() : const char*
+    +sendResponse(response : CommandResponse)
+}
+
+class CommandProcessor {
+    - parser : CommandParser
+    - router : CommandRouter
+    - deviceController : DeviceController
+    - stateBuilder : StateBuilder
+
+    +init()
+    +process(commandText : const char*) : CommandResponse
+}
+
+class CommandParser {
+    +parse(commandText : const char*) : ParsedCommand
+}
+
+class CommandRouter {
+    +selectHandler(command : ParsedCommand) : CommandHandler
+}
+
+class DeviceController {
+    - configStorage : ConfigStorage
+
+    +init()
+    +poll()
+    +findChannel(channelNumber : uint8_t) : Channel
+    +setChannelLogicalState(channelNumber : uint8_t, state : LogicalState)
+    +setAllLogicalOff()
+    +getStateSnapshot() : DeviceStateSnapshot
+}
+
+class ConfigStorage {
+    - memoryStatus : MemoryStatus
+    - connectionMask : uint8_t
+
+    +load() : ChannelConfigSnapshot
+    +save(config : ChannelConfigSnapshot)
+    +getMemoryStatus() : MemoryStatus
+}
+
+class StateBuilder {
+    - deviceController : DeviceController
+    - configStorage : ConfigStorage
+
+    +buildState() : StateSnapshot
+}
+
+class CommandResponse {
+    +status : OperationStatus
+    +text : char[]
+}
+
+class ParsedCommand {
+    +type : CommandType
+    +channelNumber : uint8_t
+    +logicalState : LogicalState
+    +connectionMode : ConnectionMode
+}
+
+class StateSnapshot {
+    +memoryStatus : MemoryStatus
+    +networkStatus
+    +channels
+}
+
+class ChannelConfigSnapshot {
+    +connectionMask : uint8_t
+    +memoryStatus : MemoryStatus
+}
+
+MainFirmware *-- ResetMonitor
+MainFirmware *-- WatchdogService
+MainFirmware *-- NetworkServer
+MainFirmware *-- CommandProcessor
+MainFirmware *-- DeviceController
+
+NetworkServer --> CommandProcessor : передаёт команду
+
+CommandProcessor *-- CommandParser
+CommandProcessor *-- CommandRouter
+CommandProcessor --> DeviceController
+CommandProcessor --> StateBuilder
+CommandProcessor --> CommandResponse
+CommandProcessor --> ParsedCommand
+
+DeviceController --> ConfigStorage
+DeviceController --> ChannelConfigSnapshot
+
+StateBuilder --> DeviceController
+StateBuilder --> ConfigStorage
+StateBuilder --> StateSnapshot
+
+ConfigStorage --> ChannelConfigSnapshot
+
+note bottom of MainFirmware
+MainFirmware — точка сборки прошивки.
+
+Он связывает подсистемы,
+но не содержит бизнес-логику.
+end note
+
+note bottom of NetworkServer
+NetworkServer работает только с сетью:
+
+- Ethernet
+- DHCP
+- TCP
+- приём строки
+- отправка ответа
+
+Он не знает смысл команд.
+end note
+
+note bottom of CommandProcessor
+CommandProcessor организует обработку команды.
+
+Он не должен управлять GPIO,
+реле или EEPROM напрямую.
+end note
+
+note bottom of DeviceController
+DeviceController управляет каналами.
+
+Он не разбирает текстовые команды
+и не занимается TCP.
+end note
+
+note bottom of ConfigStorage
+ConfigStorage отвечает только за EEPROM
+и конфигурацию каналов.
+end note
+
+@enduml

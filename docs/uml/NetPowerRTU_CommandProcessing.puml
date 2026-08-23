@@ -1,0 +1,25 @@
+@startuml
+title NetPowerRTU Firmware - TCP Command Processing
+start
+:TCP Client Connected;
+:Read one text Line;
+if(Line empty or timeout?) then (yes)
+:Close client;
+stop
+endif
+:Trimline;
+:Split command into words;
+if(command valid sysntax?) then (yes)
+    :Route command to handler;
+else (no)
+    :ressponse = "ERR BAD_COMMAND";
+    :Send response;
+    :Close client;
+    stop
+endif
+
+:Handler builds response;
+:Wait short TX flush delay;
+:Close Client;
+end
+@enduml

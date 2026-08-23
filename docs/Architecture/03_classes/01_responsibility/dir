@@ -1,0 +1,71 @@
+@startuml
+title NetPowerRTU - Классы хранения конфигурации
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+class ConfigStorage {
+    Ответственность:
+    загрузка конфигурации
+    сохранение конфигурации
+    статус памяти
+}
+
+class EepromDriver {
+    Ответственность:
+    низкоуровневое чтение EEPROM
+    низкоуровневая запись EEPROM
+}
+
+class DoubleMaskConfig {
+    Содержит:
+    первая копия маски
+    вторая копия маски
+}
+
+class MemoryStatus {
+    Значения:
+    OK
+    FAULT
+}
+
+class ChannelConfigSnapshot {
+    Содержит:
+    конфигурацию каналов
+    статус памяти
+}
+
+class RelayChannelConfig {
+    Содержит:
+    тип подключения NC или NO
+}
+
+ConfigStorage --> EepromDriver
+ConfigStorage --> DoubleMaskConfig
+ConfigStorage --> MemoryStatus
+ConfigStorage --> ChannelConfigSnapshot
+
+ChannelConfigSnapshot --> RelayChannelConfig
+ChannelConfigSnapshot --> MemoryStatus
+
+note bottom of DoubleMaskConfig
+Две копии маски сравниваются между собой.
+
+Если копии одинаковые:
+память считается исправной.
+
+Если копии разные:
+используется безопасная конфигурация,
+а MemoryStatus становится FAULT.
+end note
+
+note bottom of ConfigStorage
+ConfigStorage не должен управлять реле.
+
+Он только хранит и выдаёт настройки.
+end note
+
+@enduml

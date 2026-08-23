@@ -1,0 +1,29 @@
+@startuml
+title NetPowerRTU - Сбор состояния устройства
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:StateCommandHandler.Handle(parsedCommand);
+
+:StateBuilder.Build();
+
+:DeviceController.GetStateSnapshot();
+
+:Прочитать состояние всех каналов;
+
+:Для RelayChannel вычислить логическое состояние;
+
+:Прочитать MemoryStatus из ConfigStorage;
+
+:Собрать общий StateSnapshot;
+
+:Сформировать текстовый ответ состояния;
+
+:Вернуть CommandResponse;
+
+stop
+
+@enduml

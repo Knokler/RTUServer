@@ -1,0 +1,27 @@
+@startuml
+title NetPowerRTU - Логическое выключение всех нагрузок
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:SafetyCommandHandler.Handle(parsedCommand);
+
+:DeviceController.SetAllLogicalOff();
+
+:Найти первый управляемый канал;
+:Вызвать SetLogicalState(OFF);
+
+:Найти следующий управляемый канал;
+:Вызвать SetLogicalState(OFF);
+
+:Повторить для всех управляемых каналов;
+
+:Сформировать общий результат;
+
+:Вернуть CommandResponse;
+
+stop
+
+@enduml

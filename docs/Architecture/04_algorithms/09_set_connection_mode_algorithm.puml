@@ -1,0 +1,41 @@
+@startuml
+title NetPowerRTU - Изменение типа подключения канала
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+start
+
+:ConfigCommandHandler.Handle(parsedCommand);
+
+:Проверить номер канала;
+
+if (Номер канала корректный?) then (да)
+    :DeviceController.FindChannel(channelNumber);
+else (нет)
+    :Вернуть ошибку неверного канала;
+    stop
+endif
+
+if (Канал является RelayChannel?) then (да)
+    :RelayChannel.SetConnectionMode(requestedMode);
+else (нет)
+    :Вернуть ошибку неподдерживаемой настройки;
+    stop
+endif
+
+:ConfigStorage.Save(channel configuration);
+
+note right
+Изменение ConnectionMode
+не должно переключать реле.
+
+Меняется только описание
+физического подключения нагрузки.
+end note
+
+:Сформировать ответ;
+
+stop
+
+@enduml

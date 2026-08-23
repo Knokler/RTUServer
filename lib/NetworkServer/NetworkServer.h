@@ -31,10 +31,14 @@ public:
     uint16_t getTcpPort() const;
 
     IPAddress getLocalIp() const;
+    /// @brief счетчик попыток получить адресс
+    /// @return количество попыток
+    unsigned long getDhcpAttemptCounter() const;
+    const char* getNetworkModeText() const;
 
 private:
     static const unsigned long ReadTimeoutMs = 800UL;
-
+    static const unsigned long DhcpRetryDelayMs = 15000UL;    
     uint16_t _port;
     uint8_t _ethernetCsPin;
 
@@ -48,6 +52,7 @@ private:
     EthernetServer _server;
 
     bool _isDhcpMode;
+    unsigned long _dhcpAttemptCounter;
 
     char _commandBuffer[64];
     char _responseBuffer[128];
@@ -57,6 +62,18 @@ private:
     void trimLine(
         char* text);
 
+    /// @brief Повторение цыкла до получения IPAddress 
+    void waitForDhcpAddress();
+    /// @brief Одна попытка получения Аддресса
+    /// @return true если успешно
+    bool tryGetDhcpAddress();
+    /// @brief Ожидание в 5 секунд перед получением Адресса
+    void waitBeforeNextDhcpTry();
+    /// @brief отсылка в порт параметров IP
+    void printNetworkInfo();
+    /// @brief запускает сервер.
+    void startTcpServer();    
+    /// @brief Чтение одной команды    
     bool readOneCommand(
         EthernetClient& client);
 

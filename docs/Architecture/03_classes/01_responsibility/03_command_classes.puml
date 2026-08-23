@@ -1,0 +1,109 @@
+@startuml
+title NetPowerRTU - Классы обработки команд
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+class CommandProcessor {
+    Ответственность:
+    главная точка обработки команды
+}
+
+class CommandParser {
+    Ответственность:
+    разбор текстовой команды
+}
+
+class ParsedCommand {
+    Содержит:
+    группа команды
+    номер канала
+    запрошенное состояние
+    запрошенный режим
+}
+
+class CommandRouter {
+    Ответственность:
+    выбор обработчика команды
+}
+
+class SystemCommandHandler {
+    Команды:
+    проверка связи
+}
+
+class StateCommandHandler {
+    Команды:
+    запрос состояния
+}
+
+class ChannelCommandHandler {
+    Команды:
+    управление одним каналом
+}
+
+class SafetyCommandHandler {
+    Команды:
+    логическое выключение всех нагрузок
+}
+
+class ConfigCommandHandler {
+    Команды:
+    изменение настройки одного канала
+}
+
+class CommandResponse {
+    Содержит:
+    статус выполнения
+    текст ответа клиенту
+}
+
+class DeviceController {
+    Используется для:
+    управления каналами
+}
+
+class StateBuilder {
+    Используется для:
+    сборки ответа состояния
+}
+
+CommandProcessor --> CommandParser
+CommandProcessor --> CommandRouter
+CommandProcessor --> CommandResponse
+
+CommandParser --> ParsedCommand
+CommandRouter --> SystemCommandHandler
+CommandRouter --> StateCommandHandler
+CommandRouter --> ChannelCommandHandler
+CommandRouter --> SafetyCommandHandler
+CommandRouter --> ConfigCommandHandler
+
+SystemCommandHandler --> CommandResponse
+StateCommandHandler --> StateBuilder
+StateCommandHandler --> CommandResponse
+
+ChannelCommandHandler --> DeviceController
+ChannelCommandHandler --> CommandResponse
+
+SafetyCommandHandler --> DeviceController
+SafetyCommandHandler --> CommandResponse
+
+ConfigCommandHandler --> DeviceController
+ConfigCommandHandler --> CommandResponse
+
+note bottom of CommandProcessor
+CommandProcessor не управляет железом напрямую.
+
+Он только:
+- принимает команду
+- вызывает Parser
+- вызывает Router
+- вызывает Handler
+- возвращает Response
+end note
+
+@enduml

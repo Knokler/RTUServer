@@ -1,0 +1,191 @@
+@startuml
+title NetPowerRTU - Структура классов обработки команд
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+enum CommandType {
+    PING
+    GET_STATE
+    SET_CHANNEL
+    SET_ALL_OFF
+    SET_MODE
+    INVALID
+}
+
+enum OperationStatus {
+    OK
+    ERROR
+    PARSE_ERROR
+    UNKNOWN_COMMAND
+    FORBIDDEN_COMMAND
+    INVALID_CHANNEL
+    MEMORY_FAULT
+}
+
+enum LogicalState {
+    ON
+    OFF
+}
+
+enum ConnectionMode {
+    NC
+    NO
+}
+
+class ParsedCommand {
+    +type : CommandType
+    +channelNumber : uint8_t
+    +logicalState : LogicalState
+    +connectionMode : ConnectionMode
+}
+
+class CommandResponse {
+    +status : OperationStatus
+    +text : char[]
+}
+
+class CommandParser {
+    +parse(commandText : const char*) : ParsedCommand
+
+    - parsePing(commandText : const char*) : ParsedCommand
+    - parseGetState(commandText : const char*) : ParsedCommand
+    - parseSetCommand(commandText : const char*) : ParsedCommand
+    - parseModeCommand(commandText : const char*) : ParsedCommand
+
+    - isForbiddenCommand(commandText : const char*) : bool
+    - parseChannelNumber(token : const char*) : uint8_t
+}
+
+class CommandProcessor {
+    - parser : CommandParser
+    - systemHandler : SystemCommandHandler
+    - stateHandler : StateCommandHandler
+    - channelHandler : ChannelCommandHandler
+    - safetyHandler : SafetyCommandHandler
+    - configHandler : ConfigCommandHandler
+
+    +init()
+    +process(commandText : const char*) : CommandResponse
+}
+
+class SystemCommandHandler {
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class StateCommandHandler {
+    - stateBuilder : StateBuilder
+
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class ChannelCommandHandler {
+    - deviceController : DeviceController
+
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class SafetyCommandHandler {
+    - deviceController : DeviceController
+
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class ConfigCommandHandler {
+    - deviceController : DeviceController
+
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class DeviceController {
+    +setChannelLogicalState(channelNumber : uint8_t, state : LogicalState) : OperationStatus
+    +setAllLogicalOff() : OperationStatus
+    +setConnectionMode(channelNumber : uint8_t, mode : ConnectionMode) : OperationStatus
+}
+
+class StateBuilder {
+    +buildStateText(buffer : char[], bufferSize : size_t) : OperationStatus
+}
+
+CommandProcessor *-- CommandParser
+
+CommandProcessor *-- SystemCommandHandler
+CommandProcessor *-- StateCommandHandler
+CommandProcessor *-- ChannelCommandHandler
+CommandProcessor *-- SafetyCommandHandler
+CommandProcessor *-- ConfigCommandHandler
+
+CommandParser --> ParsedCommand : создаёт
+CommandProcessor --> ParsedCommand : получает
+CommandProcessor --> CommandResponse : возвращает
+
+SystemCommandHandler --> CommandResponse
+StateCommandHandler --> CommandResponse
+ChannelCommandHandler --> CommandResponse
+SafetyCommandHandler --> CommandResponse
+ConfigCommandHandler --> CommandResponse
+
+StateCommandHandler --> StateBuilder : GET STATE
+
+ChannelCommandHandler --> DeviceController : SET Rn ON/OFF
+SafetyCommandHandler --> DeviceController : SET ALL OFF
+ConfigCommandHandler --> DeviceController : MODE Rn NC/NO
+
+ParsedCommand --> CommandType
+ParsedCommand --> LogicalState
+ParsedCommand --> ConnectionMode
+
+CommandResponse --> OperationStatus
+
+note bottom of CommandParser
+CommandParser только разбирает текст.
+
+Он должен:
+- принять разрешённые команды
+- отклонить неизвестные команды
+- отклонить запрещённые команды
+
+Он не управляет каналами.
+end note
+
+note bottom of CommandProcessor
+CommandProcessor организует выполнение команды.
+
+Он не должен:
+- писать GPIO
+- писать EEPROM напрямую
+- знать физику NC/NO
+end note
+
+note bottom of ChannelCommandHandler
+ChannelCommandHandler работает только
+с командой одного канала:
+
+SET Rn ON
+SET Rn OFF
+end note
+
+note bottom of SafetyCommandHandler
+SafetyCommandHandler выполняет только
+логическое выключение всех нагрузок:
+
+SET ALL OFF
+
+Он не делает SET ALL ON
+и не пишет coilMask напрямую.
+end note
+
+note bottom of ConfigCommandHandler
+ConfigCommandHandler меняет только
+тип подключения одного канала:
+
+MODE Rn NC
+MODE Rn NO
+
+Эта команда не должна переключать реле.
+end note
+
+@enduml

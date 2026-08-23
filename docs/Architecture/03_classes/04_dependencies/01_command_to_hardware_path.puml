@@ -1,0 +1,159 @@
+@startuml
+title NetPowerRTU - Путь команды от TCP до GPIO
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 14
+
+class NetworkServer {
+    +poll()
+    +getCommandText()
+    +sendResponse(response)
+}
+
+class CommandProcessor {
+    - parser : CommandParser
+    - router : CommandRouter
+
+    +process(commandText : const char*) : CommandResponse
+}
+
+class CommandParser {
+    +parse(commandText : const char*) : ParsedCommand
+}
+
+class ParsedCommand {
+    +type : CommandType
+    +channelNumber : uint8_t
+    +logicalState : LogicalState
+    +connectionMode : ConnectionMode
+}
+
+class CommandRouter {
+    +selectHandler(command : ParsedCommand) : CommandHandler*
+}
+
+abstract class CommandHandler {
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class ChannelCommandHandler {
+    - deviceController : DeviceController
+
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class SafetyCommandHandler {
+    - deviceController : DeviceController
+
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class ConfigCommandHandler {
+    - deviceController : DeviceController
+
+    +handle(command : ParsedCommand) : CommandResponse
+}
+
+class DeviceController {
+    - relayChannels : RelayChannel[4]
+
+    +setChannelLogicalState(channelNumber : uint8_t, state : LogicalState) : OperationStatus
+    +setAllLogicalOff() : OperationStatus
+    +setConnectionMode(channelNumber : uint8_t, mode : ConnectionMode) : OperationStatus
+}
+
+class RelayChannel {
+    - connectionMode : ConnectionMode
+    - coilState : CoilState
+    - hardware : RelayHardware
+
+    +setLogicalState(state : LogicalState) : OperationStatus
+    +setConnectionMode(mode : ConnectionMode)
+    - logicalToCoil(state : LogicalState) : CoilState
+}
+
+class RelayHardware {
+    - pin : uint8_t
+    - activeLow : bool
+
+    +writeCoil(state : CoilState) : OperationStatus
+}
+
+class GPIO {
+    +digitalWrite(pin, value)
+}
+
+class CommandResponse {
+    +status : OperationStatus
+    +text : char[]
+}
+
+NetworkServer --> CommandProcessor : передаёт строку команды
+
+CommandProcessor --> CommandParser : разбирает текст
+CommandParser --> ParsedCommand : создаёт
+
+CommandProcessor --> CommandRouter : выбирает обработчик
+CommandRouter --> CommandHandler
+
+CommandHandler <|-- ChannelCommandHandler
+CommandHandler <|-- SafetyCommandHandler
+CommandHandler <|-- ConfigCommandHandler
+
+ChannelCommandHandler --> DeviceController : SET Rn ON/OFF
+SafetyCommandHandler --> DeviceController : SET ALL OFF
+ConfigCommandHandler --> DeviceController : MODE Rn NC/NO
+
+DeviceController --> RelayChannel : вызывает нужный канал
+
+RelayChannel --> RelayHardware : пишет катушку
+RelayHardware --> GPIO : физическая запись
+
+CommandHandler --> CommandResponse : формирует ответ
+CommandProcessor --> CommandResponse : возвращает
+NetworkServer --> CommandResponse : отправляет клиенту
+
+note bottom of NetworkServer
+NetworkServer не знает смысл команды.
+
+Он только:
+- принимает TCP-строку
+- отдаёт её CommandProcessor
+- отправляет ответ клиенту
+end note
+
+note bottom of CommandProcessor
+CommandProcessor не знает GPIO.
+
+Он не должен вызывать:
+- RelayHardware
+- digitalWrite
+- EEPROM.write
+end note
+
+note bottom of DeviceController
+DeviceController работает с каналами.
+
+Он не разбирает текстовые команды
+и не знает про TCP.
+end note
+
+note bottom of RelayChannel
+RelayChannel преобразует логическое
+ON/OFF в физическое состояние катушки
+с учётом NC/NO.
+end note
+
+note bottom of RelayHardware
+RelayHardware — самый нижний слой.
+
+Он знает только:
+- pin
+- activeLow
+- CoilState
+end note
+
+@enduml

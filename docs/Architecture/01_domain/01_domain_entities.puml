@@ -1,0 +1,65 @@
+@startuml
+title NetPowerRTU - Сущности предметной области
+
+left to right direction
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+rectangle "Сетевой клиент" as Client
+rectangle "Команда" as Command
+rectangle "NetPowerRTU" as RTU
+
+rectangle "Канал" as Channel
+rectangle "Управляемый канал" as ControlledChannel
+rectangle "Сенсорный канал" as SensorChannel
+
+rectangle "Релейный канал" as RelayChannel
+rectangle "Будущий канал двигателя" as MotorChannel
+rectangle "Будущий датчик движения" as MotionSensor
+rectangle "Будущий концевик" as LimitSwitch
+rectangle "Будущий датчик напряжения" as VoltageSensor
+rectangle "Будущий датчик тока" as CurrentSensor
+
+rectangle "Нагрузка / внешнее устройство" as Load
+
+rectangle "Логическое состояние\nON / OFF" as LogicalState
+rectangle "Состояние катушки\nON / OFF" as CoilState
+rectangle "Тип подключения\nNC / NO" as ConnectionMode
+
+rectangle "Конфигурация" as Configuration
+rectangle "EEPROM" as EEPROM
+rectangle "Статус памяти\nOK / FAULT" as MemoryStatus
+
+rectangle "Снимок состояния" as StateSnapshot
+
+Client --> Command
+Command --> RTU
+
+RTU --> Channel
+
+Channel --> ControlledChannel
+Channel --> SensorChannel
+
+ControlledChannel --> RelayChannel
+ControlledChannel --> MotorChannel
+
+SensorChannel --> MotionSensor
+SensorChannel --> LimitSwitch
+SensorChannel --> VoltageSensor
+SensorChannel --> CurrentSensor
+
+RelayChannel --> Load
+RelayChannel --> LogicalState
+RelayChannel --> CoilState
+RelayChannel --> ConnectionMode
+
+Configuration --> ConnectionMode
+EEPROM --> Configuration
+EEPROM --> MemoryStatus
+
+RTU --> StateSnapshot
+StateSnapshot --> Channel
+StateSnapshot --> MemoryStatus
+
+@enduml

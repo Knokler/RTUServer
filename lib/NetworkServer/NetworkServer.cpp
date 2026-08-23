@@ -18,7 +18,8 @@ NetworkServer::NetworkServer(
       _gatewayIp(gatewayIp),
       _subnetMask(subnetMask),
       _server(port),
-      _isDhcpMode(false)
+      _isDhcpMode(false),
+      _dhcpAttemptCounter(0)
 {
     for (uint8_t i = 0; i < 6; i++)
     {
@@ -32,78 +33,28 @@ NetworkServer::NetworkServer(
 void NetworkServer::begin()
 {
     clearBuffers();
-
     Serial.print(F("ETH INIT CS D"));
     Serial.println(_ethernetCsPin);
-
     Ethernet.init(_ethernetCsPin);
-
-    Serial.println(F("ETH DHCP START"));
-
-    int dhcpResult =
-        Ethernet.begin(_macAddress);
-
-    Serial.print(F("DHCP RESULT: "));
-    Serial.println(dhcpResult);
-
-    if (dhcpResult == 1)
-    {
-        _isDhcpMode = true;
-
-        Serial.println(F("DHCP OK"));
-    }
-    else
-    {
-        _isDhcpMode = false;
-
-        Serial.println(F("DHCP FAILED"));
-        Serial.println(F("STATIC FALLBACK START"));
-
-        Ethernet.begin(
-            _macAddress,
-            _fallbackIp,
-            _dnsIp,
-            _gatewayIp,
-            _subnetMask);
-
-        Serial.println(F("STATIC FALLBACK OK"));
-    }
-
-    delay(100);
-
-    Serial.print(F("LOCAL IP: "));
-    Serial.println(Ethernet.localIP());
-
-    Serial.print(F("TCP PORT: "));
-    Serial.println(_port);
-
-    _server.begin();
-
-    delay(100);
-
-    Serial.println(F("SERVER READY"));
-}
-
+    waitForDhcpAddress();
+    printNetworkInfo();
+    startTcpServer();
+}    
 void NetworkServer::poll(
     CommandHandler commandHandler)
 {
     ResetMonitor::Kick();
-
     if (_isDhcpMode)
     {
         Ethernet.maintain();
     }
-
-    EthernetClient client =
-        _server.available();
-
+    EthernetClient client =_server.available();
     if (client)
     {
         handleOneClient(
             client,
             commandHandler);
     }
-
     ResetMonitor::Kick();
 }
 
@@ -270,4 +221,88 @@ void NetworkServer::handleOneClient(
     client.stop();
 
     Serial.println(F("CLIENT DISCONNECTED"));
+
+   }
+
+   // DHCP DIAGNOSTIK
+
+   //гетер для количества попыток получения адресса
+    unsigned long NetworkServer::getDhcpAttemptCounter() const
+    {
+        return _dhcpAttemptCounter;
+    }
+
+    const char* NetworkServer::getNetworkModeText() const
+    {
+        return _isDhcpMode
+            ? "DHCP"
+            : "NO IP";
+    }
+
+    // DHCP RETRY
+   void NetworkServer::waitForDhcpAddress()
+{
+    _isDhcpMode =
+        false;
+
+    Serial.println(F("DHCP WAIT START"));
+
+    while (!_isDhcpMode)
+    {
+        if (tryGetDhcpAddress())
+        {
+            _isDhcpMode =
+                true;
+
+            Serial.println(F("DHCP OK"));
+
+            return;
+        }
+
+        Serial.println(F("DHCP FAILED"));
+        Serial.println(F("DHCP RETRY AFTER DELAY"));
+
+        waitBeforeNextDhcpTry();
+    }
 }
+    void NetworkServer::printNetworkInfo()
+    {
+        Serial.print(F("NETWORK MODE: "));
+        Serial.println(getNetworkModeText());
+        Serial.print(F("LOCAL IP: "));
+        Serial.print(Ethernet.localIP());
+        Serial.print(F("TCP PORT: "));
+        Serial.println(_port);
+        Serial.print(F("DHCP ATTEMPT: "));
+        Serial.print(_dhcpAttemptCounter);
+    }
+    void NetworkServer::startTcpServer()
+    {
+        _server.begin();
+        delay(1000);
+        Serial.println(F("SERVER READY"));
+    }
+    
+    bool NetworkServer::tryGetDhcpAddress()
+    {
+        ResetMonitor::Kick();
+        _dhcpAttemptCounter++;
+        Serial.print(F("DHCP TRY #"));
+        Serial.println(_dhcpAttemptCounter);
+        int dhcpResult=Ethernet.begin(_macAddress);
+        Serial.print(F("DHCP RESULT: "));
+        Serial.print(dhcpResult);
+        ResetMonitor::Kick();
+        return dhcpResult == 1;
+
+    }
+    void NetworkServer :: waitBeforeNextDhcpTry()
+    {
+        unsigned long startMS = millis();
+        while (millis()-startMS < DhcpRetryDelayMs )
+        {
+            ResetMonitor::Kick();
+            delay(100);
+        }
+        
+    }

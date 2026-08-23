@@ -1,0 +1,25 @@
+@startuml
+title  NetPowerRTU - Single Relay Control Algorithm
+start
+:RelayCommandHandler.Handle(parsed command);
+:Validate relay number;
+
+if(Relay number valid?) then (yes)
+else (no)    
+    :Create bad relay response;
+    :return response;
+    stop
+endif
+:validate request logical state ;
+if(Request state valid?) then (yes)
+else (no)
+    :Create bad state response;
+    :Return response;
+    stop
+endif
+:RelayManager.SetLogicalState(relay,);
+:Update coilMak;
+:Build response from actual logical state;
+:return Response;
+stop
+@enduml

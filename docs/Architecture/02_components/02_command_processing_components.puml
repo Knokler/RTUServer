@@ -1,0 +1,69 @@
+@startuml
+title NetPowerRTU - Компоненты обработки команд
+
+left to right direction
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+rectangle "NetworkServer\n\nПринимает строку команды\nпо TCP" as NetworkServer
+
+rectangle "CommandProcessor\n\nГлавная точка обработки команды\nНе управляет железом напрямую" as CommandProcessor
+
+rectangle "CommandParser\n\nРазбирает текст команды\nСоздаёт ParsedCommand" as CommandParser
+
+rectangle "ParsedCommand\n\nРезультат разбора команды:\nтип команды\nномер канала\nзапрошенное состояние\nзапрошенный режим" as ParsedCommand
+
+rectangle "CommandRouter\n\nВыбирает обработчик\nпо типу команды" as CommandRouter
+
+rectangle "SystemCommandHandler\n\nКоманды связи\nи проверки доступности" as SystemHandler
+
+rectangle "StateCommandHandler\n\nКоманда запроса\nсостояния устройства" as StateHandler
+
+rectangle "ChannelCommandHandler\n\nКоманды управления\nодним каналом" as ChannelHandler
+
+rectangle "SafetyCommandHandler\n\nБезопасное выключение\nвсех управляемых каналов" as SafetyHandler
+
+rectangle "ConfigCommandHandler\n\nИзменение конфигурации\nодного канала" as ConfigHandler
+
+rectangle "CommandResponse\n\nТекстовый ответ\nдля клиента" as Response
+
+rectangle "DeviceController\n\nИсполняет команды\nнад каналами" as DeviceController
+
+rectangle "StateBuilder\n\nСобирает состояние\nдля ответа клиенту" as StateBuilder
+
+NetworkServer --> CommandProcessor : передаёт текст команды
+CommandProcessor --> CommandParser : разобрать команду
+CommandParser --> ParsedCommand : создаёт
+
+CommandProcessor --> CommandRouter : выбрать обработчик
+CommandRouter --> SystemHandler
+CommandRouter --> StateHandler
+CommandRouter --> ChannelHandler
+CommandRouter --> SafetyHandler
+CommandRouter --> ConfigHandler
+
+SystemHandler --> Response : формирует ответ
+StateHandler --> StateBuilder : запрашивает состояние
+StateHandler --> Response : формирует ответ
+
+ChannelHandler --> DeviceController : управляет одним каналом
+ChannelHandler --> Response : формирует ответ
+
+SafetyHandler --> DeviceController : выключает все нагрузки логически
+SafetyHandler --> Response : формирует ответ
+
+ConfigHandler --> DeviceController : меняет настройку канала
+ConfigHandler --> Response : формирует ответ
+
+CommandProcessor --> Response : возвращает
+Response --> NetworkServer : отправляется клиенту
+
+note bottom of CommandProcessor
+CommandProcessor не должен знать,
+как физически включается реле,
+как пишется EEPROM
+и как устроены каналы.
+end note
+
+@enduml

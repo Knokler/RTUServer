@@ -1,0 +1,40 @@
+@startuml NetworkServerClass
+Title NetworkServer Class After DHCP Refactoring
+class NetworkServer
+{
+    +NetworkServer(port,ethernetCsPin,macAddress,fallbackIp, dnsIp,gatewayIp,subnetMask)
+    
+    +begin() : void
+    +poll(commandHandler) : void
+
+    +isDhcpMode() : bool 
+    +getTcpPort() : uint16_t
+    +getLocalIP() : IPAddress
+    +getDhcpAttemptCounter() : unsigned left to right direction
+    +getNetworkModeText() : const char*
+
+    -_port : uint16_t
+    -_ethernetCsPin : uint8_t
+    -_macAddress[6] : byte
+    -_server : EthernetServer
+    -_isDhcpMode : bool
+    -_dhcpAttemptCounter : unsigned long
+
+    -_commandBuffer[64] : char
+    -_responseBuffer[128] : char
+
+    -waitForDhcpAddress() : void
+    -tryGetDhcpAddress() : bool
+    -waitBeforeNextDhcpTry() : void
+    -printNetworkInfo() : void
+    -startTcpServer() : void
+
+    -clearBuffer() : void
+    -trimLine(text) : void
+    -readOneCommand(client) : bool
+    -handleOneClient(client, commandHandler) : void
+
+}
+
+
+@enduml

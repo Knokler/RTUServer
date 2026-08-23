@@ -1,0 +1,22 @@
+@startuml
+title NetPowerRTU - Command process Algoritm
+start
+:Receive Command text;
+:CommandParser.Parser(command text);
+
+if (Paser OK?) then (yes)
+    :CommandRouter.SelectHandler(parsed command);
+else (no)
+    :Build error response;
+    stop
+endif
+if(Handler found?) then (yes)
+    :Handler.Handle(parsed command);
+    :Build response;
+else (no)
+    :Build unknown command response;
+endif
+:Return rsponse;
+stop
+end
+@enduml

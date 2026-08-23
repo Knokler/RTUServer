@@ -1,0 +1,66 @@
+@startuml
+title NetPowerRTU - Компоненты управления каналами
+
+left to right direction
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+rectangle "DeviceController\n\nГлавный контроллер каналов\nСодержит коллекцию каналов\nИщет канал по номеру" as DeviceController
+
+rectangle "Channel Collection\n\nСтатический набор каналов\nна текущей версии устройства" as ChannelCollection
+
+rectangle "Controlled Channel\n\nОбщий смысл:\nканал, который может\nизменять физическое состояние" as ControlledChannel
+
+rectangle "RelayChannel\n\nКанал реле\nИмеет тип подключения\nИмеет состояние катушки\nВычисляет логическое состояние" as RelayChannel
+
+rectangle "Future MotorChannel\n\nБудущий канал двигателя\nМожет иметь направление,\nскорость, концевики" as MotorChannel
+
+rectangle "Sensor Channel\n\nОбщий смысл:\nканал, который только\nнаблюдает состояние" as SensorChannel
+
+rectangle "Future MotionSensor\n\nБудущий датчик движения" as MotionSensor
+
+rectangle "Future LimitSwitch\n\nБудущий концевик" as LimitSwitch
+
+rectangle "RelayHardware\n\nНастраивает GPIO\nПишет состояние катушки\nНе знает про ON/OFF нагрузки" as RelayHardware
+
+rectangle "ConfigStorage\n\nХранит тип подключения\nдля релейных каналов\nв EEPROM" as ConfigStorage
+
+rectangle "StateSnapshot\n\nСнимок текущего состояния\nдля ответа клиенту" as StateSnapshot
+
+DeviceController --> ChannelCollection : содержит
+
+ChannelCollection --> ControlledChannel : включает
+ChannelCollection --> SensorChannel : включает
+
+ControlledChannel --> RelayChannel : частный случай
+ControlledChannel --> MotorChannel : будущий частный случай
+
+SensorChannel --> MotionSensor : будущий частный случай
+SensorChannel --> LimitSwitch : будущий частный случай
+
+RelayChannel --> RelayHardware : управляет катушкой через
+RelayChannel --> ConfigStorage : получает тип подключения
+
+DeviceController --> StateSnapshot : собирает
+StateSnapshot --> RelayChannel : читает
+StateSnapshot --> SensorChannel : читает
+
+note bottom of RelayChannel
+Релейный канал не хранит отдельный
+флаг логического состояния как истину.
+
+Логическое состояние вычисляется из:
+- типа подключения NC/NO
+- состояния катушки
+end note
+
+note bottom of RelayHardware
+RelayHardware работает только с GPIO.
+
+Он не должен знать,
+что такое NC, NO
+и логическое состояние нагрузки.
+end note
+
+@enduml

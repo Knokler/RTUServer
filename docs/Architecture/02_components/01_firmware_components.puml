@@ -1,0 +1,44 @@
+@startuml
+title NetPowerRTU - Компоненты прошивки
+
+left to right direction
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+rectangle "Главный модуль прошивки\n\nЗапуск системы\nГлавный цикл\nСвязывает компоненты" as MainFirmware
+
+rectangle "ResetMonitor\n\nОпределяет причину перезапуска\nОтключает старый watchdog\nГотовит систему к старту" as ResetMonitor
+
+rectangle "Watchdog\n\nКонтролирует зависание прошивки\nСбрасывает устройство при зависании" as Watchdog
+
+rectangle "NetworkServer\n\nИнициализация Ethernet\nПолучение IP через DHCP\nПриём TCP-команд\nОтправка ответов" as NetworkServer
+
+rectangle "CommandProcessor\n\nПринимает текст команды\nПередаёт команду парсеру\nВыбирает обработчик\nВозвращает ответ" as CommandProcessor
+
+rectangle "DeviceController\n\nСодержит управляемые каналы\nИнициализирует каналы\nПередаёт команды нужному каналу" as DeviceController
+
+rectangle "ConfigStorage\n\nРаботает с EEPROM\nХранит конфигурацию каналов\nПроверяет две копии маски" as ConfigStorage
+
+rectangle "StateBuilder\n\nСобирает снимок состояния\nГотовит данные для ответа клиенту" as StateBuilder
+
+rectangle "Channel Collection\n\nНабор каналов устройства:\nреле, будущие двигатели,\nдатчики и входы" as ChannelCollection
+
+MainFirmware --> ResetMonitor : вызывает при старте
+MainFirmware --> DeviceController : инициализирует
+MainFirmware --> NetworkServer : запускает сеть
+MainFirmware --> CommandProcessor : передаёт команды
+MainFirmware --> Watchdog : обслуживает
+
+NetworkServer --> CommandProcessor : передаёт принятую команду
+CommandProcessor --> DeviceController : управляет каналами
+CommandProcessor --> StateBuilder : запрашивает состояние
+
+DeviceController --> ChannelCollection : содержит
+DeviceController --> ConfigStorage : загружает конфигурацию
+StateBuilder --> DeviceController : читает состояние каналов
+StateBuilder --> ConfigStorage : читает статус памяти
+
+ConfigStorage --> ChannelCollection : выдаёт настройки каналов
+
+@enduml
