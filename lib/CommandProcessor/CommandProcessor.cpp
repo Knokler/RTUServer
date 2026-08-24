@@ -1,0 +1,69 @@
+#include"CommandProcessor.h"
+
+CommandProcessor::CommandProcessor() :_device(nullptr)
+{
+}
+CommandProcessor::CommandProcessor(ICommandDevice& device) : _device(&device)
+{
+
+}
+
+OperationStatus CommandProcessor::setLoadStateSafe(uint8_t channelNumber,bool loadOn) const
+{
+    if(_device == nullptr)
+    {
+        return OperationStatus::Erorre;
+    }
+    return _device->setLoadState(channelNumber,loadOn);
+}
+const char* CommandProcessor::toResponse(OperationStatus status)const
+{
+    return (status == OperationStatus::Ok) ? "OK":"ERR";
+}
+
+const char* CommandProcessor::process(const CommandRequest& request) const
+{
+    switch(request.type)
+    {
+        case CommandType::Ping:
+            return "PONG";
+        case CommandType::GetState:
+            return "STATE";        
+        case CommandType::SetLoadState:
+        {
+            if(_device==nullptr)
+            return "ERR";
+            OperationStatus status = _device->setLoadState(
+                request.channelNumber,
+                request.loadOn
+            );
+            return (status == OperationStatus::Ok) ? "OK" : "ERR";
+        }
+        case CommandType::SetAllOff:
+        {
+            if(_device==nullptr)
+            {
+                return "ERR";
+            }
+            for(uint8_t channelNumber = 1;channelNumber <=8;channelNumber++)
+            {
+                OperationStatus status = _device->setLoadState(
+                    channelNumber,
+                    false
+                );
+                if(status != OperationStatus::Ok    )
+                {
+                    return "ERR";
+                }
+            }
+            return "OK";
+        }
+        case CommandType::Unknow:
+            return "ERR";
+        default:
+            return "ERR";               
+    }
+    
+}
+
+

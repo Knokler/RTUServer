@@ -67,3 +67,15 @@ SET R1 OFF
 ...
 SET R8 ON
 SET R8 OFF
+
+## CommandProcessor
+
+## CommandProcessor
+
+- [x] переписан на switch/case
+- [x] Ping -> "PONG"
+- [x] GetState -> "STATE"
+- [x] Unknow -> "ERR"
+- [x] SetLoadState вызывает _device->setLoadState(...)
+- [x] SetLoadState возвращает "OK", если OperationStatus::Ok
+- [x] test_command_proccesor PASSED
