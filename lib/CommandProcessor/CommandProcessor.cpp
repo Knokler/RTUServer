@@ -58,6 +58,17 @@ const char* CommandProcessor::process(const CommandRequest& request) const
             }
             return "OK";
         }
+        case CommandType::SetMode:
+        {
+            if(_device==nullptr)
+                return "ERR";
+            OperationStatus status = _device->setMode(
+                request.channelNumber,
+                request.normallyClosed
+            );
+            return (status == OperationStatus::Ok) ? "OK":"ERR";
+
+        }
         case CommandType::Unknow:
             return "ERR";
         default:

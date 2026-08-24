@@ -10,7 +10,17 @@ class FakeCommandDevice: public ICommandDevice
         uint8_t setLoadStateCallCount = 0;
         bool channelWasCalled[9] = {false};
         bool loadOnByChannel[9] = {false};
-
+        bool wasSetModeCalled = false;
+        uint8_t lasteModeChannelNumber = 0;
+        bool lastNormallyClosed = false;
+        
+        OperationStatus setMode(uint8_t channelNumber,bool normallyClosed) override
+        {
+            wasSetModeCalled = true;
+            lasteModeChannelNumber = channelNumber;
+            lastNormallyClosed = normallyClosed;
+            return OperationStatus::Ok;
+        }
         OperationStatus setLoadState(uint8_t channelNumber, bool loadOn) override
         {
             wasSetLoadStateCalled = true;
@@ -26,6 +36,26 @@ class FakeCommandDevice: public ICommandDevice
 
         }
 };
+void test_processor_command_set_mode()
+{
+    //MODE R1 NC:
+    //CommandProcessor должен передать комманду устройству через setMode
+    FakeCommandDevice device;
+    CommandProcessor processor(device);
+
+    CommandRequest request;
+    request.type = CommandType::SetMode;
+    request.channelNumber = 1;
+    request.loadOn = false; //Для setMode не используеться
+    request.normallyClosed = true; //true=NC
+
+    const char* response = processor.process(request);
+
+    TEST_ASSERT_TRUE(device.wasSetModeCalled);
+    TEST_ASSERT_EQUAL_UINT8(1,device.lasteModeChannelNumber);
+    TEST_ASSERT_TRUE(device.lastNormallyClosed);
+    TEST_ASSERT_EQUAL_STRING("OK",response);
+}
 void test_processor_command_set_all_off_command()
 {
     FakeCommandDevice device;
@@ -110,6 +140,7 @@ void setup()
     RUN_TEST(test_processor_command_set_load_state);
     RUN_TEST(test_processor_command_err_command);
     RUN_TEST(test_processor_command_set_all_off_command);
+    RUN_TEST(test_processor_command_set_mode);
     UNITY_END();
 }
 void loop()
