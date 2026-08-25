@@ -141,6 +141,7 @@ void setup()
     RUN_TEST(test_processor_command_err_command);
     RUN_TEST(test_processor_command_set_all_off_command);
     RUN_TEST(test_processor_command_set_mode);
+    
     UNITY_END();
 }
 void loop()

@@ -72,10 +72,10 @@ SET R8 OFF
 
 ## CommandProcessor
 
-- [x] переписан на switch/case
-- [x] Ping -> "PONG"
-- [x] GetState -> "STATE"
-- [x] Unknow -> "ERR"
-- [x] SetLoadState вызывает _device->setLoadState(...)
-- [x] SetLoadState возвращает "OK", если OperationStatus::Ok
-- [x] test_command_proccesor PASSED
+[x] PING -> PONG
+[x] GET STATE -> STATE
+[x] Unknow -> ERR
+[x] SET Rn ON/OFF -> setLoadState()
+[x] SET ALL OFF -> setLoadState(1..8, false)
+[x] MODE Rn NC/NO -> setMode()
+[x] полный прогон тестов
