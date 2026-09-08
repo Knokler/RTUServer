@@ -24,7 +24,7 @@ void buildExpectedAlternatingState(char* buffer,size_t bufferSize,uint8_t channe
     }
 }
 
-void clearSnapshot(DeviceStateSnapShot&  snapShot)
+void clearSnapshot(DeviceStateSnapshot&  snapShot)
 {
     snapShot.channelCount = 0;
     
@@ -39,7 +39,7 @@ void clearSnapshot(DeviceStateSnapShot&  snapShot)
 }
 void test_state_builder_report_8_channel()
 {
-    DeviceStateSnapShot snapShot;
+    DeviceStateSnapshot snapShot;
     clearSnapshot(snapShot);
 
     snapShot.channelCount = 8;
@@ -61,7 +61,7 @@ void test_state_builder_report_8_channel()
 }
 void test_state_builder_report_1_off()
 {
-    DeviceStateSnapShot snapshot;
+    DeviceStateSnapshot snapshot;
     clearSnapshot(snapshot);
 
     snapshot.channelCount =1;
@@ -74,7 +74,7 @@ void test_state_builder_report_1_off()
 }
 void test_state_builder_report_1_on()
 {
-    DeviceStateSnapShot snapshot;
+    DeviceStateSnapshot snapshot;
     clearSnapshot(snapshot);
 
     snapshot.channelCount = 1;

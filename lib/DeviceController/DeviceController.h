@@ -4,6 +4,7 @@
 #include<Arduino.h>
 #include"CoreTypes.h"
 
+
 /**
  * @brief Абстрактный драйвер фековых реле
  * 
@@ -29,6 +30,13 @@ class IRelayHardware
 class DeviceController
 {
     public:
+         /**
+     * @brief Собрать снимок текущего состояния устройства.
+     *
+     * Возвращает логическое состояние нагрузки, а не состояние катушек.
+     */
+    DeviceStateSnapshot getStateSnapshot() const;
+
         /**
          * @brief Создает контроллер устройства.
          * 

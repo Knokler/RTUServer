@@ -4,7 +4,7 @@ StateBuilder::StateBuilder()
 {
     _buffer[0]='\0';
 }
-const char* StateBuilder::build(const DeviceStateSnapShot& snapshot)
+const char* StateBuilder::build(const DeviceStateSnapshot& snapshot)
 {
     int position = snprintf(
         _buffer,

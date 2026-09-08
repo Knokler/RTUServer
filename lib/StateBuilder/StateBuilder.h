@@ -2,20 +2,8 @@
 #define STATE_BILDER_H
 #include<Arduino.h>
 #include"CoreTypes.h"
+#include"CoreTypes.h"
 
-/**
- * @brief Снимок текущего состояния устройства.
- *
- * Это обычная структура данных.
- * Без virtual, без интерфейсов, без fake-устройств.
- */
-struct DeviceStateSnapShot
-{
-    uint8_t channelCount;
-    bool loadOnByChannel[9];
-    bool normallyClosedByChannel[9];
-    MemoryStatus memoryStatus;
-};
 /**
  * @brief Собирает текстовый ответ состояния устройства
  * 
@@ -39,7 +27,7 @@ public:
      * @return Текстовая строка состояния.
      * 
      */
-    const char* build (const DeviceStateSnapShot& snapshot);
+    const char* build (const DeviceStateSnapshot& snapshot);
 private:
     char _buffer[128];    
 };

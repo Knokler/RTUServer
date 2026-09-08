@@ -24,6 +24,18 @@ class FakeRelayHardware : public IRelayHardware
             return coilStates[channelNumber -1];
         }              
 };
+void test_get_state_snap_shot_report_nc_load_when_coil_is_off()
+{
+    FakeRelayHardware hardware;
+    const uint8_t connectionmask = 0x01;//R1=NC
+    DeviceController controller (hardware, connectionmask);
+    hardware.setCoil(1,false); //coil OFF
+    DeviceStateSnapshot snapshot = controller.getStateSnapshot();
+    TEST_ASSERT_EQUAL_UINT8(8,snapshot.channelCount);
+    TEST_ASSERT_TRUE(snapshot.normallyClosedByChannel[1]);
+    TEST_ASSERT_TRUE(snapshot.loadOnByChannel[1]);
+    TEST_ASSERT_EQUAL(MemoryStatus::Ok, snapshot.memoryStatus);
+}
 void test_cycle_8_channel()
 {
     for(uint16_t maskValue = 0; maskValue<=0xFF; maskValue++)
@@ -109,6 +121,7 @@ void setup()
     UNITY_BEGIN();
     RUN_TEST(test_set_load_on_for_nc_channel_should_switch_coil_off);
     RUN_TEST(test_cycle_8_channel);
+    RUN_TEST(test_get_state_snap_shot_report_nc_load_when_coil_is_off);
     UNITY_END();
 }
 void loop()

@@ -45,6 +45,19 @@ enum class MemoryStatus : uint8_t
     Fault =1
 };
 /**
+ * @brief Снимок текущего состояния устройства.
+ *
+ * Это обычная структура данных.
+ * Без virtual, без интерфейсов, без fake-устройств.
+ */
+struct DeviceStateSnapshot
+{
+    uint8_t channelCount;
+    bool loadOnByChannel[9];
+    bool normallyClosedByChannel[9];
+    MemoryStatus memoryStatus;
+};
+/**
  * @brief Общий результат выполнения операции
  * 
  */
