@@ -2,6 +2,7 @@
 #define COMMAND_PROCESSOR_H
 #include<Arduino.h>
 #include"CoreTypes.h"
+#include "StateBuilder.h"
 
 /**
  * @brief Интерфейс устройства, которым управляет CommandProcessor.
@@ -55,7 +56,20 @@ class ICommandDevice
      *         OperationStatus::Error если конфигурация не изменена.
      */
         virtual OperationStatus setMode(uint8_t channelNumber, bool normallyClosed) = 0;
-    };
+     /**
+ * @brief Возвращает снимок текущего состояния устройства.
+ *
+ * Снимок содержит количество каналов, логические состояния
+ * нагрузок, типы подключения NC/NO и статус памяти конфигурации.
+ * Индексы каналов начинаются с 1; индекс 0 не используется.
+ *
+ * Получение снимка не должно переключать реле или изменять
+ * конфигурацию устройства.
+ *
+ * @return Снимок состояния устройства, возвращаемый по значению.
+ */ 
+        virtual DeviceStateSnapshot getStateSnapshot() const=0; 
+      };
     /**
  * @brief Выполняет уже распарсенные команды протокола.
  *
@@ -134,6 +148,12 @@ class ICommandDevice
      * @endcode
      */
         ICommandDevice* _device;
+     /**
+   * @brief Формирует ответ и хранит его во внутреннем буфере.
+   *
+   * Буфер изменяется при обработке GET STATE даже в const-методе process().
+   */
+      mutable StateBuilder _stateBuilder; 
          /**
      * @brief Безопасно установить логическое состояние нагрузки.
      *

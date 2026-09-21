@@ -3,6 +3,8 @@
 
 #include<Arduino.h>
 #include"CoreTypes.h"
+#include"ConfigStorage.h"
+#include "CommandProcessor.h"
 
 
 /**
@@ -26,8 +28,9 @@ class IRelayHardware
          * @return true если катушка включенна
          */
         virtual bool getCoil(uint8_t channelNumber) const=0;
-};
-class DeviceController
+        
+    };
+class DeviceController : public ICommandDevice
 {
     public:
          /**
@@ -35,25 +38,36 @@ class DeviceController
      *
      * Возвращает логическое состояние нагрузки, а не состояние катушек.
      */
-    DeviceStateSnapshot getStateSnapshot() const;
+    DeviceStateSnapshot getStateSnapshot() const override;
 
         /**
-         * @brief Создает контроллер устройства.
-         * 
-         * @param hardware Драйвер апаратных реле.
-         * @param connectionMask Маска NC/NO из ConfigStorage.
-         */
-        DeviceController(IRelayHardware& hardware, uint8_t connectionMask);
+        * @brief Создаёт контроллер с необязательным хранилищем конфигурации.
+        * @param hardware Драйвер реле.
+        * @param connectionMask Начальная маска NC/NO.
+        * @param storage Хранилище; nullptr — работа только в RAM.
+        */
+        DeviceController(IRelayHardware& hardware,uint8_t connectionMask,ConfigStorage* storage = nullptr) ;
         /**
          * @brief Устанавливает логическое состояние нагрузки.
          * 
-         * @param channelNumber Номер 1..4.
+         * @param channelNumber Номер 1..8.
          * @param loadOn true если нагрузка должна быть включенна.
          * @return статус операции.
          */
-        OperationStatus setLoadState(uint8_t channelNumber, bool loadOn);
+        OperationStatus setLoadState(uint8_t channelNumber, bool loadOn) override;
+        /**
+        * @brief Изменяет тип подключения указанного канала без переключения реле.
+        *
+        * @param channelNumber Номер канала 1–8.
+        * @param normallyClosed true — NC, false — NO.
+        * @return Результат операции.
+        */
+        OperationStatus setMode(uint8_t channelNumber, bool normallyClosed) override;
+        
+        
     private:
         IRelayHardware& _hardware;
-        uint8_t _connectionMask;    
+        uint8_t _connectionMask;
+        ConfigStorage* _storage;    
 };
 #endif

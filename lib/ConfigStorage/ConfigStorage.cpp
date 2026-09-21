@@ -3,7 +3,8 @@ namespace
 {
     const int ConnectionMaskCopyAAddress = 0;
     const int ConnectionMaskCopyBAddress = 1;
-    const uint8_t SafeConnectionMask = 0x0F;
+    const uint8_t SafeConnectionMask = 0xFF; // все 8 каналов NC
+    
 }
 
 OperationStatus ConfigStorage::Save(const ChannelConfigSnapshot& config)
@@ -33,7 +34,7 @@ ChannelConfigSnapshot ConfigStorage::load()
     }
     else
     {
-        snapshot.connectionMask=0x0F;
+        snapshot.connectionMask=SafeConnectionMask;
         snapshot.memoryStatus=MemoryStatus::Fault;
     }
     _memoryStatus=snapshot.memoryStatus;

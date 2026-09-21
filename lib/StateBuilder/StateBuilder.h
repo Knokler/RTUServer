@@ -29,7 +29,7 @@ public:
      */
     const char* build (const DeviceStateSnapshot& snapshot);
 private:
-    char _buffer[128];    
+    char _buffer[64];    
 };
 
 #endif

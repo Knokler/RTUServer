@@ -4,6 +4,13 @@
 class FakeCommandDevice: public ICommandDevice
 {
     public :
+        //Это подготовка fake-устройства: тест задаёт снимок, устройство его возвращает.
+        DeviceStateSnapshot snapshot = {};
+        DeviceStateSnapshot getStateSnapshot() const override
+        {
+            return snapshot;
+        }
+
         bool wasSetLoadStateCalled = false;
         uint8_t lastChannelNumber = 0;
         bool lastLoadOn = false;
@@ -131,6 +138,78 @@ void test_processor_command_ping()
     const char* response = processor.process(request);
     TEST_ASSERT_EQUAL_STRING("PONG",response);
 }
+void test_processor_get_state_reports_load_on()
+{
+    FakeCommandDevice device;
+    device.snapshot.channelCount = 1;
+    device.snapshot.loadOnByChannel[1] = true;
+
+    CommandProcessor processor(device);
+    CommandRequest request = {};
+    request.type = CommandType::GetState;\
+
+    TEST_ASSERT_EQUAL_STRING ("STATE R1=ON", processor.process(request));
+}
+/**
+ * @brief Проверяет ответ GET STATE для выключенной нагрузки R1.
+ */
+void test_processor_get_state_reports_load_off()
+{
+    FakeCommandDevice device;
+    device.snapshot.channelCount = 1;
+    device.snapshot.loadOnByChannel[1] = false;
+
+    CommandProcessor processor(device);
+
+    CommandRequest request = {};
+    request.type = CommandType::GetState;
+
+    TEST_ASSERT_EQUAL_STRING("STATE R1=OFF", processor.process(request));
+}
+void test_processor_get_state_refreches_response()
+{
+    FakeCommandDevice device;
+    device.snapshot.channelCount = 1;
+
+    CommandProcessor processor(device);
+    CommandRequest request = {};
+    request.type = CommandType::GetState;
+
+    const bool states[] = {true,false,true};
+    const char* expected[] = {
+        "STATE R1=ON",
+        "STATE R1=OFF",
+        "STATE R1=ON"
+    };
+
+    for(uint8_t step=0; step < 3; step++)
+    {
+        device.snapshot.loadOnByChannel[1] = states[step];
+
+        TEST_ASSERT_EQUAL_STRING(
+            expected[step],
+            processor.process(request)
+        );
+    }
+}
+void test_processor_get_state_reports_eight_channels()
+{
+    FakeCommandDevice device;
+    device.snapshot.channelCount = 8;
+
+    for(uint8_t channel = 1; channel <=8; channel++)
+    {
+        device.snapshot.loadOnByChannel[channel]=(channel % 2 ) !=0;
+    }
+    CommandProcessor processor(device);
+    CommandRequest request = {};
+    request.type = CommandType::GetState;
+    
+    TEST_ASSERT_EQUAL_STRING(
+        "STATE R1=ON R2=OFF R3=ON R4=OFF R5=ON R6=OFF R7=ON R8=OFF",
+        processor.process(request)
+    );
+}
 void setup()
 {
     delay(2000);
@@ -141,6 +220,10 @@ void setup()
     RUN_TEST(test_processor_command_err_command);
     RUN_TEST(test_processor_command_set_all_off_command);
     RUN_TEST(test_processor_command_set_mode);
+    RUN_TEST(test_processor_get_state_reports_load_on);
+    RUN_TEST(test_processor_get_state_reports_load_off);
+    RUN_TEST(test_processor_get_state_refreches_response);
+    RUN_TEST(test_processor_get_state_reports_eight_channels);
     
     UNITY_END();
 }

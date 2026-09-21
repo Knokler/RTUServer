@@ -24,7 +24,7 @@ void test_load_should_return_fault_when_two_eeprom_mask_are_different()
     ConfigStorage storage(eeprom);
     ChannelConfigSnapshot config =storage.load();
 
-    TEST_ASSERT_EQUAL_UINT8(0X00F, config.connectionMask);
+    TEST_ASSERT_EQUAL_UINT8(0XFF, config.connectionMask);
 
     TEST_ASSERT_EQUAL_UINT8(
         static_cast <uint8_t>(MemoryStatus::Fault),

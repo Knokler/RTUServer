@@ -12,14 +12,16 @@ public:
         char* response,
         size_t responseSize);
 
+    /**
+    * @brief Создаёт TCP-сервер с получением сетевых настроек через DHCP.
+    * @param port Порт TCP.
+    * @param ethernetCsPin Пин выбора Ethernet-контроллера.
+    * @param macAddress MAC-адрес из шести байт.
+    */
     NetworkServer(
         uint16_t port,
         uint8_t ethernetCsPin,
-        const byte* macAddress,
-        const IPAddress& fallbackIp,
-        const IPAddress& dnsIp,
-        const IPAddress& gatewayIp,
-        const IPAddress& subnetMask);
+        const byte* macAddress);
 
     void begin();
 
@@ -44,18 +46,13 @@ private:
 
     byte _macAddress[6];
 
-    IPAddress _fallbackIp;
-    IPAddress _dnsIp;
-    IPAddress _gatewayIp;
-    IPAddress _subnetMask;
-
     EthernetServer _server;
 
     bool _isDhcpMode;
     unsigned long _dhcpAttemptCounter;
 
     char _commandBuffer[64];
-    char _responseBuffer[128];
+    char _responseBuffer[64];
 
     void clearBuffers();
 

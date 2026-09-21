@@ -28,7 +28,20 @@ const char* CommandProcessor::process(const CommandRequest& request) const
         case CommandType::Ping:
             return "PONG";
         case CommandType::GetState:
-            return "STATE";        
+        {
+            if (_device == nullptr)
+                {
+                    return "STATE";
+                }
+
+            const DeviceStateSnapshot snapshot = _device->getStateSnapshot();
+            //FORCED RED    
+            //DeviceStateSnapshot snapshot = _device->getStateSnapshot();
+            //snapshot.channelCount = 1; 
+            
+            return _stateBuilder.build(snapshot);
+            // return "STATE R1=ON";//FORCED RED        
+        }
         case CommandType::SetLoadState:
         {
             if(_device==nullptr)

@@ -6,29 +6,21 @@
 NetworkServer::NetworkServer(
     uint16_t port,
     uint8_t ethernetCsPin,
-    const byte* macAddress,
-    const IPAddress& fallbackIp,
-    const IPAddress& dnsIp,
-    const IPAddress& gatewayIp,
-    const IPAddress& subnetMask)
+    const byte* macAddress)
     : _port(port),
       _ethernetCsPin(ethernetCsPin),
-      _fallbackIp(fallbackIp),
-      _dnsIp(dnsIp),
-      _gatewayIp(gatewayIp),
-      _subnetMask(subnetMask),
       _server(port),
       _isDhcpMode(false),
       _dhcpAttemptCounter(0)
-{
-    for (uint8_t i = 0; i < 6; i++)
     {
-        _macAddress[i] =
-            macAddress[i];
+        for (uint8_t i = 0; i < 6; i++)
+        {
+            _macAddress[i] = macAddress[i];
+        }
+
+        clearBuffers();
     }
 
-    clearBuffers();
-}
 
 void NetworkServer::begin()
 {

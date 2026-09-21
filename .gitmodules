@@ -1,0 +1,3 @@
+[submodule "client/NetPowerRTU"]
+	path = client/NetPowerRTU
+	url = https://github.com/Knokler/NetPowerRTU.git
