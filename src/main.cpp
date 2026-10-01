@@ -10,6 +10,10 @@
 #include "CommandParser.h"
 #include "CommandProcessor.h"
 #include <BoardProfile.h>
+#include <MqttConfig.h>
+#if POWER_MQTT_ENABLED
+#include <MqttTransport.h>
+#endif
 
 namespace
 {
@@ -25,6 +29,9 @@ namespace
     CommandParser Parser;
 
     CommandProcessor* Processor = nullptr;
+#if POWER_MQTT_ENABLED
+    MqttTransport Mqtt;
+#endif
 
     NetworkServer Network(
         TcpPort,
@@ -59,6 +66,12 @@ void executeCommand(
     const char* text = Processor->process(request);
 
     snprintf(response, responseSize, "%s", text);
+#if POWER_MQTT_ENABLED
+    if (request.type == CommandType::SetLoadState || request.type == CommandType::SetAllOff ||
+        request.type == CommandType::SetMode) {
+        Mqtt.markStateDirty();
+    }
+#endif
 }
 
 /**
@@ -106,6 +119,10 @@ void setup()
     //delay(5000);
     Network.begin();
     ResetMonitor::Enable();
+#if POWER_MQTT_ENABLED
+    Mqtt.begin(executeCommand);
+    Serial.println(F("MQTT ENABLED"));
+#endif
 
     Serial.println(F("READY"));
 }
@@ -116,4 +133,8 @@ void loop()
     ResetMonitor::Kick();
     Network.poll(executeCommand);
     ResetMonitor::Kick();
+#if POWER_MQTT_ENABLED
+    Mqtt.poll();
+    ResetMonitor::Kick();
+#endif
 }

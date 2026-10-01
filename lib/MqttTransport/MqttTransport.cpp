@@ -1,0 +1,109 @@
+#include "MqttTransport.h"
+#if POWER_MQTT_ENABLED
+#include <string.h>
+
+static_assert(MQTT_MAX_PACKET_SIZE >= 128, "MQTT packet buffer must fit topics, will and commands");
+MqttTransport* MqttTransport::_instance = nullptr;
+
+namespace {
+bool whitespace(byte c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
+bool copyCommand(const byte* payload, unsigned int length, char* command) {
+    // Reject rather than truncate: a truncated actuator command must never execute.
+    if (!payload || !length || length >= MqttConfig::TextCapacity) return false;
+    unsigned int start = 0, end = length;
+    while (start < end && whitespace(payload[start])) ++start;
+    while (end > start && whitespace(payload[end - 1])) --end;
+    if (start == end) return false;
+    for (unsigned int i = start; i < end; ++i) {
+        if (payload[i] == 0 || payload[i] == '\r' || payload[i] == '\n') return false;
+    }
+    memcpy(command, payload + start, end - start);
+    command[end - start] = '\0';
+    return true;
+}
+}
+
+MqttTransport::MqttTransport()
+    : _mqtt(_socket), _handler(nullptr), _lastAttempt(0), _lastStateCheck(0),
+      _attempted(false), _stateDirty(true) {
+    _lastState[0] = '\0';
+}
+
+void MqttTransport::begin(CommandHandler handler) {
+    _handler = handler;
+    _instance = this;
+    _socket.setConnectionTimeout(MqttConfig::ConnectTimeoutMs);
+    _mqtt.setServer(IPAddress(MqttConfig::BrokerIp[0], MqttConfig::BrokerIp[1],
+                              MqttConfig::BrokerIp[2], MqttConfig::BrokerIp[3]), MqttConfig::BrokerPort);
+    _mqtt.setCallback(callback);
+    _mqtt.setKeepAlive(MqttConfig::KeepAliveSeconds);
+    _mqtt.setSocketTimeout(MqttConfig::SocketTimeoutSeconds);
+}
+
+bool MqttTransport::connect() {
+    if (!_mqtt.connect(MqttConfig::ClientId, MqttConfig::AvailabilityTopic, 1, true, "offline")) {
+        Serial.print(F("MQTT CONNECT FAILED: "));
+        Serial.println(_mqtt.state());
+        return false;
+    }
+    if (!_mqtt.subscribe(MqttConfig::CommandTopic) ||
+        !_mqtt.publish(MqttConfig::AvailabilityTopic, "online", true)) {
+        // No graceful DISCONNECT: let the broker deliver the registered offline will.
+        _socket.stop();
+        return false;
+    }
+    _lastState[0] = '\0'; // Always refresh retained state after reconnect.
+    _stateDirty = true;
+    Serial.println(F("MQTT CONNECTED"));
+    return true;
+}
+
+void MqttTransport::poll() {
+    if (!_handler) return;
+    if (!_mqtt.connected()) {
+        if (_attempted && millis() - _lastAttempt < MqttConfig::RetryIntervalMs) return;
+        _attempted = true;
+        const bool ready = connect();
+        _lastAttempt = millis(); // Retry interval starts after the bounded connection attempt.
+        if (!ready) return;
+    }
+    if (!_mqtt.loop()) return;
+    if (_stateDirty || millis() - _lastStateCheck >= MqttConfig::StateIntervalMs) {
+        publishState();
+    }
+}
+
+void MqttTransport::markStateDirty() { _stateDirty = true; }
+
+void MqttTransport::callback(char* topic, byte* payload, unsigned int length) {
+    if (_instance) _instance->receive(topic, payload, length);
+}
+
+void MqttTransport::receive(char* topic, byte* payload, unsigned int length) {
+    if (!_handler || strcmp(topic, MqttConfig::CommandTopic) != 0) return;
+    char command[MqttConfig::TextCapacity] = {};
+    char response[MqttConfig::TextCapacity] = "ERR";
+    if (copyCommand(payload, length, command)) {
+        _handler(command, response, sizeof(response));
+        response[sizeof(response) - 1] = '\0';
+        _stateDirty = true;
+    }
+    // Neither response nor command aliases PubSubClient's shared receive/write buffer.
+    if (!_mqtt.publish(MqttConfig::ResponseTopic, response, false)) _socket.stop();
+}
+
+void MqttTransport::publishState() {
+    char command[] = "GET STATE";
+    char state[MqttConfig::TextCapacity] = {};
+    _handler(command, state, sizeof(state));
+    state[sizeof(state) - 1] = '\0';
+    _lastStateCheck = millis();
+    _stateDirty = false;
+    if (strcmp(state, _lastState) == 0) return;
+    if (_mqtt.publish(MqttConfig::StateTopic, state, true)) {
+        strcpy(_lastState, state);
+    } else {
+        _socket.stop();
+    }
+}
+#endif

@@ -1,5 +1,21 @@
 # TDD status
 
+## 2026-10-01 — MQTT в прошивке
+
+- RED: тест транспорта добавлен до реализации; запуск не собирался из-за отсутствующего MqttTransport.cpp.
+- GREEN: `tools/verify_mqtt.ps1` — 39 проверок, 0 ошибок, настоящие parser/processor/controller
+  с fake MQTT/Ethernet в AVR-симуляторе. Исправлена загрузка .data симулятора;
+  скрипт требует явный успешный итог, а не только exit code GDB.
+- Собраны Uno W5100/W5500 MQTT, Nano W5500 MQTT, Mega W5100 MQTT; также прежние
+  Uno W5100 TCP и Nano ENC28J60. Память TCP-only профилей не изменилась.
+- По разрешению пользователя загружена Uno W5100 MQTT на COM6, avrdude verify успешен.
+- На устройстве DHCP/READY успешны, TCP GET STATE возвращает полный STATE.
+- После добавления пользователем узкого входящего правила Windows Firewall получено
+  MQTT CONNECTED. `tools/test_mqtt_live.py --serial-port COM6` завершился PASS:
+  ответы GET STATE, PING, GET CONFIG совпали через TCP и MQTT; online и retained
+  state получены. До добавления правила была ошибка MQTT CONNECT FAILED -2.
+- Переключение физических реле, Last Will и reconnect с реальным брокером ещё не проверены.
+
 ## 2026-10-01 — восстановление active HIGH (актуальная настройка)
 
 - Пользователь уточнил, что инверсия состояния нагрузки объяснялась режимом NC,
