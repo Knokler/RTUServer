@@ -2,7 +2,7 @@
 #define NETWORK_SERVER_H
 
 #include <Arduino.h>
-#include <UIPEthernet.h>
+#include <EthernetBackend.h>
 
 class NetworkServer
 {

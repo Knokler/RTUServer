@@ -329,7 +329,7 @@ void NetworkServer::handleOneClient(
 
         Serial.print(F("ETH HARDWARE: "));
         Serial.println(
-        Ethernet.hardwareStatus() == EthernetENC28J60
+        EthernetBackend::matchesHardware(Ethernet.hardwareStatus())
             ? F("FOUND") : F("NOT FOUND")
     );
 

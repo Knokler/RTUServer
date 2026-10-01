@@ -1,7 +1,7 @@
 #pragma once
 
 #include <arduino.h>
-#include <UIPEthernet.h>
+#include <EthernetBackend.h>
 
 class TcpCommandView
 {
