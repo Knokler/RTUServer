@@ -39,14 +39,16 @@ class DeviceController : public ICommandDevice
      * Возвращает логическое состояние нагрузки, а не состояние катушек.
      */
     DeviceStateSnapshot getStateSnapshot() const override;
+    uint8_t getChannelCount() const override { return _channelCount; }
 
         /**
         * @brief Создаёт контроллер с необязательным хранилищем конфигурации.
         * @param hardware Драйвер реле.
         * @param connectionMask Начальная маска NC/NO.
         * @param storage Хранилище; nullptr — работа только в RAM.
+        * @param channelCount Число физических каналов 1..8; по умолчанию 8.
         */
-        DeviceController(IRelayHardware& hardware,uint8_t connectionMask,ConfigStorage* storage = nullptr) ;
+        DeviceController(IRelayHardware& hardware,uint8_t connectionMask,ConfigStorage* storage = nullptr,uint8_t channelCount = 8) ;
         /**
          * @brief Устанавливает логическое состояние нагрузки.
          * 
@@ -68,6 +70,7 @@ class DeviceController : public ICommandDevice
     private:
         IRelayHardware& _hardware;
         uint8_t _connectionMask;
-        ConfigStorage* _storage;    
+        ConfigStorage* _storage;
+        uint8_t _channelCount;
 };
 #endif

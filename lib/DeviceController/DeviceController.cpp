@@ -4,15 +4,15 @@
 DeviceStateSnapshot DeviceController::getStateSnapshot() const
 {
  // _hardware.setCoil(1,false); // FORCED RED
-  DeviceStateSnapshot snapshot;
-  snapshot.channelCount =8;
+  DeviceStateSnapshot snapshot = {};
+  snapshot.channelCount = _channelCount;
   //snapshot.memoryStatus = MemoryStatus::Ok;
   
   snapshot.memoryStatus = (_storage != nullptr)
     ? _storage->getMemoryStatus()
     : MemoryStatus::Ok;
 
-  for(uint8_t channelNumber =1; channelNumber <=8;channelNumber++)
+  for(uint8_t channelNumber =1; channelNumber <=_channelCount;channelNumber++)
   {
     const uint8_t bitIndex = channelNumber - 1;
     const bool normallyClosed = (_connectionMask & (1U << bitIndex)) !=0;
@@ -29,14 +29,20 @@ DeviceStateSnapshot DeviceController::getStateSnapshot() const
 DeviceController::DeviceController(
     IRelayHardware& hardware,
     uint8_t connectionMask,
-    ConfigStorage* storage)
+    ConfigStorage* storage,
+    uint8_t channelCount)
     : _hardware(hardware),
       _connectionMask(connectionMask),
-      _storage(storage)
+      _storage(storage),
+      _channelCount(channelCount <= 8 ? channelCount : 0)
 {
 }
   OperationStatus DeviceController::setLoadState(uint8_t channelNumber, bool loadOn)
   {
+    if (channelNumber < 1 || channelNumber > _channelCount)
+    {
+      return OperationStatus::Erorre;
+    }
     const uint8_t bitIndex = channelNumber -1;
     const bool normallyClosed = (_connectionMask & (1U<<bitIndex))!=0;
     RelayChannel channel(normallyClosed);
@@ -47,7 +53,7 @@ DeviceController::DeviceController(
   
   OperationStatus DeviceController::setMode(uint8_t channelNumber,bool normallyClosed)
   {
-    if(channelNumber < 1 || channelNumber >8)
+    if(channelNumber < 1 || channelNumber >_channelCount)
     { 
       return OperationStatus::Erorre;
     }
@@ -71,5 +77,3 @@ DeviceController::DeviceController(
 }
     return OperationStatus::Ok;  
   }
-
-  

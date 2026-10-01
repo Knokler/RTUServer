@@ -70,7 +70,12 @@ const char* CommandProcessor::process(const CommandRequest& request) const
             {
                 return "ERR";
             }
-            for(uint8_t channelNumber = 1;channelNumber <=8;channelNumber++)
+            const uint8_t channelCount = _device->getChannelCount();
+            if (channelCount == 0 || channelCount > 8)
+            {
+                return "ERR";
+            }
+            for(uint8_t channelNumber = 1;channelNumber <=channelCount;channelNumber++)
             {
                 OperationStatus status = _device->setLoadState(
                     channelNumber,

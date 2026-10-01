@@ -9,10 +9,10 @@
 #include "DeviceController.h"
 #include "CommandParser.h"
 #include "CommandProcessor.h"
+#include <BoardProfile.h>
 
 namespace
 {
-    const uint8_t EthernetCsPin = 10;
     const uint16_t TcpPort = 5020;
 
     byte MacAddress[] = {
@@ -28,7 +28,7 @@ namespace
 
     NetworkServer Network(
         TcpPort,
-        EthernetCsPin,
+        BoardProfile::EthernetCsPin,
         MacAddress
     );
 }
@@ -70,7 +70,11 @@ void setup()
     Hardware.begin();
 
     Serial.begin(9600);
-    Serial.println(F("NETPOWER RTU - 8 CHANNELS"));
+    Serial.print(F("NETPOWER RTU - "));
+    Serial.print(BoardProfile::ChannelCount);
+    Serial.println(F(" CHANNELS"));
+    Serial.print(F("PHYSICAL RELAYS: "));
+    Serial.println(BoardProfile::RelayCount);
 
     const ChannelConfigSnapshot config = Storage.load();
 
@@ -79,7 +83,8 @@ void setup()
     static DeviceController controller(
         Hardware,
         config.connectionMask,
-        &Storage
+        &Storage,
+        BoardProfile::ChannelCount
     );
 
     static CommandProcessor processor(controller);

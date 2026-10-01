@@ -15,6 +15,8 @@
 class ICommandDevice
 {
     public:
+        /** @brief Число доступных каналов; прежние устройства имеют 8 каналов. */
+        virtual uint8_t getChannelCount() const { return 8; }
         /**
      * @brief Установить логическое состояние нагрузки на канале.
      *

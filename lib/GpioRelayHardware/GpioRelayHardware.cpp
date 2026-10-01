@@ -1,13 +1,15 @@
 #include "GpioRelayHardware.h"
+#include <BoardProfile.h>
 
 void GpioRelayHardware::begin()
 {
     _coilMask = 0;
 
-    for (uint8_t pin = 2; pin <= 9; pin++)
+    for (uint8_t channel = 1; channel <= BoardProfile::RelayCount; channel++)
     {
+        const uint8_t pin = BoardProfile::relayPin(channel);
         // Active LOW: сначала задаём OFF, затем включаем выход.
-        digitalWrite(pin, HIGH);
+        digitalWrite(pin, BoardProfile::RelayActiveLow ? HIGH : LOW);
         pinMode(pin, OUTPUT);
     }
 }
@@ -16,16 +18,19 @@ void GpioRelayHardware::setCoil(
     uint8_t channelNumber,
     bool coilOn)
 {
-    if (channelNumber < 1 || channelNumber > 8)
+    if (channelNumber < 1 || channelNumber > BoardProfile::ChannelCount)
     {
         return;
     }
 
-    const uint8_t pin = channelNumber + 1;
     const uint8_t bitMask =
         static_cast<uint8_t>(1U << (channelNumber - 1));
 
-    digitalWrite(pin, coilOn ? LOW : HIGH);
+    if (channelNumber <= BoardProfile::RelayCount)
+    {
+        const uint8_t pin = BoardProfile::relayPin(channelNumber);
+        digitalWrite(pin, (coilOn == BoardProfile::RelayActiveLow) ? LOW : HIGH);
+    }
 
     if (coilOn)
     {
@@ -39,7 +44,7 @@ void GpioRelayHardware::setCoil(
 
 bool GpioRelayHardware::getCoil(uint8_t channelNumber) const
 {
-    if (channelNumber < 1 || channelNumber > 8)
+    if (channelNumber < 1 || channelNumber > BoardProfile::ChannelCount)
     {
         return false;
     }
