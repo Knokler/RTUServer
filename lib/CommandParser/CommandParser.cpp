@@ -41,6 +41,11 @@
             request.type = CommandType::GetState;
             return request;
         }
+        if (strcmp(input, "GET CONFIG") == 0)
+        {
+            request.type = CommandType::GetConfig;
+            return request;
+        }
         if(strcmp(input,"SET ALL OFF")==0)
         {
             request.type = CommandType::SetAllOff;

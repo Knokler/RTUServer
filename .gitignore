@@ -29,3 +29,7 @@
 *.swp
 Thumbs.db
 .DS_Store
+
+# Local package caches
+/.dotnet/
+/.nuget/

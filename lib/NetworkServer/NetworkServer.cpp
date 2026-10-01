@@ -21,7 +21,7 @@ NetworkServer::NetworkServer(
         clearBuffers();
     }
 
-
+/*
 void NetworkServer::begin()
 {
     clearBuffers();
@@ -31,7 +31,46 @@ void NetworkServer::begin()
     waitForDhcpAddress();
     printNetworkInfo();
     startTcpServer();
-}    
+} 
+    */
+   /*
+void NetworkServer::begin()
+{
+    clearBuffers();
+    _isDhcpMode = false;
+
+    Ethernet.init(_ethernetCsPin);
+
+    Ethernet.begin(
+        _macAddress,
+        IPAddress(192, 168, 120, 162), // IP устройства
+        IPAddress(192, 168, 120, 1),   // DNS
+        IPAddress(192, 168, 120, 1),   // Шлюз
+        IPAddress(255, 255, 255, 0)    // Маска
+    );
+
+    Serial.println(F("NETWORK MODE: STATIC"));
+    Serial.print(F("LOCAL IP: "));
+    Serial.println(Ethernet.localIP());
+    Serial.print(F("TCP PORT: "));
+    Serial.println(_port);
+
+    startTcpServer();
+}   
+    */
+   void NetworkServer::begin()
+{
+    clearBuffers();
+
+    Serial.print(F("ETH INIT CS D"));
+    Serial.println(_ethernetCsPin);
+
+    Ethernet.init(_ethernetCsPin);
+
+    waitForDhcpAddress();
+    printNetworkInfo();
+    startTcpServer();
+}
 void NetworkServer::poll(
     CommandHandler commandHandler)
 {
@@ -279,15 +318,38 @@ void NetworkServer::handleOneClient(
     {
         ResetMonitor::Kick();
         _dhcpAttemptCounter++;
+
         Serial.print(F("DHCP TRY #"));
         Serial.println(_dhcpAttemptCounter);
-        int dhcpResult=Ethernet.begin(_macAddress);
-        Serial.print(F("DHCP RESULT: "));
-        Serial.print(dhcpResult);
-        ResetMonitor::Kick();
-        return dhcpResult == 1;
 
+        const int dhcpResult = Ethernet.begin(_macAddress);
+
+        Serial.print(F("DHCP RESULT: "));
+        Serial.println(dhcpResult);
+
+        Serial.print(F("ETH HARDWARE: "));
+        Serial.println(
+        Ethernet.hardwareStatus() == EthernetENC28J60
+            ? F("FOUND") : F("NOT FOUND")
+    );
+
+    Serial.print(F("ETH LINK: "));
+    switch (Ethernet.linkStatus())
+    {
+        case LinkON:
+            Serial.println(F("ON"));
+            break;
+        case LinkOFF:
+            Serial.println(F("OFF"));
+            break;
+        default:
+            Serial.println(F("UNKNOWN"));
+            break;
     }
+
+    ResetMonitor::Kick();
+    return dhcpResult == 1;
+}
     void NetworkServer :: waitBeforeNextDhcpTry()
     {
         unsigned long startMS = millis();

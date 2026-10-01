@@ -212,6 +212,23 @@ void test_parser_command_ping()
         static_cast<uint8_t>(request.type)
     );
 };
+/**
+ * @brief Проверяет распознавание команды чтения конфигурации каналов.
+ *
+ * Команда GET CONFIG должна определяться как GetConfig.
+ * Само чтение конфигурации выполняется обработчиком команд.
+ */
+void test_parser_get_config()
+{
+    CommandParser parser;
+
+    const CommandRequest request = parser.parse("GET CONFIG");
+
+    TEST_ASSERT_EQUAL_UINT8(
+        static_cast<uint8_t>(CommandType::GetConfig),
+        static_cast<uint8_t>(request.type)
+    );
+}
 void setup()
 {
     delay(2000);
@@ -227,6 +244,7 @@ void setup()
     RUN_TEST(test_parser_command_MODE_R1_TO_R8_NC);
     RUN_TEST(test_parser_command_MODE_R1_TO_R8_NO);
     RUN_TEST(test_parser_command_GET_STATE);
+    RUN_TEST(test_parser_get_config);
     UNITY_END();
 }
 void loop()

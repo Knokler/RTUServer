@@ -42,6 +42,18 @@ const char* CommandProcessor::process(const CommandRequest& request) const
             return _stateBuilder.build(snapshot);
             // return "STATE R1=ON";//FORCED RED        
         }
+        case CommandType::GetConfig:
+        {
+            if (_device == nullptr)
+            {
+                return "ERR";
+            }
+
+        const DeviceStateSnapshot snapshot =
+            _device->getStateSnapshot();
+
+        return _stateBuilder.buildConfig(snapshot);
+}
         case CommandType::SetLoadState:
         {
             if(_device==nullptr)

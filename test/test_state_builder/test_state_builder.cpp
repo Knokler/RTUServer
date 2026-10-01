@@ -33,7 +33,7 @@ void clearSnapshot(DeviceStateSnapshot&  snapShot)
     for(uint8_t channelNumber=1;channelNumber <=8;channelNumber++)
     {
         snapShot.loadOnByChannel[channelNumber] = false;
-        snapShot.loadOnByChannel[channelNumber] = false;
+        snapShot.normallyClosedByChannel[channelNumber] = false;
         
     } 
 }
@@ -86,6 +86,36 @@ void test_state_builder_report_1_on()
     TEST_ASSERT_EQUAL_STRING("STATE R1=ON",text);
 }
 
+void test_config_builder_report_8_channels()
+{
+    DeviceStateSnapshot snapshot;
+    clearSnapshot(snapshot);
+    snapshot.channelCount = 8;
+
+    for (uint8_t channelNumber = 1; channelNumber <= 8; channelNumber++)
+    {
+        snapshot.normallyClosedByChannel[channelNumber] =
+            (channelNumber % 2) == 1;
+    }
+
+    StateBuilder builder;
+    TEST_ASSERT_EQUAL_STRING(
+        "CONFIG R1=NC R2=NO R3=NC R4=NO R5=NC R6=NO R7=NC R8=NO",
+        builder.buildConfig(snapshot));
+}
+
+void test_builder_limits_channel_count_to_8()
+{
+    DeviceStateSnapshot snapshot;
+    clearSnapshot(snapshot);
+    snapshot.channelCount = 9;
+
+    StateBuilder builder;
+    TEST_ASSERT_EQUAL_STRING(
+        "STATE R1=OFF R2=OFF R3=OFF R4=OFF R5=OFF R6=OFF R7=OFF R8=OFF",
+        builder.build(snapshot));
+}
+
 void setup()
 {
     delay(2000);
@@ -93,6 +123,8 @@ void setup()
     RUN_TEST(test_state_builder_report_1_on);
     RUN_TEST(test_state_builder_report_1_off);
     RUN_TEST(test_state_builder_report_8_channel);
+    RUN_TEST(test_config_builder_report_8_channels);
+    RUN_TEST(test_builder_limits_channel_count_to_8);
     UNITY_END();
 }
 void loop()

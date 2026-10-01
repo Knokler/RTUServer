@@ -14,7 +14,8 @@ enum class CommandType: uint8_t
     SetLoadState = 2,
     SetAllOff = 3,
     SetMode = 4,
-    GetState = 5
+    GetState = 5,
+    GetConfig = 6
     
     
 };

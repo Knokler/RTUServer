@@ -209,6 +209,37 @@ void test_processor_get_state_reports_eight_channels()
         "STATE R1=ON R2=OFF R3=ON R4=OFF R5=ON R6=OFF R7=ON R8=OFF",
         processor.process(request)
     );
+
+}
+/**
+ * @brief Проверяет чтение типов подключения всех восьми каналов.
+ *
+ * GET CONFIG должен возвращать NC/NO из снимка устройства,
+ * не вызывая изменение режима или переключение нагрузки.
+ */
+void test_processor_get_config_reports_eight_channels()
+{
+    FakeCommandDevice device;
+    device.snapshot.channelCount = 8;
+
+    for (uint8_t channel = 1; channel <= 8; channel++)
+    {
+        device.snapshot.normallyClosedByChannel[channel] =
+            (channel % 2) != 0;
+    }
+
+    CommandProcessor processor(device);
+
+    CommandRequest request = {};
+    request.type = CommandType::GetConfig;
+
+    TEST_ASSERT_EQUAL_STRING(
+        "CONFIG R1=NC R2=NO R3=NC R4=NO R5=NC R6=NO R7=NC R8=NO",
+        processor.process(request)
+    );
+
+    TEST_ASSERT_FALSE(device.wasSetModeCalled);
+    TEST_ASSERT_FALSE(device.wasSetLoadStateCalled);
 }
 void setup()
 {
@@ -224,6 +255,8 @@ void setup()
     RUN_TEST(test_processor_get_state_reports_load_off);
     RUN_TEST(test_processor_get_state_refreches_response);
     RUN_TEST(test_processor_get_state_reports_eight_channels);
+    RUN_TEST(test_processor_get_config_reports_eight_channels);
+    
     
     UNITY_END();
 }

@@ -1,25 +1,25 @@
-#ifndef STATE_BILDER_H
-#define STATE_BILDER_H
-#include<Arduino.h>
-#include"CoreTypes.h"
-#include"CoreTypes.h"
+#ifndef STATE_BUILDER_H
+#define STATE_BUILDER_H
+
+#include <Arduino.h>
+#include "CoreTypes.h"
 
 /**
- * @brief Собирает текстовый ответ состояния устройства
- * 
- * Пример будущего ответа:
- * STATE R1=ON
- */
-/**
- * @brief Собирает текстовый ответ состояние устройства
- * 
- * пример будещего ответа
- * STATE R1=ON
+ * @brief Собирает текстовые ответы STATE и CONFIG.
  */
 class StateBuilder
 {
 public:
     StateBuilder();
+
+    /**
+    * @brief Формирует ответ CONFIG с типами подключения каналов.
+    * @param snapshot Снимок текущей конфигурации устройства.
+    * @return Строка во внутреннем буфере, действующая до следующего
+    *         вызова build() или buildConfig().
+    */
+    const char* buildConfig(const DeviceStateSnapshot& snapshot);
+
     /**
      * @brief Собирать строку состояния из готового снимка
      * 
@@ -29,7 +29,8 @@ public:
      */
     const char* build (const DeviceStateSnapshot& snapshot);
 private:
-    char _buffer[64];    
+    // Максимальный ответ: STATE и восемь значений Rn=OFF (61 символ).
+    char _buffer[64];
 };
 
 #endif

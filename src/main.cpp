@@ -97,7 +97,8 @@ void setup()
     {
         Serial.println(F("FAULT - DEFAULT MASK"));
     }
-
+    
+    //delay(5000);
     Network.begin();
     ResetMonitor::Enable();
 

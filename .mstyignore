@@ -1,0 +1,33 @@
+.pio/
+.vscode/
+.git/
+bin/
+obj/
+Debug/
+Release/
+
+*.exe
+*.dll
+*.bin
+*.elf
+*.map
+*.hex
+*.o
+*.obj
+# Package caches and desktop client artifacts
+.dotnet/
+.nuget/
+.vs/
+client/
+*.cs
+*.csproj
+*.sln
+*.slnx
+*.xaml
+*.nupkg
+
+# Generated documentation duplicates
+html/
+latex/
+docs/html/
+Doxyfile.bak
