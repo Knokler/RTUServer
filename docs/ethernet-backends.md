@@ -2,6 +2,10 @@
 
 Ветка первого этапа: `codex/ethernet-backends`.
 Исходное состояние с пользовательскими изменениями сохранено коммитом `3e2e758`.
+Реализация: `fd0be32`.
+
+[Прогресс проекта и ближайшие шаги](Architecture/09_implementation_plan/05_project_progress.md) ·
+[Статус проверок](Architecture/08_tests/TDD_STATUS.MD)
 
 ## Выбор при сборке
 
