@@ -7,16 +7,17 @@
 
 // Verify pin selection during compilation, without driving actual relay pins.
 #if POWER_BOARD_PROFILE == POWER_BOARD_UNO_RELAY4
+static_assert(!BoardProfile::RelayActiveLow, "Uno/Mega relay shield is active HIGH");
 static_assert(BoardProfile::RelayCount == 4, "Uno must expose four relays");
 static_assert(BoardProfile::relayPin(1) == 7 && BoardProfile::relayPin(2) == 6 &&
               BoardProfile::relayPin(3) == 5 && BoardProfile::relayPin(4) == 4,
               "Uno relay mapping must be D7,D6,D5,D4");
 #else
+static_assert(BoardProfile::RelayActiveLow, "Nano module remains active LOW");
 static_assert(BoardProfile::RelayCount == 8, "Nano must retain eight relays");
 static_assert(BoardProfile::relayPin(1) == 2 && BoardProfile::relayPin(8) == 9,
               "Nano relay mapping must remain D2-D9");
 #endif
-static_assert(BoardProfile::RelayActiveLow, "Existing modules are active LOW");
 static_assert(BoardProfile::ChannelCount == 8, "Wire protocol must keep eight channels");
 static_assert(BoardProfile::EthernetCsPin == 10, "Ethernet CS must be D10");
 static_assert(BoardProfile::relayPin(0) == BoardProfile::InvalidPin &&
