@@ -19,7 +19,7 @@ private:
     PubSubClient _mqtt;
     CommandHandler _handler;
     unsigned long _lastAttempt, _lastStateCheck;
-    bool _attempted, _stateDirty;
+    bool _attempted, _stateDirty, _wasConnected;
     char _lastState[MqttConfig::TextCapacity];
     static MqttTransport* _instance;
     static void callback(char* topic, byte* payload, unsigned int length);

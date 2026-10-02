@@ -4,6 +4,15 @@
 #include <Arduino.h>
 #include <EthernetBackend.h>
 
+// Shared startup timing for all boards/backends, matching the working Mega build.
+// Override with 0 only for controlled startup comparisons.
+#ifndef POWER_ETH_STARTUP_DELAY_MS
+#define POWER_ETH_STARTUP_DELAY_MS 1500
+#endif
+#if POWER_ETH_STARTUP_DELAY_MS < 0 || POWER_ETH_STARTUP_DELAY_MS > 5000
+#error POWER_ETH_STARTUP_DELAY_MS must be between 0 and 5000
+#endif
+
 class NetworkServer
 {
 public:

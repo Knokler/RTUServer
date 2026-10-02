@@ -1,3 +1,4 @@
+#include <SerialDiagnostics.h>
 #include <Arduino.h>
 #include <stdio.h>
 
@@ -38,6 +39,37 @@ namespace
         BoardProfile::EthernetCsPin,
         MacAddress
     );
+
+#if POWER_STATUS_LOG_ENABLED
+    // Retry whole lines on later loop iterations instead of waiting for UART space.
+    void printNetworkDetails()
+    {
+        static uint8_t stage = 0;
+        char line[48];
+        if (stage == 0) {
+#if ETHERNET_BACKEND == NET_ETH_W5100 || ETHERNET_BACKEND == NET_ETH_W5500
+            byte actualMac[6];
+            Ethernet.MACAddress(actualMac);
+            snprintf_P(line, sizeof(line), PSTR("MAC HW: %02X:%02X:%02X:%02X:%02X:%02X"),
+                static_cast<unsigned>(actualMac[0]), static_cast<unsigned>(actualMac[1]),
+                static_cast<unsigned>(actualMac[2]), static_cast<unsigned>(actualMac[3]),
+                static_cast<unsigned>(actualMac[4]), static_cast<unsigned>(actualMac[5]));
+            if (!StatusDiagnostics::writeLine(line)) return;
+#endif
+            ++stage;
+            return;
+        }
+#if POWER_MQTT_ENABLED
+        if (stage == 1) {
+            snprintf_P(line, sizeof(line), PSTR("BROKER: %u.%u.%u.%u:%u"),
+                static_cast<unsigned>(MqttConfig::BrokerIp[0]), static_cast<unsigned>(MqttConfig::BrokerIp[1]),
+                static_cast<unsigned>(MqttConfig::BrokerIp[2]), static_cast<unsigned>(MqttConfig::BrokerIp[3]),
+                static_cast<unsigned>(MqttConfig::BrokerPort));
+            if (StatusDiagnostics::writeLine(line)) ++stage;
+        }
+#endif
+    }
+#endif
 }
 
 /**
@@ -81,13 +113,27 @@ void setup()
 {
     ResetMonitor::Prepare();
     Hardware.begin();
+    StatusDiagnostics::begin();
 
-    Serial.begin(9600);
-    Serial.print(F("NETPOWER RTU - "));
-    Serial.print(BoardProfile::ChannelCount);
-    Serial.println(F(" CHANNELS"));
-    Serial.print(F("PHYSICAL RELAYS: "));
-    Serial.println(BoardProfile::RelayCount);
+    POWER_LOG(DiagnosticSerial.begin(9600));
+#if POWER_STATUS_LOG_ENABLED
+#if POWER_MQTT_ENABLED
+    StatusDiagnostics::writeLine_P(PSTR("DEVICE: " MQTT_DEVICE_ID));
+#endif
+    {
+        char line[32];
+        snprintf_P(line, sizeof(line), PSTR("MAC CFG: %02X:%02X:%02X:%02X:%02X:%02X"),
+            static_cast<unsigned>(MacAddress[0]), static_cast<unsigned>(MacAddress[1]),
+            static_cast<unsigned>(MacAddress[2]), static_cast<unsigned>(MacAddress[3]),
+            static_cast<unsigned>(MacAddress[4]), static_cast<unsigned>(MacAddress[5]));
+        StatusDiagnostics::writeLine(line);
+    }
+#endif
+    POWER_LOG(DiagnosticSerial.print(F("NETPOWER RTU - ")));
+    POWER_LOG(DiagnosticSerial.print(BoardProfile::ChannelCount));
+    POWER_LOG(DiagnosticSerial.println(F(" CHANNELS")));
+    POWER_LOG(DiagnosticSerial.print(F("PHYSICAL RELAYS: ")));
+    POWER_LOG(DiagnosticSerial.println(BoardProfile::RelayCount));
 
     const ChannelConfigSnapshot config = Storage.load();
 
@@ -103,28 +149,40 @@ void setup()
     static CommandProcessor processor(controller);
     Processor = &processor;
 
-    Serial.print(F("CONFIG MASK: 0x"));
-    Serial.println(config.connectionMask, HEX);
+    POWER_LOG(DiagnosticSerial.print(F("CONFIG MASK: 0x")));
+    POWER_LOG(DiagnosticSerial.println(config.connectionMask, HEX));
 
-    Serial.print(F("EEPROM: "));
+    POWER_LOG(DiagnosticSerial.print(F("EEPROM: ")));
     if (config.memoryStatus == MemoryStatus::Ok)
     {
-        Serial.println(F("OK"));
+        POWER_LOG(DiagnosticSerial.println(F("OK")));
     }
     else
     {
-        Serial.println(F("FAULT - DEFAULT MASK"));
+        POWER_LOG(DiagnosticSerial.println(F("FAULT - DEFAULT MASK")));
     }
     
-    //delay(5000);
     Network.begin();
+#if POWER_STATUS_LOG_ENABLED
+    {
+        const IPAddress ip = Network.getLocalIp();
+        char line[40];
+        snprintf_P(line, sizeof(line), PSTR("IP: %u.%u.%u.%u TCP: %u"),
+            static_cast<unsigned>(ip[0]), static_cast<unsigned>(ip[1]),
+            static_cast<unsigned>(ip[2]), static_cast<unsigned>(ip[3]),
+            static_cast<unsigned>(TcpPort));
+        StatusDiagnostics::writeLine(line);
+    }
+#endif
     ResetMonitor::Enable();
 #if POWER_MQTT_ENABLED
     Mqtt.begin(executeCommand);
-    Serial.println(F("MQTT ENABLED"));
+    POWER_LOG(DiagnosticSerial.println(F("MQTT ENABLED")));
+#elif POWER_STATUS_LOG_ENABLED
+    StatusDiagnostics::writeLine_P(PSTR("MQTT DISABLED"));
 #endif
 
-    Serial.println(F("READY"));
+    POWER_LOG(DiagnosticSerial.println(F("READY")));
 }
 
 /** @brief Обслуживает сеть и watchdog. */
@@ -136,5 +194,8 @@ void loop()
 #if POWER_MQTT_ENABLED
     Mqtt.poll();
     ResetMonitor::Kick();
+#endif
+#if POWER_STATUS_LOG_ENABLED
+    printNetworkDetails();
 #endif
 }

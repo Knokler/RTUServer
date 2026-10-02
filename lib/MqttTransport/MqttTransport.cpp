@@ -1,3 +1,4 @@
+#include <SerialDiagnostics.h>
 #include "MqttTransport.h"
 #if POWER_MQTT_ENABLED
 #include <string.h>
@@ -25,7 +26,7 @@ bool copyCommand(const byte* payload, unsigned int length, char* command) {
 
 MqttTransport::MqttTransport()
     : _mqtt(_socket), _handler(nullptr), _lastAttempt(0), _lastStateCheck(0),
-      _attempted(false), _stateDirty(true) {
+      _attempted(false), _stateDirty(true), _wasConnected(false) {
     _lastState[0] = '\0';
 }
 
@@ -42,32 +43,56 @@ void MqttTransport::begin(CommandHandler handler) {
 
 bool MqttTransport::connect() {
     if (!_mqtt.connect(MqttConfig::ClientId, MqttConfig::AvailabilityTopic, 1, true, "offline")) {
-        Serial.print(F("MQTT CONNECT FAILED: "));
-        Serial.println(_mqtt.state());
+#if POWER_STATUS_LOG_ENABLED
+        char line[28];
+        snprintf_P(line, sizeof(line), PSTR("MQTT CONNECT FAILED: %d"), _mqtt.state());
+        StatusDiagnostics::writeLine(line);
+#endif
+        POWER_LOG(DiagnosticSerial.print(F("MQTT CONNECT FAILED: ")));
+        POWER_LOG(DiagnosticSerial.println(_mqtt.state()));
         return false;
     }
     if (!_mqtt.subscribe(MqttConfig::CommandTopic) ||
         !_mqtt.publish(MqttConfig::AvailabilityTopic, "online", true)) {
         // No graceful DISCONNECT: let the broker deliver the registered offline will.
         _socket.stop();
+#if POWER_STATUS_LOG_ENABLED
+        StatusDiagnostics::writeLine_P(PSTR("MQTT SUBSCRIBE/PUBLISH FAIL"));
+#endif
         return false;
     }
     _lastState[0] = '\0'; // Always refresh retained state after reconnect.
     _stateDirty = true;
-    Serial.println(F("MQTT CONNECTED"));
+    _wasConnected = true;
+#if POWER_STATUS_LOG_ENABLED
+    StatusDiagnostics::writeLine_P(PSTR("MQTT CONNECTED"));
+#endif
+    POWER_LOG(DiagnosticSerial.println(F("MQTT CONNECTED")));
     return true;
 }
 
 void MqttTransport::poll() {
     if (!_handler) return;
     if (!_mqtt.connected()) {
+        if (_wasConnected) {
+#if POWER_STATUS_LOG_ENABLED
+            StatusDiagnostics::writeLine_P(PSTR("MQTT DISCONNECTED"));
+#endif
+            _wasConnected = false;
+        }
         if (_attempted && millis() - _lastAttempt < MqttConfig::RetryIntervalMs) return;
         _attempted = true;
         const bool ready = connect();
         _lastAttempt = millis(); // Retry interval starts after the bounded connection attempt.
         if (!ready) return;
     }
-    if (!_mqtt.loop()) return;
+    if (!_mqtt.loop()) {
+#if POWER_STATUS_LOG_ENABLED
+        StatusDiagnostics::writeLine_P(PSTR("MQTT DISCONNECTED"));
+#endif
+        _wasConnected = false;
+        return;
+    }
     if (_stateDirty || millis() - _lastStateCheck >= MqttConfig::StateIntervalMs) {
         publishState();
     }

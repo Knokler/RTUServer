@@ -1,3 +1,4 @@
+#include <SerialDiagnostics.h>
 #include "NetworkServer.h"
 
 #include <ResetMonitor.h>
@@ -25,8 +26,8 @@ NetworkServer::NetworkServer(
 void NetworkServer::begin()
 {
     clearBuffers();
-    Serial.print(F("ETH INIT CS D"));
-    Serial.println(_ethernetCsPin);
+    POWER_LOG(DiagnosticSerial.print(F("ETH INIT CS D")));
+    POWER_LOG(DiagnosticSerial.println(_ethernetCsPin));
     Ethernet.init(_ethernetCsPin);
     waitForDhcpAddress();
     printNetworkInfo();
@@ -49,11 +50,11 @@ void NetworkServer::begin()
         IPAddress(255, 255, 255, 0)    // Маска
     );
 
-    Serial.println(F("NETWORK MODE: STATIC"));
-    Serial.print(F("LOCAL IP: "));
-    Serial.println(Ethernet.localIP());
-    Serial.print(F("TCP PORT: "));
-    Serial.println(_port);
+    POWER_LOG(DiagnosticSerial.println(F("NETWORK MODE: STATIC")));
+    POWER_LOG(DiagnosticSerial.print(F("LOCAL IP: ")));
+    POWER_LOG(DiagnosticSerial.println(Ethernet.localIP()));
+    POWER_LOG(DiagnosticSerial.print(F("TCP PORT: ")));
+    POWER_LOG(DiagnosticSerial.println(_port));
 
     startTcpServer();
 }   
@@ -62,8 +63,13 @@ void NetworkServer::begin()
 {
     clearBuffers();
 
-    Serial.print(F("ETH INIT CS D"));
-    Serial.println(_ethernetCsPin);
+#if POWER_ETH_STARTUP_DELAY_MS > 0
+    // One finite pause before the first Ethernet initialization, never in poll().
+    delay(POWER_ETH_STARTUP_DELAY_MS);
+#endif
+
+    POWER_LOG(DiagnosticSerial.print(F("ETH INIT CS D")));
+    POWER_LOG(DiagnosticSerial.println(_ethernetCsPin));
 
     Ethernet.init(_ethernetCsPin);
 
@@ -210,15 +216,15 @@ void NetworkServer::handleOneClient(
     EthernetClient client,
     CommandHandler commandHandler)
 {
-    Serial.println(F("CLIENT CONNECTED"));
+    POWER_LOG(DiagnosticSerial.println(F("CLIENT CONNECTED")));
 
     bool commandReceived =
         readOneCommand(client);
 
     if (commandReceived)
     {
-        Serial.print(F("COMMAND: "));
-        Serial.println(_commandBuffer);
+        POWER_LOG(DiagnosticSerial.print(F("COMMAND: ")));
+        POWER_LOG(DiagnosticSerial.println(_commandBuffer));
 
         if (commandHandler != NULL)
         {
@@ -239,19 +245,19 @@ void NetworkServer::handleOneClient(
 
         client.println(_responseBuffer);
 
-        Serial.print(F("RESPONSE: "));
-        Serial.println(_responseBuffer);
+        POWER_LOG(DiagnosticSerial.print(F("RESPONSE: ")));
+        POWER_LOG(DiagnosticSerial.println(_responseBuffer));
 
         delay(30);
     }
     else
     {
-        Serial.println(F("NO COMMAND RECEIVED"));
+        POWER_LOG(DiagnosticSerial.println(F("NO COMMAND RECEIVED")));
     }
 
     client.stop();
 
-    Serial.println(F("CLIENT DISCONNECTED"));
+    POWER_LOG(DiagnosticSerial.println(F("CLIENT DISCONNECTED")));
 
    }
 
@@ -276,7 +282,7 @@ void NetworkServer::handleOneClient(
     _isDhcpMode =
         false;
 
-    Serial.println(F("DHCP WAIT START"));
+    POWER_LOG(DiagnosticSerial.println(F("DHCP WAIT START")));
 
     while (!_isDhcpMode)
     {
@@ -285,33 +291,33 @@ void NetworkServer::handleOneClient(
             _isDhcpMode =
                 true;
 
-            Serial.println(F("DHCP OK"));
+            POWER_LOG(DiagnosticSerial.println(F("DHCP OK")));
 
             return;
         }
 
-        Serial.println(F("DHCP FAILED"));
-        Serial.println(F("DHCP RETRY AFTER DELAY"));
+        POWER_LOG(DiagnosticSerial.println(F("DHCP FAILED")));
+        POWER_LOG(DiagnosticSerial.println(F("DHCP RETRY AFTER DELAY")));
 
         waitBeforeNextDhcpTry();
     }
 }
     void NetworkServer::printNetworkInfo()
     {
-        Serial.print(F("NETWORK MODE: "));
-        Serial.println(getNetworkModeText());
-        Serial.print(F("LOCAL IP: "));
-        Serial.print(Ethernet.localIP());
-        Serial.print(F("TCP PORT: "));
-        Serial.println(_port);
-        Serial.print(F("DHCP ATTEMPT: "));
-        Serial.print(_dhcpAttemptCounter);
+        POWER_LOG(DiagnosticSerial.print(F("NETWORK MODE: ")));
+        POWER_LOG(DiagnosticSerial.println(getNetworkModeText()));
+        POWER_LOG(DiagnosticSerial.print(F("LOCAL IP: ")));
+        POWER_LOG(DiagnosticSerial.print(Ethernet.localIP()));
+        POWER_LOG(DiagnosticSerial.print(F("TCP PORT: ")));
+        POWER_LOG(DiagnosticSerial.println(_port));
+        POWER_LOG(DiagnosticSerial.print(F("DHCP ATTEMPT: ")));
+        POWER_LOG(DiagnosticSerial.print(_dhcpAttemptCounter));
     }
     void NetworkServer::startTcpServer()
     {
         _server.begin();
         delay(1000);
-        Serial.println(F("SERVER READY"));
+        POWER_LOG(DiagnosticSerial.println(F("SERVER READY")));
     }
     
     bool NetworkServer::tryGetDhcpAddress()
@@ -319,31 +325,31 @@ void NetworkServer::handleOneClient(
         ResetMonitor::Kick();
         _dhcpAttemptCounter++;
 
-        Serial.print(F("DHCP TRY #"));
-        Serial.println(_dhcpAttemptCounter);
+        POWER_LOG(DiagnosticSerial.print(F("DHCP TRY #")));
+        POWER_LOG(DiagnosticSerial.println(_dhcpAttemptCounter));
 
         const int dhcpResult = Ethernet.begin(_macAddress);
 
-        Serial.print(F("DHCP RESULT: "));
-        Serial.println(dhcpResult);
+        POWER_LOG(DiagnosticSerial.print(F("DHCP RESULT: ")));
+        POWER_LOG(DiagnosticSerial.println(dhcpResult));
 
-        Serial.print(F("ETH HARDWARE: "));
-        Serial.println(
+        POWER_LOG(DiagnosticSerial.print(F("ETH HARDWARE: ")));
+        POWER_LOG(DiagnosticSerial.println(
         EthernetBackend::matchesHardware(Ethernet.hardwareStatus())
             ? F("FOUND") : F("NOT FOUND")
-    );
+    ));
 
-    Serial.print(F("ETH LINK: "));
+    POWER_LOG(DiagnosticSerial.print(F("ETH LINK: ")));
     switch (Ethernet.linkStatus())
     {
         case LinkON:
-            Serial.println(F("ON"));
+            POWER_LOG(DiagnosticSerial.println(F("ON")));
             break;
         case LinkOFF:
-            Serial.println(F("OFF"));
+            POWER_LOG(DiagnosticSerial.println(F("OFF")));
             break;
         default:
-            Serial.println(F("UNKNOWN"));
+            POWER_LOG(DiagnosticSerial.println(F("UNKNOWN")));
             break;
     }
 

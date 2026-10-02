@@ -7,13 +7,13 @@ $compiler = Join-Path $Toolchain 'avr-g++.exe'
 $debugger = Join-Path $Toolchain 'avr-gdb.exe'
 $includes = @('tools/mqtt-tests/fakes', 'lib/MqttTransport', 'lib/MqttConfig',
     'lib/CommandParser', 'lib/CommandProcessor', 'lib/CoreTypes', 'lib/StateBuilder',
-    'lib/DeviceController', 'lib/RelayChannel', 'lib/ConfigStorage')
+    'lib/DeviceController', 'lib/RelayChannel', 'lib/ConfigStorage', 'lib/SerialDiagnostics')
 $sources = @('tools/mqtt-tests/main.cpp', 'lib/MqttTransport/MqttTransport.cpp',
     'lib/CommandParser/CommandParser.cpp', 'lib/CommandProcessor/CommandProcessor.cpp',
     'lib/StateBuilder/StateBuilder.cpp', 'lib/DeviceController/DeviceController.cpp',
     'lib/RelayChannel/RelayChannel.cpp', 'lib/ConfigStorage/ConfigStorage.cpp')
 $elf = Join-Path $output 'mqtt-tests.elf'
-$arguments = @('-std=gnu++11', '-g', '-Os', '-mmcu=atmega328p', '-DPOWER_MQTT_ENABLED=1')
+$arguments = @('-std=gnu++11', '-g', '-Os', '-mmcu=atmega328p', '-DPOWER_MQTT_ENABLED=1', '-DPOWER_STATUS_LOG_ENABLED=0')
 foreach ($path in $includes) { $arguments += '-I' + (Join-Path $project $path) }
 foreach ($path in $sources) { $arguments += Join-Path $project $path }
 $arguments += @('-o', $elf)
