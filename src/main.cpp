@@ -12,6 +12,14 @@
 #include "CommandProcessor.h"
 #include <BoardProfile.h>
 #include <MqttConfig.h>
+#include <AdcConfig.h>
+#if POWER_ADC_CHANNELS > 0
+#include <AdcWindow.h>
+#if !POWER_MQTT_ENABLED
+#error ADC telemetry requires MQTT
+#endif
+static_assert(POWER_ADC_CHANNELS <= NUM_ANALOG_INPUTS, "Too many ADC channels for this board");
+#endif
 #if POWER_MQTT_ENABLED
 #include <MqttTransport.h>
 #endif
@@ -32,6 +40,34 @@ namespace
     CommandProcessor* Processor = nullptr;
 #if POWER_MQTT_ENABLED
     MqttTransport Mqtt;
+#endif
+#if POWER_ADC_CHANNELS > 0
+    AdcWindow Adc[POWER_ADC_CHANNELS];
+    unsigned long AdcLastSample = 0, AdcLastPublish = 0;
+
+    void pollAdc() {
+        const unsigned long now = millis();
+        if (now - AdcLastSample >= POWER_ADC_SAMPLE_MS) {
+            AdcLastSample = now;
+            for (uint8_t channel = 0; channel < POWER_ADC_CHANNELS; ++channel) {
+                // Discard the first conversion after selecting a multiplexed input.
+                analogRead(A0 + channel);
+                Adc[channel].add(analogRead(A0 + channel));
+            }
+        }
+        if (now - AdcLastPublish < POWER_ADC_PUBLISH_MS) return;
+        AdcLastPublish = now;
+        for (uint8_t channel = 0; channel < POWER_ADC_CHANNELS; ++channel) {
+            if (!Adc[channel].count()) continue;
+            Mqtt.publishAdc(channel, Adc[channel].raw());
+#if POWER_ADC_STATS
+            Mqtt.publishAdc(channel, Adc[channel].minimum(), MqttTransport::AdcMetric::Min);
+            Mqtt.publishAdc(channel, Adc[channel].maximum(), MqttTransport::AdcMetric::Max);
+            Mqtt.publishAdc(channel, Adc[channel].average(), MqttTransport::AdcMetric::Average);
+#endif
+            Adc[channel].clear(); // No queue of old measurements during network loss.
+        }
+    }
 #endif
 
     NetworkServer Network(
@@ -113,6 +149,17 @@ void setup()
 {
     ResetMonitor::Prepare();
     Hardware.begin();
+#if POWER_ADC_CHANNELS > 0
+    analogReference(DEFAULT);
+    for (uint8_t channel = 0; channel < POWER_ADC_CHANNELS; ++channel) {
+        // A6/A7 on Nano are analog-only: do not pass them to digital pin APIs.
+#if defined(__AVR_ATmega328P__)
+        if (channel >= 6) continue;
+#endif
+        pinMode(A0 + channel, INPUT);
+        digitalWrite(A0 + channel, LOW);
+    }
+#endif
     StatusDiagnostics::begin();
 
     POWER_LOG(DiagnosticSerial.begin(9600));
@@ -175,6 +222,9 @@ void setup()
     }
 #endif
     ResetMonitor::Enable();
+#if POWER_ADC_CHANNELS > 0
+    AdcLastSample = AdcLastPublish = millis();
+#endif
 #if POWER_MQTT_ENABLED
     Mqtt.begin(executeCommand);
     POWER_LOG(DiagnosticSerial.println(F("MQTT ENABLED")));
@@ -189,6 +239,9 @@ void setup()
 void loop()
 {
     ResetMonitor::Kick();
+#if POWER_ADC_CHANNELS > 0
+    pollAdc();
+#endif
     Network.poll(executeCommand);
     ResetMonitor::Kick();
 #if POWER_MQTT_ENABLED

@@ -13,7 +13,9 @@ $sources = @('tools/mqtt-tests/main.cpp', 'lib/MqttTransport/MqttTransport.cpp',
     'lib/StateBuilder/StateBuilder.cpp', 'lib/DeviceController/DeviceController.cpp',
     'lib/RelayChannel/RelayChannel.cpp', 'lib/ConfigStorage/ConfigStorage.cpp')
 $elf = Join-Path $output 'mqtt-tests.elf'
-$arguments = @('-std=gnu++11', '-g', '-Os', '-mmcu=atmega328p', '-DPOWER_MQTT_ENABLED=1', '-DPOWER_STATUS_LOG_ENABLED=0')
+# The fake broker keeps publications/strings in SRAM: run the expanded suite on
+# the 8 KB AVR target. Production Uno/Nano memory is checked by PlatformIO builds.
+$arguments = @('-std=gnu++11', '-g', '-Os', '-mmcu=atmega2560', '-DPOWER_MQTT_ENABLED=1', '-DPOWER_STATUS_LOG_ENABLED=0')
 foreach ($path in $includes) { $arguments += '-I' + (Join-Path $project $path) }
 foreach ($path in $sources) { $arguments += Join-Path $project $path }
 $arguments += @('-o', $elf)
@@ -33,10 +35,11 @@ load
 break __do_clear_bss
 run
 restore data.bin binary DATA_LOAD_ADDRESS
+disable 1
 break tests_done
 continue
 printf "MQTT assertions: %u, failures: %u, first failure line: %u\n", testsRun, failures, firstFailureLine
-if failures != 0
+if failures != 0 || testsRun != 57
   quit 1
 end
 quit 0

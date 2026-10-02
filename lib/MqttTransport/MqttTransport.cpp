@@ -100,6 +100,27 @@ void MqttTransport::poll() {
 
 void MqttTransport::markStateDirty() { _stateDirty = true; }
 
+bool MqttTransport::publishAdc(uint8_t channel, uint16_t value, AdcMetric metric) {
+    if (channel > 7 || value > 1023 || !_mqtt.connected()) return false;
+    const char* suffix;
+    switch (metric) {
+        case AdcMetric::Raw: suffix = ""; break;
+        case AdcMetric::Min: suffix = "/min"; break;
+        case AdcMetric::Max: suffix = "/max"; break;
+        case AdcMetric::Average: suffix = "/avg"; break;
+        default: return false;
+    }
+    char topic[56];
+    char payload[5];
+    snprintf(topic, sizeof(topic), "powerswitch/%s/adc/A%u%s", MQTT_DEVICE_ID,
+             static_cast<unsigned>(channel), suffix);
+    snprintf(payload, sizeof(payload), "%u", value);
+    // Measurements are live data; never leave a stale retained value at the broker.
+    if (_mqtt.publish(topic, payload, false)) return true;
+    _socket.stop();
+    return false;
+}
+
 void MqttTransport::callback(char* topic, byte* payload, unsigned int length) {
     if (_instance) _instance->receive(topic, payload, length);
 }

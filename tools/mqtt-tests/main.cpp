@@ -118,9 +118,40 @@ void test_millis_wrap() {
     testMillis += 9999UL; transport.poll(); CHECK(mqtt.connects == 1);
     testMillis += 1; transport.poll(); CHECK(mqtt.connects == 2);
 }
+void test_adc_publication() {
+    MqttTransport transport;
+    CHECK(!transport.publishAdc(0, 205)); // Offline: no stale data queued.
+    setupSession(transport);
+    auto& mqtt = *PubSubClient::instance;
+    mqtt.count = 0;
+    CHECK(transport.publishAdc(0, 205));
+    CHECK(strcmp(mqtt.sent[0].topic, "powerswitch/rtu01/adc/A0") == 0);
+    CHECK(strcmp(mqtt.sent[0].payload, "205") == 0 && !mqtt.sent[0].retained);
+    mqtt.count = 0;
+    CHECK(transport.publishAdc(7, 1023, MqttTransport::AdcMetric::Max));
+    CHECK(strcmp(mqtt.sent[0].topic, "powerswitch/rtu01/adc/A7/max") == 0);
+    CHECK(strcmp(mqtt.sent[0].payload, "1023") == 0);
+    mqtt.count = 0;
+    CHECK(transport.publishAdc(1, 0, MqttTransport::AdcMetric::Min));
+    CHECK(strcmp(mqtt.sent[0].topic, "powerswitch/rtu01/adc/A1/min") == 0);
+    CHECK(transport.publishAdc(1, 123, MqttTransport::AdcMetric::Average));
+    CHECK(strcmp(mqtt.sent[1].topic, "powerswitch/rtu01/adc/A1/avg") == 0);
+    mqtt.count = 0;
+    CHECK(!transport.publishAdc(8, 100));
+    CHECK(!transport.publishAdc(0, 1024));
+    CHECK(!transport.publishAdc(0, 100, static_cast<MqttTransport::AdcMetric>(99)));
+    CHECK(mqtt.count == 0);
+    mqtt.publishOk = false;
+    CHECK(!transport.publishAdc(0, 100) && !mqtt.connected());
+    mqtt.publishOk = true; testMillis = 10000; transport.poll();
+    CHECK(mqtt.connected());
+    mqtt.count = 0;
+    CHECK(transport.publishAdc(0, 101) && strcmp(mqtt.sent[0].payload, "101") == 0);
+}
 __attribute__((noinline)) void tests_done() { asm volatile("nop"); }
 int main() {
     test_session_and_state(); test_invalid_payloads(); test_retry_and_reconnect(); test_millis_wrap();
+    test_adc_publication();
     tests_done();
     for (;;) {}
 }

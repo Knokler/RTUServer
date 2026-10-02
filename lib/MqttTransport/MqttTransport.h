@@ -12,6 +12,8 @@ public:
     void begin(CommandHandler handler);
     void poll();
     void markStateDirty();
+    enum class AdcMetric : uint8_t { Raw, Min, Max, Average };
+    bool publishAdc(uint8_t channel, uint16_t value, AdcMetric metric = AdcMetric::Raw);
     MqttTransport(const MqttTransport&) = delete;
     MqttTransport& operator=(const MqttTransport&) = delete;
 private:
