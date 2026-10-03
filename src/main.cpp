@@ -14,7 +14,9 @@
 #include <MqttConfig.h>
 #include <AdcConfig.h>
 #if POWER_ADC_CHANNELS > 0
+#if POWER_ADC_STATS
 #include <AdcWindow.h>
+#endif
 #if !POWER_MQTT_ENABLED
 #error ADC telemetry requires MQTT
 #endif
@@ -42,11 +44,15 @@ namespace
     MqttTransport Mqtt;
 #endif
 #if POWER_ADC_CHANNELS > 0
+#if POWER_ADC_STATS
     AdcWindow Adc[POWER_ADC_CHANNELS];
-    unsigned long AdcLastSample = 0, AdcLastPublish = 0;
+    unsigned long AdcLastSample = 0;
+#endif
+    unsigned long AdcLastPublish = 0;
 
     void pollAdc() {
         const unsigned long now = millis();
+#if POWER_ADC_STATS
         if (now - AdcLastSample >= POWER_ADC_SAMPLE_MS) {
             AdcLastSample = now;
             for (uint8_t channel = 0; channel < POWER_ADC_CHANNELS; ++channel) {
@@ -55,17 +61,21 @@ namespace
                 Adc[channel].add(analogRead(A0 + channel));
             }
         }
+#endif
         if (now - AdcLastPublish < POWER_ADC_PUBLISH_MS) return;
         AdcLastPublish = now;
         for (uint8_t channel = 0; channel < POWER_ADC_CHANNELS; ++channel) {
+#if POWER_ADC_STATS
             if (!Adc[channel].count()) continue;
             Mqtt.publishAdc(channel, Adc[channel].raw());
-#if POWER_ADC_STATS
             Mqtt.publishAdc(channel, Adc[channel].minimum(), MqttTransport::AdcMetric::Min);
             Mqtt.publishAdc(channel, Adc[channel].maximum(), MqttTransport::AdcMetric::Max);
             Mqtt.publishAdc(channel, Adc[channel].average(), MqttTransport::AdcMetric::Average);
-#endif
             Adc[channel].clear(); // No queue of old measurements during network loss.
+#else
+            analogRead(A0 + channel); // Discard conversion after channel selection.
+            Mqtt.publishAdc(channel, analogRead(A0 + channel));
+#endif
         }
     }
 #endif
@@ -223,7 +233,10 @@ void setup()
 #endif
     ResetMonitor::Enable();
 #if POWER_ADC_CHANNELS > 0
-    AdcLastSample = AdcLastPublish = millis();
+    AdcLastPublish = millis();
+#if POWER_ADC_STATS
+    AdcLastSample = AdcLastPublish;
+#endif
 #endif
 #if POWER_MQTT_ENABLED
     Mqtt.begin(executeCommand);

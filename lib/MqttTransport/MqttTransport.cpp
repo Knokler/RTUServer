@@ -2,6 +2,7 @@
 #include "MqttTransport.h"
 #if POWER_MQTT_ENABLED
 #include <string.h>
+#include <avr/pgmspace.h>
 
 static_assert(MQTT_MAX_PACKET_SIZE >= 128, "MQTT packet buffer must fit topics, will and commands");
 MqttTransport* MqttTransport::_instance = nullptr;
@@ -112,9 +113,9 @@ bool MqttTransport::publishAdc(uint8_t channel, uint16_t value, AdcMetric metric
     }
     char topic[56];
     char payload[5];
-    snprintf(topic, sizeof(topic), "powerswitch/%s/adc/A%u%s", MQTT_DEVICE_ID,
+    snprintf_P(topic, sizeof(topic), PSTR("powerswitch/%s/adc/A%u%s"), MQTT_DEVICE_ID,
              static_cast<unsigned>(channel), suffix);
-    snprintf(payload, sizeof(payload), "%u", value);
+    snprintf_P(payload, sizeof(payload), PSTR("%u"), value);
     // Measurements are live data; never leave a stale retained value at the broker.
     if (_mqtt.publish(topic, payload, false)) return true;
     _socket.stop();
