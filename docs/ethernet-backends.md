@@ -7,6 +7,8 @@
 [Прогресс проекта и ближайшие шаги](Architecture/09_implementation_plan/05_project_progress.md) ·
 [Статус проверок](Architecture/08_tests/TDD_STATUS.MD)
 
+[Blue Pill STM32F103C8T6 + W5500 на Arduino framework](bluepill-arduino.md)
+
 ## Выбор при сборке
 
 Синхронизация 2026-10-02: все существующие профили Nano/Uno/Mega используют

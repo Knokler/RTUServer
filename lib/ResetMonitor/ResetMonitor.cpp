@@ -1,6 +1,10 @@
 #include "ResetMonitor.h"
 
+#if defined(ARDUINO_ARCH_STM32)
+#include <IWatchdog.h>
+#else
 #include <avr/wdt.h>
+#endif
 #include <EEPROM.h>
 
 namespace
@@ -22,6 +26,9 @@ namespace ResetMonitor
 {
     void Prepare()
     {
+#if defined(ARDUINO_ARCH_STM32)
+        wasWatchdogReset = IWatchdog.isReset(true);
+#else
         uint8_t resetFlags =
             MCUSR;
 
@@ -31,6 +38,7 @@ namespace ResetMonitor
 
         wasWatchdogReset =
             (resetFlags & _BV(WDRF)) != 0;
+#endif
 
         lastResetMarker =
             EEPROM.read(ResetMarkerAddress);
@@ -50,12 +58,20 @@ namespace ResetMonitor
 
     void Enable()
     {
+#if defined(ARDUINO_ARCH_STM32)
+        IWatchdog.begin(8000000); // STM32 API uses microseconds.
+#else
         wdt_enable(WDTO_8S);
+#endif
     }
 
     void Kick()
     {
+#if defined(ARDUINO_ARCH_STM32)
+        IWatchdog.reload();
+#else
         wdt_reset();
+#endif
     }
 
     uint8_t MarkTestWdt()

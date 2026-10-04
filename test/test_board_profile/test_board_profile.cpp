@@ -12,6 +12,10 @@ static_assert(BoardProfile::RelayCount == 4, "Uno must expose four relays");
 static_assert(BoardProfile::relayPin(1) == 7 && BoardProfile::relayPin(2) == 6 &&
               BoardProfile::relayPin(3) == 5 && BoardProfile::relayPin(4) == 4,
               "Uno relay mapping must be D7,D6,D5,D4");
+#elif POWER_BOARD_PROFILE == POWER_BOARD_BLUEPILL_RELAY4
+static_assert(!BoardProfile::RelayActiveLow, "Blue Pill relays are active HIGH");
+static_assert(BoardProfile::RelayCount == 4, "Blue Pill must expose four physical relays");
+static_assert(BoardProfile::EthernetCsPin == PA4, "Blue Pill Ethernet CS must be PA4");
 #else
 static_assert(BoardProfile::RelayActiveLow, "Nano module remains active LOW");
 static_assert(BoardProfile::RelayCount == 8, "Nano must retain eight relays");
@@ -19,7 +23,9 @@ static_assert(BoardProfile::relayPin(1) == 2 && BoardProfile::relayPin(8) == 9,
               "Nano relay mapping must remain D2-D9");
 #endif
 static_assert(BoardProfile::ChannelCount == 8, "Wire protocol must keep eight channels");
+#if POWER_BOARD_PROFILE != POWER_BOARD_BLUEPILL_RELAY4
 static_assert(BoardProfile::EthernetCsPin == 10, "Ethernet CS must be D10");
+#endif
 static_assert(BoardProfile::relayPin(0) == BoardProfile::InvalidPin &&
               BoardProfile::relayPin(BoardProfile::RelayCount + 1) == BoardProfile::InvalidPin,
               "Invalid channels must not map to a GPIO");
@@ -153,6 +159,35 @@ void test_uno_reserved_channels_keep_software_state()
 }
 #endif
 
+#if POWER_BOARD_PROFILE == POWER_BOARD_BLUEPILL_RELAY4
+void test_bluepill_pins_do_not_overlap()
+{
+    const uint8_t spi[] = { PA4, PA5, PA6, PA7 };
+    const uint8_t uartAndDebug[] = { PA9, PA10, PA13, PA14 };
+    for (uint8_t channel = 1; channel <= BoardProfile::RelayCount; ++channel) {
+        const uint8_t pin = BoardProfile::relayPin(channel);
+        TEST_ASSERT_NOT_EQUAL(BoardProfile::InvalidPin, pin);
+        for (uint8_t other = channel + 1; other <= BoardProfile::RelayCount; ++other)
+            TEST_ASSERT_NOT_EQUAL(pin, BoardProfile::relayPin(other));
+        for (uint8_t reserved : spi) TEST_ASSERT_NOT_EQUAL(reserved, pin);
+        for (uint8_t reserved : uartAndDebug) TEST_ASSERT_NOT_EQUAL(reserved, pin);
+        for (uint8_t adc = 0; adc < BoardProfile::AdcCount; ++adc)
+            TEST_ASSERT_NOT_EQUAL(pin, BoardProfile::adcPin(adc));
+    }
+    for (uint8_t adc = 0; adc < BoardProfile::AdcCount; ++adc) {
+        const uint8_t pin = BoardProfile::adcPin(adc);
+        TEST_ASSERT_NOT_EQUAL(BoardProfile::InvalidPin, pin);
+        for (uint8_t other = adc + 1; other < BoardProfile::AdcCount; ++other)
+            TEST_ASSERT_NOT_EQUAL(pin, BoardProfile::adcPin(other));
+        for (uint8_t reserved : spi) TEST_ASSERT_NOT_EQUAL(reserved, pin);
+        for (uint8_t reserved : uartAndDebug) TEST_ASSERT_NOT_EQUAL(reserved, pin);
+    }
+    TEST_ASSERT_EQUAL_UINT8(BoardProfile::InvalidPin, BoardProfile::relayPin(0));
+    TEST_ASSERT_EQUAL_UINT8(BoardProfile::InvalidPin, BoardProfile::relayPin(5));
+    TEST_ASSERT_EQUAL_UINT8(BoardProfile::InvalidPin, BoardProfile::adcPin(6));
+}
+#endif
+
 void setup()
 {
     delay(2000);
@@ -163,6 +198,9 @@ void setup()
     RUN_TEST(test_invalid_channels_are_rejected_before_bit_shift);
     RUN_TEST(test_four_channel_nc_no_semantics);
     RUN_TEST(test_default_controller_retains_eight_channels);
+#if POWER_BOARD_PROFILE == POWER_BOARD_BLUEPILL_RELAY4
+    RUN_TEST(test_bluepill_pins_do_not_overlap);
+#endif
 #if POWER_BOARD_PROFILE == POWER_BOARD_UNO_RELAY4
     RUN_TEST(test_uno_reserved_channels_keep_software_state);
 #endif

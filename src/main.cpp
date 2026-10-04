@@ -21,6 +21,9 @@
 #error ADC telemetry requires MQTT
 #endif
 static_assert(POWER_ADC_CHANNELS <= NUM_ANALOG_INPUTS, "Too many ADC channels for this board");
+#if defined(ARDUINO_ARCH_STM32)
+static_assert(POWER_ADC_CHANNELS <= BoardProfile::AdcCount, "ADC inputs overlap STM32 peripherals");
+#endif
 #endif
 #if POWER_MQTT_ENABLED
 #include <MqttTransport.h>
@@ -50,6 +53,14 @@ namespace
 #endif
     unsigned long AdcLastPublish = 0;
 
+    uint8_t adcPin(uint8_t channel) {
+#if defined(ARDUINO_ARCH_STM32)
+        return BoardProfile::adcPin(channel);
+#else
+        return A0 + channel;
+#endif
+    }
+
     void pollAdc() {
         const unsigned long now = millis();
 #if POWER_ADC_STATS
@@ -57,8 +68,8 @@ namespace
             AdcLastSample = now;
             for (uint8_t channel = 0; channel < POWER_ADC_CHANNELS; ++channel) {
                 // Discard the first conversion after selecting a multiplexed input.
-                analogRead(A0 + channel);
-                Adc[channel].add(analogRead(A0 + channel));
+                analogRead(adcPin(channel));
+                Adc[channel].add(analogRead(adcPin(channel)));
             }
         }
 #endif
@@ -73,8 +84,8 @@ namespace
             Mqtt.publishAdc(channel, Adc[channel].average(), MqttTransport::AdcMetric::Average);
             Adc[channel].clear(); // No queue of old measurements during network loss.
 #else
-            analogRead(A0 + channel); // Discard conversion after channel selection.
-            Mqtt.publishAdc(channel, analogRead(A0 + channel));
+            analogRead(adcPin(channel)); // Discard conversion after channel selection.
+            Mqtt.publishAdc(channel, analogRead(adcPin(channel)));
 #endif
         }
     }
@@ -160,14 +171,18 @@ void setup()
     ResetMonitor::Prepare();
     Hardware.begin();
 #if POWER_ADC_CHANNELS > 0
+#if defined(ARDUINO_ARCH_STM32)
+    analogReadResolution(10); // Preserve the SCADA raw range 0..1023.
+#else
     analogReference(DEFAULT);
+#endif
     for (uint8_t channel = 0; channel < POWER_ADC_CHANNELS; ++channel) {
         // A6/A7 on Nano are analog-only: do not pass them to digital pin APIs.
 #if defined(__AVR_ATmega328P__)
         if (channel >= 6) continue;
 #endif
-        pinMode(A0 + channel, INPUT);
-        digitalWrite(A0 + channel, LOW);
+        pinMode(adcPin(channel), INPUT);
+        digitalWrite(adcPin(channel), LOW);
     }
 #endif
     StatusDiagnostics::begin();
